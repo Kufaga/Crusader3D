@@ -4,7 +4,7 @@
 
 ## Резюме
 
-Этап 0 не завершён. Документация v0.2, проект Backlog CR3D-001–026 и базовые repository-файлы находятся в рабочей ветке, но отсутствуют в `main`. Backlog ещё требует утверждения и импорта в Issues. Unity-проект, подтверждённая версия Unity 6 URP, .NET 10 solution, Milestones, `develop` и защита веток отсутствуют. Исходный Unity workflow завершался ошибкой разбора; после исправления Documentation CI и Repository Guard проходят, а Unity preflight корректно блокирует тесты из-за отсутствующего проекта.
+Этап 0 не завершён. Документация v0.2, утверждённый Backlog CR3D-001–026 и базовые repository-файлы находятся в рабочей ветке, но отсутствуют в `main`. Backlog импортирован в 26 GitHub Issues и связан с Milestones M0–M4. Unity-проект, подтверждённая версия Unity 6 URP, .NET 10 solution, `develop` и защита веток отсутствуют. Исходный Unity workflow завершался ошибкой разбора; после исправления Documentation CI и Repository Guard проходят, а Unity preflight корректно блокирует тесты из-за отсутствующего проекта.
 
 Этот PR исправляет синтаксически недопустимый Unity preflight. До появления настоящего Unity-проекта preflight намеренно завершается ошибкой и не создаёт ложный зелёный статус.
 
@@ -15,9 +15,9 @@
 | 1 | Репозиторий и доступ | Выполнено | Private-репозиторий, default branch `main`; подтверждены pull/push/admin. |
 | 2 | История и ветки | Частично | Есть `main` и `docs/github-workflow`; `develop` отсутствует. `main` содержит только начальный README. |
 | 3 | Документация v0.2 (14 файлов) | Частично | `docs/00_INDEX.md`–`docs/13_RISKS_AND_DECISIONS.md` есть только в рабочей ветке; после review требуется merge. |
-| 4 | Backlog CR3D-001–026 | На утверждении | Подготовлен `BACKLOG.md`: 26 уникальных карточек, M0–M4, зависимости, границы, критерии приёмки и проверки. До утверждения Issues не создаются. |
-| 5 | GitHub Issues и labels | Не выполнено | Issues: 0; есть только 10 стандартных labels. Issue Forms ссылаются на отсутствующие `type:bug` и `type:feature`. Создавать CR3D-001–026 без исходного Backlog нельзя. |
-| 6 | GitHub Milestones | Не выполнено | Open: 0, Closed: 0. Создать M0–M4 после импорта утверждённого Backlog. |
+| 4 | Backlog CR3D-001–026 | Выполнено в ветке | `BACKLOG.md` утверждён 2026-12-15: 26 уникальных карточек, M0–M4, зависимости, границы, критерии приёмки и проверки. |
+| 5 | GitHub Issues и labels | Выполнено | Созданы 26 Issues CR3D-001–026 с неизменёнными критериями, Milestones и прямыми ссылками зависимостей. Создано 31 проектное label; Issue Forms теперь ссылаются на существующие `type:bug` и `type:feature`. |
+| 6 | GitHub Milestones | Выполнено | Созданы открытые Milestones M0–M4 с целями этапов и распределением 10/7/6/2/1 Issues. |
 | 7 | PR/Issue workflow | Частично | Шаблоны и `CONTRIBUTING.md` есть в рабочей ветке; открыт draft PR #1, merge не выполнялся. |
 | 8 | Branch protection / rulesets | Не выполнено | Для `main` нет classic protection и rulesets. Включать после появления успешных обязательных checks. |
 | 9 | `.gitignore` | Выполнено в ветке | Исключены Unity cache/build, IDE, secrets, архивы и каталоги оригинальных данных. |
