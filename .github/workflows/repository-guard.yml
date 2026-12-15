@@ -1,0 +1,32 @@
+name: Repository Guard
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Reject generated Unity directories
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)(Library|Temp|Obj|Builds?|Logs|UserSettings)/'; then
+            echo 'Generated Unity directories must not be committed.'
+            exit 1
+          fi
+      - name: Reject suspicious original-game packages
+        shell: bash
+        run: |
+          if git ls-files | grep -Ei '(^|/)(OriginalAssets|SourceGameData|ROMs|ISOs)(/|$)|\.(iso|cue|bin|pak|wad)$'; then
+            echo 'Potential proprietary/original game data detected.'
+            exit 1
+          fi
+
