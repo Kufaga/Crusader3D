@@ -25,7 +25,7 @@
 
 ## Issues и Milestones
 
-Issue описывает проверяемый результат, а не общую тему. Рекомендуемые labels: `type:feature`, `type:bug`, `type:docs`, `area:*`, `priority:*`, `blocked`, `legal-review`. Milestone соответствует этапу из дорожной карты.
+Issue описывает проверяемый результат, а не общую тему. Рекомендуемые labels: `type:feature`, `type:bug`, `type:documentation`, `area:*`, `priority:*`, `blocked`, `legal-review`. Milestone соответствует этапу из дорожной карты.
 
 ## Версии
 

@@ -2,7 +2,7 @@
 
 ## Базовая платформа
 
-- Unity 6 LTS/подтверждённая командой версия;
+- Unity 6; точную поддерживаемую версию Editor команда согласует и зафиксирует перед созданием проекта;
 - C# версии, поддерживаемой выбранным Unity Editor;
 - Universal Render Pipeline;
 - Input System, Cinemachine, AI Navigation;
