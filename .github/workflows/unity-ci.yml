@@ -1,0 +1,46 @@
+name: Unity CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/unity-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Require a complete Unity project before running tests
+        shell: bash
+        run: |
+          test -f ProjectSettings/ProjectVersion.txt || {
+            echo '::error::Unity project is not initialized: ProjectSettings/ProjectVersion.txt is missing.'
+            exit 1
+          }
+          test -f Packages/manifest.json || {
+            echo '::error::Unity project is not initialized: Packages/manifest.json is missing.'
+            exit 1
+          }
+
+  tests:
+    needs: preflight
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          testMode: all

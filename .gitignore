@@ -1,0 +1,42 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.user
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+
+# Generated archives and reports
+*.zip
+TestResults/
+coverage/
+
+# Original/proprietary game data (defense in depth)
+OriginalAssets/
+SourceGameData/
+ROMs/
+ISOs/
+
