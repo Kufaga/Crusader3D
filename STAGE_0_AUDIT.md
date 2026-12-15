@@ -4,7 +4,7 @@
 
 ## Резюме
 
-Этап 0 не завершён. Документация v0.2 и базовые repository-файлы находятся в ветке `docs/github-workflow`, но отсутствуют в `main`. Unity-проект, подтверждённая версия Unity 6 URP, .NET 10 solution, Backlog CR3D-001–026, Issues, Milestones, `develop` и защита веток отсутствуют. Единственный запуск GitHub Actions завершился ошибкой разбора `unity-ci.yml`.
+Этап 0 не завершён. Документация v0.2 и базовые repository-файлы находятся в рабочей ветке, но отсутствуют в `main`. Unity-проект, подтверждённая версия Unity 6 URP, .NET 10 solution, Backlog CR3D-001–026, Issues, Milestones, `develop` и защита веток отсутствуют. Исходный Unity workflow завершался ошибкой разбора; после исправления Documentation CI и Repository Guard проходят, а Unity preflight корректно блокирует тесты из-за отсутствующего проекта.
 
 Этот PR исправляет синтаксически недопустимый Unity preflight. До появления настоящего Unity-проекта preflight намеренно завершается ошибкой и не создаёт ложный зелёный статус.
 
@@ -18,14 +18,14 @@
 | 4 | Backlog CR3D-001–026 | Заблокировано | В Git, Issues и документации элементы с этими идентификаторами отсутствуют. Нужен исходный утверждённый Backlog; названия и критерии не реконструируются предположениями. |
 | 5 | GitHub Issues | Не выполнено | На момент аудита Issues: 0. Создавать CR3D-001–026 без исходного Backlog нельзя. |
 | 6 | GitHub Milestones | Не выполнено | Open: 0, Closed: 0. Создать M0–M4 после импорта утверждённого Backlog. |
-| 7 | PR/Issue workflow | Частично | Шаблоны и `CONTRIBUTING.md` есть в рабочей ветке; PR ранее отсутствовал. |
+| 7 | PR/Issue workflow | Частично | Шаблоны и `CONTRIBUTING.md` есть в рабочей ветке; открыт draft PR #1, merge не выполнялся. |
 | 8 | Branch protection / rulesets | Не выполнено | Для `main` нет classic protection и rulesets. Включать после появления успешных обязательных checks. |
 | 9 | `.gitignore` | Выполнено в ветке | Исключены Unity cache/build, IDE, secrets, архивы и каталоги оригинальных данных. |
 | 10 | Git LFS / `.gitattributes` | Частично | Git LFS 3.8.1 доступен локально; правила есть в ветке; LFS-объектов нет. Политику нельзя считать проверенной на реальном разрешённом asset до появления такого asset. |
 | 11 | Политика ресурсов и IP | Выполнено в ветке | Запрещены оригинальные игровые ресурсы в Git, LFS, Issues и CI; в проверенном дереве таких ресурсов нет. |
 | 12 | .NET 10 solution | Не выполнено | Solution и `global.json` отсутствуют; локально установлен только SDK 9.0.318. Создание/проверка .NET 10 solution требует SDK 10 и утверждённой структуры solution. |
 | 13 | Unity 6 URP project | Не выполнено | `Assets`, `Packages` и `ProjectSettings` отсутствуют; Unity Editor локально не обнаружен; точная версия Editor не зафиксирована. |
-| 14 | CI/CD | Частично, заблокировано | Docs CI и repository guard ещё не проверялись PR-run. Unity workflow был невалиден; исправлен preflight, но Unity tests/build останутся заблокированы до настоящего проекта и лицензии. CD отсутствует. |
+| 14 | CI/CD | Частично, Unity заблокирован | Documentation CI и Repository Guard прошли в PR #1. Unity preflight завершился ожидаемой ошибкой: отсутствует `ProjectSettings/ProjectVersion.txt`; tests skipped. Windows build/CD отсутствуют. |
 | 15 | Критерии перехода к этапу 1 | Не выполнено | См. обязательные критерии ниже. |
 
 ## Критерии перехода к этапу 1
