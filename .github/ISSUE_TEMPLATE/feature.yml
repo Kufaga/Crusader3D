@@ -1,0 +1,26 @@
+name: Feature
+description: Новая функциональность с проверяемым результатом
+title: "[Feature]: "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема / цель
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      description: Перечислите наблюдаемые и проверяемые условия.
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: Ресурсы и лицензии
+      description: Укажите происхождение внешних материалов или напишите «не используются».
+    validations:
+      required: true
+
