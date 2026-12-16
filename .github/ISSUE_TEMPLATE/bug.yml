@@ -1,0 +1,30 @@
+name: Bug
+description: Воспроизводимый дефект
+title: "[Bug]: "
+labels: ["type:bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия / commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактический результат
+    validations:
+      required: true
+
