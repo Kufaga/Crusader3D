@@ -1,0 +1,45 @@
+name: Repository Guard
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Verify forbidden-path guard
+        shell: bash
+        run: |
+          if printf 'OriginalAssets/control.iso\0' | bash .github/scripts/repository-guard.sh; then
+            echo 'Guard failed to reject the control path.' >&2
+            exit 1
+          fi
+          printf 'Assets/Crusader3D/Test/control.meta\0' | bash .github/scripts/repository-guard.sh
+      - name: Reject forbidden tracked paths
+        shell: bash
+        run: git ls-files -z | bash .github/scripts/repository-guard.sh
+      - name: Verify ignore and LFS rules
+        shell: bash
+        run: |
+          git check-ignore -q --no-index Library/cache.bin
+          git check-ignore -q --no-index .env.local
+          git check-ignore -q --no-index archive.zip
+          if git check-ignore -q --no-index Assets/Crusader3D/Test/control.meta; then
+            echo '.meta must remain trackable.' >&2
+            exit 1
+          fi
+          if git check-ignore -q --no-index Tools/Example.csproj; then
+            echo '.NET project files must remain trackable.' >&2
+            exit 1
+          fi
+          test "$(git check-attr filter -- Assets/Crusader3D/Art/example.psd)" = 'Assets/Crusader3D/Art/example.psd: filter: lfs'
+          git lfs track
+          git lfs ls-files
