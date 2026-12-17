@@ -1,6 +1,6 @@
 # ADR-005: отдельная .NET 10 solution
 
-Статус: предложено к принятию через PR по [CR3D-007](https://github.com/Kufaga/Crusader3D/issues/8). Дата: 2026-12-17.
+Статус: принято владельцем проекта 2026-12-17; реализация через [PR #41](https://github.com/Kufaga/Crusader3D/pull/41) по [CR3D-007](https://github.com/Kufaga/Crusader3D/issues/8).
 
 ## Контекст
 
