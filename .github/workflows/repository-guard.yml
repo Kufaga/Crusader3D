@@ -18,10 +18,12 @@ jobs:
       - name: Verify forbidden-path guard
         shell: bash
         run: |
-          if printf 'OriginalAssets/control.iso\0' | bash .github/scripts/repository-guard.sh; then
-            echo 'Guard failed to reject the control path.' >&2
-            exit 1
-          fi
+          for forbidden in OriginalAssets/control.iso Library/cache.bin archive.zip .env.local; do
+            if printf '%s\0' "$forbidden" | bash .github/scripts/repository-guard.sh; then
+              echo "Guard failed to reject a control path: $forbidden" >&2
+              exit 1
+            fi
+          done
           printf 'Assets/Crusader3D/Test/control.meta\0' | bash .github/scripts/repository-guard.sh
       - name: Reject forbidden tracked paths
         shell: bash
