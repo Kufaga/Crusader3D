@@ -38,3 +38,4 @@
 
 Архитектурно значимые изменения описываются в `docs/13_RISKS_AND_DECISIONS.md` или отдельном ADR и связываются с Issue/PR.
 
+Решение по отдельной .NET 10 solution: [ADR-005](ADR-005_DOTNET_SOLUTION.md).
