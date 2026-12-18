@@ -4,7 +4,7 @@
 
 ## Контекст
 
-Crusader3D сейчас состоит из Unity 6.7 LTS (`6000.7.0f1`) URP-проекта. В репозитории нет собственного C#-кода, отдельного CLI, сервиса или библиотеки, которую нужно собирать вне Unity. Архитектура предусматривает разделение игрового кода на Unity assembly definitions и EditMode/PlayMode-тесты, когда этот код появится.
+На момент принятия решения Crusader3D состоял из Unity 6.7 LTS (`6000.7.0f1`) URP-проекта без собственного C#-кода и без отдельного CLI, сервиса или библиотеки, которую нужно собирать вне Unity. К 2026-12-19 в Unity-проекте появились игровой код, assembly definitions и EditMode/PlayMode-тесты. Внешний .NET-потребитель по-прежнему не определён, поэтому основание для отдельной solution не возникло.
 
 Unity и .NET SDK — разные инструменты сборки. Выбор SDK в `global.json` управляет командами `dotnet`, но не переводит Unity Player на .NET 10. Для переносимых сборок, подключаемых к Unity, необходимо отдельно проверить совместимость с поддерживаемым Unity API profile; нельзя автоматически считать `net10.0` совместимым с Unity. Создаваемые Editor для IDE `.sln`/`.csproj` не являются самостоятельным источником сборки проекта.
 
@@ -18,7 +18,7 @@ Unity и .NET SDK — разные инструменты сборки. Выбо
 
 ## Решение
 
-Выбран вариант **A** для этапа 0. Не добавлять отдельную `.NET 10` solution, `global.json` или фиктивные проекты. Unity Editor, `Packages/packages-lock.json`, будущие `asmdef` и Unity Test Framework остаются источником сборки и тестирования игры. Это не отменяет задачу реального Unity CI [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10).
+Выбран вариант **A** для этапа 0. Не добавлять отдельную `.NET 10` solution, `global.json` или фиктивные проекты. Unity Editor, `Packages/packages-lock.json`, `asmdef` и Unity Test Framework остаются источником сборки и тестирования игры. Реальный Unity CI настроен в рамках [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10); [прогон PR #50](https://github.com/Kufaga/Crusader3D/actions/runs/50305562582) прошёл EditMode 6/6 и PlayMode 1/1.
 
 Решение пересматривается отдельной Issue и ADR, когда появится хотя бы один конкретный потребитель вне Unity: автономный инструмент/сервис либо библиотека с доказанной потребностью в независимой сборке и тестировании. Тогда определяются граница API, target framework, формат solution (`.sln` или `.slnx`, создаётся штатным SDK), точная версия SDK 10 в `global.json`, CI и проверка совместимости собранной библиотеки с Unity. Для автономного инструмента допустим `net10.0`; для библиотеки, загружаемой Unity, target выбирается по подтверждённому Unity API profile.
 
@@ -26,7 +26,7 @@ Unity и .NET SDK — разные инструменты сборки. Выбо
 
 - Системный .NET 10 SDK на этапе 0 не требуется. На рабочем компьютере при проверке установлен SDK `9.0.318`; это не определяет версию C# или API profile Unity.
 - `dotnet restore`, `dotnet build` и `dotnet test` **неприменимы**, пока в репозитории нет отдельных .NET-проектов. Успешный запуск этих команд не заявляется.
-- Для проекта Unity остаются обязательными фактическое открытие в зафиксированном Editor и реальные EditMode/PlayMode-тесты после настройки CI.
+- Для проекта Unity остаются обязательными фактическое открытие в зафиксированном Editor и реальные EditMode/PlayMode-тесты; последнее подтверждение CI приведено выше. Windows Player build отдельно не подтверждён.
 - Отсутствие отдельной solution проверяется по Git-tracked `*.sln`, `*.slnx`, `*.csproj` и `global.json`; локально сгенерированные Unity IDE-файлы не коммитятся.
 
 Основание: [Unity API compatibility level](https://docs.unity3d.com/6000.0/ScriptReference/ApiCompatibilityLevel.html), [Microsoft `global.json`](https://learn.microsoft.com/dotnet/core/tools/global-json).
