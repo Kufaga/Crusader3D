@@ -1,5 +1,6 @@
 using Crusader3D.Input;
 using NUnit.Framework;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Crusader3D.Tests.EditMode
@@ -62,6 +63,30 @@ namespace Crusader3D.Tests.EditMode
                     Assert.That(restored.GameplayMap.FindAction("Dodge").bindings[0].effectivePath,
                         Is.EqualTo("<Keyboard>/leftShift"));
                 }
+            }
+        }
+
+        [Test]
+        public void InputProbeSceneContainsCameraAndProbe()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/Scenes/InputProbe.unity",
+                OpenSceneMode.Additive);
+            try
+            {
+                Assert.That(scene.isLoaded, Is.True);
+                GameplayInputProbe probe = null;
+                Camera camera = null;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    probe ??= root.GetComponentInChildren<GameplayInputProbe>();
+                    camera ??= root.GetComponentInChildren<Camera>();
+                }
+                Assert.That(probe, Is.Not.Null);
+                Assert.That(camera, Is.Not.Null);
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
             }
         }
     }
