@@ -1,42 +1,41 @@
-# Аудит готовности этапа 0 — актуальный снимок
+# Аудит готовности этапа 0 — снимок на 2026-12-19
 
-Дата проверки: 2026-12-16. Репозиторий: [Kufaga/Crusader3D](https://github.com/Kufaga/Crusader3D). Проверенные heads до этого обновления: `main` — `60b0c8bd8ed867868b3c4757a676e72ae39670c7`, `develop` — `263f94a6137c723dd010ab0274dd88ec299dae80`.
-
-Этот документ отражает фактическое состояние GitHub. Закрытые шаги подготовки не означают, что весь Этап 0 / M0 завершён. Открытый [draft PR #1](https://github.com/Kufaga/Crusader3D/pull/1) содержит более широкий и частично устаревший bootstrap; его нельзя считать частью основных веток или сливать целиком без отдельной сверки.
+Репозиторий: [Kufaga/Crusader3D](https://github.com/Kufaga/Crusader3D). Проверенные heads до этого обновления: `main` — [`f9ce0cf`](https://github.com/Kufaga/Crusader3D/commit/f9ce0cf788b7ccac2e4973c872c5cb87dbb74cdb), `develop` — [`5deedd7`](https://github.com/Kufaga/Crusader3D/commit/5deedd7673224e77e0d40d0c7f0811a6a8bda4b3). Это снимок состояния, а не утверждение о будущем результате PR с этой актуализацией.
 
 ## Резюме
 
-Репозиторий публичный; default branch — `main`. Документация v0.2 (14 файлов), Backlog CR3D-001–026, Issues и Milestones M0–M4 приняты. Из десяти задач M0 закрыты CR3D-001, 002, 003 и 005; открыты CR3D-004, 006, 007, 008, 009 и 010. `.gitignore`, `.gitattributes`, политика происхождения материалов и Repository Guard есть в `main` и `develop`. Для обеих веток действуют rulesets с обязательным успешным check `guard` от GitHub Actions. Это не подтверждает работоспособность Documentation CI или Unity CI.
+Репозиторий публичный, default branch — `main`. Документация v0.2 (14 файлов), Backlog CR3D-001–026, Issues и Milestones M0–M4 приняты. Из десяти карточек M0 закрыты девять; открыта только [CR3D-004 — защита веток](https://github.com/Kufaga/Crusader3D/issues/5). Работа M1 уже началась: [CR3D-011 — слой ввода](https://github.com/Kufaga/Crusader3D/issues/12) закрыта, но это не означает формального закрытия M0.
+
+Unity 6.7 LTS URP-проект находится в `main`; версия Editor закреплена как `6000.7.0f1`. На [PR #50](https://github.com/Kufaga/Crusader3D/pull/50) [Unity CI](https://github.com/Kufaga/Crusader3D/actions/runs/50305562582) прошёл EditMode 6/6 и PlayMode 1/1. На текущем head `main` успешны [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/50306526843) и [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50306526872). Только `guard` является обязательным check в действующих rulesets; Windows Player build и CD не подтверждены.
+
+Открытый [draft PR #1](https://github.com/Kufaga/Crusader3D/pull/1) — широкий устаревший bootstrap, пересекающийся с уже принятыми изменениями. Не сливать целиком без отдельной сверки; закрытие или переработка этого PR — отдельная уборка, а не доказательство завершения M0.
 
 ## Проверка 15 задач этапа 0
 
-| № | Задача | Статус | Подтверждение / следующий шаг |
+| № | Задача | Статус на 2026-12-19 | Подтверждение / остаток |
 |---:|---|---|---|
-| 1 | Репозиторий и доступ | Выполнено для аудита | Репозиторий публичный; default branch — `main`; чтение GitHub API и согласованные PR/merge доступны. |
-| 2 | История и ветки | Частично | `main` и `develop` существуют. Bootstrap принят узкими PR; draft PR #1 открыт и пересекается с уже принятыми файлами. Перед любым новым merge сравнить diff с текущими ветками. |
+| 1 | Репозиторий и доступ | Выполнено для аудита | Репозиторий публичный, default branch — `main`; согласованные PR и merge доступны. |
+| 2 | История и ветки | Основные ветки готовы; уборка открыта | `main` и `develop` существуют и защищены. Draft PR #1 остаётся открытым и устаревшим; его нельзя считать частью основных веток. |
 | 3 | Документация v0.2 (14 файлов) | Выполнено | `docs/00_INDEX.md`–`docs/13_RISKS_AND_DECISIONS.md` есть в `main`; [CR3D-001](https://github.com/Kufaga/Crusader3D/issues/2) закрыта. |
-| 4 | Backlog CR3D-001–026 | Выполнено | Утверждённый `BACKLOG.md` есть в `main`; 26 карточек импортированы в Issues. |
-| 5 | GitHub Issues, labels и Issue Forms | Выполнено | Созданы 26 Issues и проектные labels; формы Bug/Feature есть в default branch; [CR3D-002](https://github.com/Kufaga/Crusader3D/issues/3) закрыта. |
-| 6 | GitHub Milestones | Выполнено | M0–M4 назначены Issues; даты без оценки команды не выставлены. |
-| 7 | PR/Issue workflow | Частично как bootstrap | `develop` создана, PR workflow утверждён; [CR3D-003](https://github.com/Kufaga/Crusader3D/issues/4) закрыта. `CONTRIBUTING.md` и PR template есть в `develop`, но не в default branch `main`; их доступность для новых PR из `main` отдельно не подтверждена. |
-| 8 | Branch protection / rulesets | Частично | Активны [main](https://github.com/Kufaga/Crusader3D/rules/29668146) и [develop](https://github.com/Kufaga/Crusader3D/rules/29668199): PR, разрешение обсуждений, запрет deletion/force push и обязательный `guard` от GitHub Actions. Approvals = 0, bypass list пуст. Безопасный отрицательный тест прямого изменения не выполнен; [CR3D-004](https://github.com/Kufaga/Crusader3D/issues/5) открыта. |
-| 9 | `.gitignore` | Выполнено | Файл присутствует в обеих ветках после [PR #33](https://github.com/Kufaga/Crusader3D/pull/33) и [PR #34](https://github.com/Kufaga/Crusader3D/pull/34). Guard проверяет игнорирование Unity cache, `.env.local` и архива, а также доступность `.meta` и `.csproj`; последние runs успешны. |
-| 10 | Git LFS / `.gitattributes` | Конфигурация принята | В обеих ветках настроены согласованные `*.psd`, `*.blend`, `*.fbx`, `*.wav`, `*.flac`, `*.mp4`; Guard проверяет `filter=lfs` и запускает `git lfs track/ls-files`. Фактическая передача разрешённого LFS-объекта отдельно не проверена; это не блокировало закрытие [CR3D-005](https://github.com/Kufaga/Crusader3D/issues/6) по принятым критериям. |
-| 11 | Политика ресурсов и IP | Выполнено в рамках CR3D-005; расширенный аудит открыт | [Политика](docs/12_ASSET_AND_IP_POLICY.md) и [реестр происхождения](docs/ASSET_PROVENANCE.md) есть в основных ветках. Guard проверяет запрещённый контрольный путь. Полный аудит всей Git history, LFS-объектов и CI artifacts не завершён; оригинальные игровые ресурсы добавлять нельзя. |
-| 12 | .NET 10 solution | Не выполнено | В основных ветках нет solution/`global.json`; [CR3D-007](https://github.com/Kufaga/Crusader3D/issues/8) открыта. Нужны решение о составе, подтверждённый SDK и воспроизводимая сборка, если solution необходима. |
-| 13 | Unity 6 URP project | Не выполнено | В основных ветках нет полного `Assets`/`Packages`/`ProjectSettings`; [CR3D-006](https://github.com/Kufaga/Crusader3D/issues/7) открыта. Точная версия Editor и успешное открытие проекта не подтверждены. |
-| 14 | CI/CD | Частично | Единственный workflow в `main` и `develop` — `.github/workflows/repository-guard.yml`. [Guard main](https://github.com/Kufaga/Crusader3D/actions/runs/49745335923) и [Guard develop](https://github.com/Kufaga/Crusader3D/actions/runs/49744171292) завершились успешно и стали обязательными. Documentation CI успешно запускался только на draft PR #1; относительные ссылки и secret scan не приняты в основных ветках. Unity CI в PR #1 завершается ошибкой; Unity tests не выполнялись и не подтверждены. Windows build/CD отсутствуют. [CR3D-008](https://github.com/Kufaga/Crusader3D/issues/9) и [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10) открыты. |
-| 15 | Критерии перехода к этапу 1 | Не выполнено | Остальные задачи M0 и перечисленные ниже проверки ещё нужны. |
+| 4 | Backlog CR3D-001–026 | Выполнено | Утверждённый `BACKLOG.md` в `main`; 26 карточек импортированы в Issues. |
+| 5 | GitHub Issues, labels и Issue Forms | Выполнено | Bug/Feature формы и PR template есть в default branch; [CR3D-002](https://github.com/Kufaga/Crusader3D/issues/3) закрыта. |
+| 6 | GitHub Milestones | Выполнено | M0–M4 заведены и связаны с карточками; даты без оценки команды не выставлены. |
+| 7 | PR/Issue workflow | Выполнено для M0 | `CONTRIBUTING.md`, PR template и [политика ветвления](docs/10_GITHUB_WORKFLOW.md) есть в `main`; [CR3D-003](https://github.com/Kufaga/Crusader3D/issues/4) закрыта. |
+| 8 | Branch protection / rulesets | Частично | Активны [main](https://github.com/Kufaga/Crusader3D/rules/29668146) и [develop](https://github.com/Kufaga/Crusader3D/rules/29668199): PR, закрытие обсуждений, запрет deletion/non-fast-forward, обязательный `guard`, bypass list пуст, approvals = 0. [Тестовый PR #39](https://github.com/Kufaga/Crusader3D/pull/39) без draft показал падение `guard` и `mergeable_state: blocked`; прямой push безопасно не проверен. [CR3D-004](https://github.com/Kufaga/Crusader3D/issues/5) открыта. |
+| 9 | `.gitignore` | Выполнено | Unity cache/build, локальные секреты и известные каталоги исходных данных игнорируются; `.meta` не игнорируется. Guard проходит. |
+| 10 | Git LFS / `.gitattributes` | Конфигурация принята | Настроены `*.psd`, `*.blend`, `*.fbx`, `*.wav`, `*.flac`, `*.mp4`; фактическая передача разрешённого LFS-объекта не проверена и не входила в критерии [CR3D-005](https://github.com/Kufaga/Crusader3D/issues/6). |
+| 11 | Политика ресурсов и IP | Политика принята; расширенный аудит не завершён | [Политика](docs/12_ASSET_AND_IP_POLICY.md) и [реестр происхождения](docs/ASSET_PROVENANCE.md) в `main`. В текущем tracked tree нет известных запрещённых каталогов; полный аудит истории, LFS-объектов и CI-артефактов не заявляется. Оригинальные игровые ресурсы добавлять нельзя. |
+| 12 | .NET 10 solution | Решение принято: не создавать | [ADR-005](docs/ADR-005_DOTNET_SOLUTION.md) и закрытая [CR3D-007](https://github.com/Kufaga/Crusader3D/issues/8) фиксируют Unity-only для M0. Отсутствие `.sln`/`global.json` намеренно; `dotnet build/test` не заявляются. |
+| 13 | Unity 6 URP project | Выполнено | [CR3D-006](https://github.com/Kufaga/Crusader3D/issues/7) закрыта; `Assets`, `Packages`, `ProjectSettings` и `.meta` в `main`. Editor `6000.7.0f1`; ручной прогон сцены ввода в Editor [подтверждён](https://github.com/Kufaga/Crusader3D/issues/12#issuecomment-7852671442). |
+| 14 | CI/CD | Проверки M0 работают; build/CD позже | В `main` есть Guard, Documentation CI и Unity CI. На PR #50 Unity CI прошёл EditMode 6/6 и PlayMode 1/1; на текущем `main` успешны Guard и Documentation CI. Windows x64 build/CD отсутствуют, фактический Player не проверен. [CR3D-008](https://github.com/Kufaga/Crusader3D/issues/9) и [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10) закрыты. |
+| 15 | Формальная готовность M0 → M1 | Не подтверждена | 9/10 карточек M0 закрыты; нужен остаток CR3D-004 и решение владельца о закрытии M0. Работа M1 уже ведётся отдельно. |
 
-## Что требуется до этапа 1
+## Что требуется для формального закрытия M0
 
-1. Завершить открытые задачи M0 по их критериям, в том числе безопасный отрицательный тест защиты веток и решение по review/approval.
-2. Принять в отдельных проверяемых PR Documentation CI: Markdownlint, проверку относительных ссылок, secret scanner и задокументированные локальные команды. Guard уже принят и обязателен; Unity CI обязательным check не назначать до успешных реальных тестов.
-3. Подтвердить точную версию Unity 6, создать настоящий URP-проект в Editor и проверить открытие. Затем настроить лицензию, запустить EditMode и PlayMode tests с ненулевым числом тестов, проверить logs/artifacts и зелёный run из чистого checkout.
-4. Решить, нужна ли отдельная .NET 10 solution; если да — создать её штатным SDK и проверить сборку. Не придумывать форматы Unity или .NET.
-5. Проверить отсутствие секретов, Unity cache/build output и оригинальных игровых ресурсов в принимаемых изменениях; провести необходимый расширенный аудит history/LFS/artifacts и зафиксировать остаточные риски.
-6. Принять проверяемое решение о готовности M0. До этого переход к M1 не подтверждён.
+1. Завершить [CR3D-004](https://github.com/Kufaga/Crusader3D/issues/5): безопасно подтвердить запрет прямого push на отдельной временной ветке с эквивалентным активным ruleset, сопоставить его с действующими правилами `main`/`develop`, записать отказ и неизменный SHA. Прямой пробный push в основные ветки не выполнять. Если эквивалентный тест недоступен, отдельно согласовать и документировать иной критерий приёмки; не отмечать прямой push проверенным без опыта.
+2. Зафиксировать итоговую приёмку M0 после проверки карточек и остаточных рисков. Устаревший draft PR #1 разбирать отдельно, без слияния целиком.
+3. Сохранять границы доказательств: Windows Player build/CD относятся к последующим задачам, фактические FPS/input latency — к [CR3D-017](https://github.com/Kufaga/Crusader3D/issues/18) и [CR3D-026](https://github.com/Kufaga/Crusader3D/issues/27). Отсутствие оригинальных ресурсов в текущем дереве не равно полному аудиту истории.
 
 ## Метод и границы
 
-Проверены GitHub API: деревья `main` и `develop`, heads, Issues M0, rulesets, файлы `.gitignore`/`.gitattributes`/Guard, список workflow runs и draft PR #1. Запуски Guard на обоих heads успешны; rulesets после сохранения содержат `required_status_checks: [{context: "guard", integration_id: 15368}]`. Локальные Unity/.NET сборки, полноценные Unity tests, LFS transfer и полный аудит history/artifacts в эту актуализацию не входили. Непроверенное не отмечено готовым.
+Проверены GitHub API: heads `main`/`develop`, состояния и чек-листы CR3D-001–010, активные rulesets, PR #1/#39/#50, tracked tree `main`, конфигурация проекта и workflows, результаты Actions по указанным ссылкам. На PR #50 EditMode содержит пять тестов ввода и один базовый smoke test; PlayMode — один smoke test. Unity CI запускается для PR с изменениями Unity и для push в `develop`, но не для обычного push в `main`; поэтому результат PR не подменяется утверждением о post-merge Unity run на `main`. Отдельная Windows-сборка, фактический LFS transfer, полный аудит истории и тест прямого push в основные ветки в эту проверку не входили.
