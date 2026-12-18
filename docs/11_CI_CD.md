@@ -6,7 +6,7 @@
 2. `Documentation CI / links`: существование файлов в относительных Markdown-ссылках. Внешние URL и якоря этим шагом не проверяются.
 3. `Documentation CI / secrets`: Gitleaks для коммитов PR/пуша. Комментарии, отчёт-артефакт и summary отключены, чтобы находки не публиковались отдельно; вывод сканера редактирует значения секретов.
 4. `Repository Guard / guard`: запрещённые tracked paths, Unity-кэши и расширения, ignore и LFS-правила. Guard проверяет имена файлов, а не содержимое секретов или лицензию ресурсов.
-5. `Unity CI / tests (editmode)` и `tests (playmode)`: фактически запускают тесты с ненулевым числом и проверяют XML. [Успешный прогон на `develop`](https://github.com/Kufaga/Crusader3D/actions/runs/50260305091) подтвердил по 1/1 тесту. Windows x64 build пока не реализован и не заявляется как успешный.
+5. `Unity CI / tests (editmode)` и `tests (playmode)`: фактически запускают тесты с ненулевым числом и проверяют XML. На [PR #50](https://github.com/Kufaga/Crusader3D/pull/50) [успешный прогон](https://github.com/Kufaga/Crusader3D/actions/runs/50305562582) подтвердил EditMode 6/6 (пять тестов ввода и smoke test) и PlayMode 1/1. Workflow запускается для PR с изменениями Unity и push в `develop`, но не для обычного push в `main`. На текущем head `main` успешны [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/50306526843) и [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50306526872). Windows x64 build пока не реализован и не заявляется как успешный.
 
 Markdownlint сохраняет действующий стиль документации: правила MD012 (пустые строки в конце), MD013 (длина строки для русскоязычных абзацев) и MD060 (выравнивание таблиц) отключены в `.markdownlint.json`. Остальные правила активны.
 
