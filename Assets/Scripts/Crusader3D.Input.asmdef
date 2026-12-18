@@ -1,0 +1,5 @@
+{
+  "name": "Crusader3D.Input",
+  "rootNamespace": "Crusader3D.Input",
+  "references": ["Unity.InputSystem"]
+}
