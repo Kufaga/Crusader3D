@@ -449,7 +449,7 @@
 
 - [ ] Обязательные CI checks стабильны на повторных runs.
 - [ ] Crash/error diagnostics не собирают лишние персональные данные.
-- [ ] Windows build проходит smoke и regression checklist.
+- [ ] Windows build проходит smoke и regression checklist на поддерживаемой стабильной Windows; показатели FPS/input latency повторно проверены методом CR3D-010 и сопоставлены с серией M1.
 - [ ] Проведён аудит лицензий репозитория и artifacts.
 - [ ] Release pipeline создаёт checksums и draft release; публикация ручная.
 - [ ] Риски и technical debt классифицированы.
