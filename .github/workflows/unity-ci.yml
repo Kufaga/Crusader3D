@@ -74,6 +74,7 @@ jobs:
           projectPath: .
           testMode: ${{ matrix.mode }}
           artifactsPath: artifacts/${{ matrix.mode }}
+          containerRegistryImageVersion: '4'
       - name: Require nonzero passing test count
         run: node .github/scripts/check-unity-test-results.mjs artifacts/${{ matrix.mode }}
       - name: Upload Unity test results and logs
