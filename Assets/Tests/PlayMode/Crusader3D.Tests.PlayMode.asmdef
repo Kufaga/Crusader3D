@@ -1,0 +1,7 @@
+{
+  "name": "Crusader3D.Tests.PlayMode",
+  "rootNamespace": "Crusader3D.Tests.PlayMode",
+  "references": [],
+  "includePlatforms": [],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
