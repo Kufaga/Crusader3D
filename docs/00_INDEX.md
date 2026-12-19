@@ -26,7 +26,7 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 ## Управление проектом — утверждённый Backlog v0.3
 
-- [O-01 — управление Backlog (документация принята; импорт выполнен)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
+- [O-01 — управление Backlog (принято владельцем 2026-12-20; закрытие при слиянии PR #117)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
 - [Backlog v0.3 — 90 зарегистрированных Issues](../BACKLOG.md)
 - [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
