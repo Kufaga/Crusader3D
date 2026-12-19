@@ -24,10 +24,12 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 - [Референсные показатели и протокол измерений (проект CR3D-010)](REFERENCE_METRICS.md)
 
-## Предложения по управлению проектом
+## Управление проектом — утверждённый Backlog v0.3
 
-- [O-01 — расширение и управление Backlog (на согласовании)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
-- [Backlog v0.3 (предложение)](../BACKLOG.md)
+- [O-01 — управление Backlog (документация принята; импорт выполнен)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
+- [Backlog v0.3 — 90 зарегистрированных Issues](../BACKLOG.md)
+- [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
+- [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
 
 ## Правила актуализации
 
