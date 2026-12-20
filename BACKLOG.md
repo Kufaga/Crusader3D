@@ -2,7 +2,7 @@
 
 Историческая версия 0.3 — утверждённый Backlog O-01 (2026-12-19, [PR #52](https://github.com/Kufaga/Crusader3D/pull/52)). Снимок после импорта: 90 базовых задач CR3D-001–090 (26 существующих и 64 новых); все зарегистрированы в GitHub Issues, 80 открыты, 10 закрыты. Существующий baseline v0.1 приведён ниже без изменения текста карточек и критериев; упоминание «ровно 26» в CR3D-002 относится к первоначальному импорту, а не к будущему лимиту. Общий Definition of Done распространяется на все 90 задач. Источник оперативного статуса — GitHub Issues; статусы в Markdown являются снимком, не синхронизируются автоматически.
 
-Редакция Roadmap v1.0 и долгосрочное направление двух самостоятельных оригинальных кампаний после MVP утверждены владельцем 2026-12-20. В этой редакции Backlog изменена только одна прямая зависимость CR3D-071 (см. [Change Request](docs/ProjectManagement/CR-2026-001_O02_ROADMAP.md)); 90 карточек, их критерии, распределение по этапам и действующий MVP сохранены. Объём и сроки не утверждены; GitHub Issues синхронизируются после принятия PR. Инструменты обрабатывают только собственные, синтетические и разрешённые для самостоятельного использования материалы; оригинальные игровые уровни, тексты, персонажи, графика и звук не воспроизводятся.
+Редакция Roadmap v1.0 и долгосрочное направление двух самостоятельных оригинальных кампаний после MVP утверждены владельцем 2026-12-20. В этой редакции Backlog изменена только одна прямая зависимость CR3D-071 (см. [Change Request](docs/ProjectManagement/CR-2026-001_O02_ROADMAP.md)); 90 карточек, их критерии, распределение по этапам и действующий MVP сохранены. Объём и сроки не утверждены; GitHub Issues синхронизированы после принятия PR #120: на 2026-12-20 все 90 карточек назначены M0–M12, 12 закрыты, 78 открыты; CR3D-071/072 закрыты. [Отчёт O-02](docs/ProjectManagement/O-02_ACCEPTANCE_REPORT.md). Инструменты обрабатывают только собственные, синтетические и разрешённые для самостоятельного использования материалы; оригинальные игровые уровни, тексты, персонажи, графика и звук не воспроизводятся.
 
 - [Решение O-01](docs/ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
 - [Структура и этапы](docs/ProjectManagement/BACKLOG_STRUCTURE.md)
@@ -476,7 +476,7 @@
 **Тип:** research. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Сводная записка по динамике управления, камеры и боя в жанре.  
 **Зависимости:** CR3D-071.  
-**Статус:** [CR3D-027 (#56)](https://github.com/Kufaga/Crusader3D/issues/56) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-027 (#56)](https://github.com/Kufaga/Crusader3D/issues/56) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -490,7 +490,7 @@
 **Тип:** research. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Сравнение публично описанных архитектур редакторов и импорта.  
 **Зависимости:** CR3D-071, CR3D-088.  
-**Статус:** [CR3D-028 (#57)](https://github.com/Kufaga/Crusader3D/issues/57) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-028 (#57)](https://github.com/Kufaga/Crusader3D/issues/57) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -504,7 +504,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Спецификация версии собственного контейнера.  
 **Зависимости:** CR3D-028.  
-**Статус:** [CR3D-029 (#62)](https://github.com/Kufaga/Crusader3D/issues/62) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-029 (#62)](https://github.com/Kufaga/Crusader3D/issues/62) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -518,7 +518,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Схема собственных текстур и палитр.  
 **Зависимости:** CR3D-028.  
-**Статус:** [CR3D-030 (#63)](https://github.com/Kufaga/Crusader3D/issues/63) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-030 (#63)](https://github.com/Kufaga/Crusader3D/issues/63) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -532,7 +532,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Версионированное представление новых уровней.  
 **Зависимости:** CR3D-028.  
-**Статус:** [CR3D-031 (#61)](https://github.com/Kufaga/Crusader3D/issues/61) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-031 (#61)](https://github.com/Kufaga/Crusader3D/issues/61) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -546,7 +546,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Документ преобразований координат.  
 **Зависимости:** CR3D-031.  
-**Статус:** [CR3D-032 (#67)](https://github.com/Kufaga/Crusader3D/issues/67) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-032 (#67)](https://github.com/Kufaga/Crusader3D/issues/67) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -560,7 +560,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Схема объектов собственных уровней.  
 **Зависимости:** CR3D-031.  
-**Статус:** [CR3D-033 (#65)](https://github.com/Kufaga/Crusader3D/issues/65) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-033 (#65)](https://github.com/Kufaga/Crusader3D/issues/65) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -574,7 +574,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Контракт для разрешённых WAV и метаданных.  
 **Зависимости:** CR3D-028.  
-**Статус:** [CR3D-034 (#64)](https://github.com/Kufaga/Crusader3D/issues/64) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-034 (#64)](https://github.com/Kufaga/Crusader3D/issues/64) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -588,7 +588,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Описание событий новых миссий.  
 **Зависимости:** CR3D-033.  
-**Статус:** [CR3D-035 (#69)](https://github.com/Kufaga/Crusader3D/issues/69) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-035 (#69)](https://github.com/Kufaga/Crusader3D/issues/69) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -602,7 +602,7 @@
 **Тип:** design. **Epic:** EP-03. **Поток:** S2.  
 **Результат:** Матрица целей, темпа, сложности и разнообразия.  
 **Зависимости:** CR3D-071, CR3D-027, CR3D-088.  
-**Статус:** [CR3D-036 (#59)](https://github.com/Kufaga/Crusader3D/issues/59) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-036 (#59)](https://github.com/Kufaga/Crusader3D/issues/59) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -617,7 +617,7 @@
 **Тип:** documentation. **Epic:** EP-16. **Поток:** S5.  
 **Результат:** Предложение обновления Product Vision и Scope.  
 **Зависимости:** CR3D-001.  
-**Статус:** [CR3D-071 (#53)](https://github.com/Kufaga/Crusader3D/issues/53) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-071 (#53)](https://github.com/Kufaga/Crusader3D/issues/53) — closed; Done, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -633,7 +633,7 @@
 **Тип:** documentation. **Epic:** EP-16. **Поток:** S5.  
 **Результат:** Отдельный проект Roadmap за пределы Alpha.  
 **Зависимости:** CR3D-071.  
-**Статус:** [CR3D-072 (#54)](https://github.com/Kufaga/Crusader3D/issues/54) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-072 (#54)](https://github.com/Kufaga/Crusader3D/issues/54) — closed; Done, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -648,7 +648,7 @@
 **Тип:** architecture. **Epic:** EP-07. **Поток:** S2.  
 **Результат:** ADR границ reader, модели, CLI и Editor.  
 **Зависимости:** CR3D-028, CR3D-071.  
-**Статус:** [CR3D-073 (#68)](https://github.com/Kufaga/Crusader3D/issues/68) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-073 (#68)](https://github.com/Kufaga/Crusader3D/issues/68) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -662,7 +662,7 @@
 **Тип:** architecture. **Epic:** EP-07. **Поток:** S2.  
 **Результат:** ADR о внешнем SDK и границе Unity.  
 **Зависимости:** CR3D-073.  
-**Статус:** [CR3D-074 (#71)](https://github.com/Kufaga/Crusader3D/issues/71) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-074 (#71)](https://github.com/Kufaga/Crusader3D/issues/71) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -678,7 +678,7 @@
 **Тип:** architecture. **Epic:** EP-07. **Поток:** S2.  
 **Результат:** Схемы и migration policy.  
 **Зависимости:** CR3D-029, CR3D-030, CR3D-031, CR3D-032, CR3D-033, CR3D-034, CR3D-035, CR3D-073.  
-**Статус:** [CR3D-075 (#72)](https://github.com/Kufaga/Crusader3D/issues/72) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-075 (#72)](https://github.com/Kufaga/Crusader3D/issues/72) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -692,7 +692,7 @@
 **Тип:** architecture. **Epic:** EP-07. **Поток:** S2.  
 **Результат:** ADR жизненного цикла Unity Editor importer.  
 **Зависимости:** CR3D-075, CR3D-073.  
-**Статус:** [CR3D-076 (#76)](https://github.com/Kufaga/Crusader3D/issues/76) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-076 (#76)](https://github.com/Kufaga/Crusader3D/issues/76) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -706,7 +706,7 @@
 **Тип:** architecture. **Epic:** EP-07. **Поток:** S2.  
 **Результат:** ADR событий и состояний миссий.  
 **Зависимости:** CR3D-035, CR3D-075.  
-**Статус:** [CR3D-077 (#77)](https://github.com/Kufaga/Crusader3D/issues/77) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-077 (#77)](https://github.com/Kufaga/Crusader3D/issues/77) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -720,7 +720,7 @@
 **Тип:** quality. **Epic:** EP-10. **Поток:** S4.  
 **Результат:** Измеримые критерии уровней и кампаний.  
 **Зависимости:** CR3D-071, CR3D-036, CR3D-010.  
-**Статус:** [CR3D-078 (#66)](https://github.com/Kufaga/Crusader3D/issues/66) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-078 (#66)](https://github.com/Kufaga/Crusader3D/issues/66) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -734,7 +734,7 @@
 **Тип:** design. **Epic:** EP-11. **Поток:** S3.  
 **Результат:** Art guide самостоятельного визуального стиля.  
 **Зависимости:** CR3D-071, CR3D-088.  
-**Статус:** [CR3D-079 (#58)](https://github.com/Kufaga/Crusader3D/issues/58) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-079 (#58)](https://github.com/Kufaga/Crusader3D/issues/58) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -749,7 +749,7 @@
 **Тип:** process. **Epic:** EP-16. **Поток:** S5.  
 **Результат:** Рабочие правила требований и scope changes.  
 **Зависимости:** CR3D-071, CR3D-072.  
-**Статус:** [CR3D-080 (#60)](https://github.com/Kufaga/Crusader3D/issues/60) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-080 (#60)](https://github.com/Kufaga/Crusader3D/issues/60) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -764,7 +764,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Распределение задач и ответственности по пяти потокам.  
 **Зависимости:** CR3D-072, CR3D-080.  
-**Статус:** [CR3D-081 (#70)](https://github.com/Kufaga/Crusader3D/issues/70) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-081 (#70)](https://github.com/Kufaga/Crusader3D/issues/70) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -779,7 +779,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Матрица RACI и разрешений.  
 **Зависимости:** CR3D-081.  
-**Статус:** [CR3D-082 (#73)](https://github.com/Kufaga/Crusader3D/issues/73) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-082 (#73)](https://github.com/Kufaga/Crusader3D/issues/73) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -793,7 +793,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Workflow параллельной работы и handoff.  
 **Зависимости:** CR3D-082.  
-**Статус:** [CR3D-083 (#74)](https://github.com/Kufaga/Crusader3D/issues/74) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-083 (#74)](https://github.com/Kufaga/Crusader3D/issues/74) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -807,7 +807,7 @@
 **Тип:** documentation. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Репозиторные инструкции на основе утверждённых правил.  
 **Зависимости:** CR3D-083, CR3D-088.  
-**Статус:** [CR3D-084 (#80)](https://github.com/Kufaga/Crusader3D/issues/80) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-084 (#80)](https://github.com/Kufaga/Crusader3D/issues/80) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -822,7 +822,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Gate checklist и журнал решений.  
 **Зависимости:** CR3D-072, CR3D-078, CR3D-082.  
-**Статус:** [CR3D-085 (#75)](https://github.com/Kufaga/Crusader3D/issues/75) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-085 (#75)](https://github.com/Kufaga/Crusader3D/issues/75) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -837,7 +837,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Оценки, риски и план мощности команды.  
 **Зависимости:** CR3D-081, CR3D-085.  
-**Статус:** [CR3D-086 (#79)](https://github.com/Kufaga/Crusader3D/issues/79) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-086 (#79)](https://github.com/Kufaga/Crusader3D/issues/79) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -852,7 +852,7 @@
 **Тип:** compliance. **Epic:** EP-18. **Поток:** S5.  
 **Результат:** Актуализированная политика и реестр источников.  
 **Зависимости:** CR3D-071.  
-**Статус:** [CR3D-088 (#55)](https://github.com/Kufaga/Crusader3D/issues/55) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-088 (#55)](https://github.com/Kufaga/Crusader3D/issues/55) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
@@ -868,7 +868,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Библиотека чтения собственного тестового формата.  
 **Зависимости:** CR3D-029, CR3D-073, CR3D-074, CR3D-075.  
-**Статус:** [CR3D-037 (#78)](https://github.com/Kufaga/Crusader3D/issues/78) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-037 (#78)](https://github.com/Kufaga/Crusader3D/issues/78) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -883,7 +883,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Чтение индекса и разрешённых записей.  
 **Зависимости:** CR3D-037.  
-**Статус:** [CR3D-038 (#82)](https://github.com/Kufaga/Crusader3D/issues/82) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-038 (#82)](https://github.com/Kufaga/Crusader3D/issues/82) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -897,7 +897,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Преобразование индексированных собственных изображений.  
 **Зависимости:** CR3D-030, CR3D-037.  
-**Статус:** [CR3D-039 (#84)](https://github.com/Kufaga/Crusader3D/issues/84) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-039 (#84)](https://github.com/Kufaga/Crusader3D/issues/84) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -911,7 +911,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Декодирование разрешённой графики.  
 **Зависимости:** CR3D-030, CR3D-038, CR3D-039.  
-**Статус:** [CR3D-040 (#87)](https://github.com/Kufaga/Crusader3D/issues/87) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-040 (#87)](https://github.com/Kufaga/Crusader3D/issues/87) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -925,7 +925,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Загрузка собственных карт в память.  
 **Зависимости:** CR3D-031, CR3D-032, CR3D-038.  
-**Статус:** [CR3D-041 (#85)](https://github.com/Kufaga/Crusader3D/issues/85) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-041 (#85)](https://github.com/Kufaga/Crusader3D/issues/85) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -939,7 +939,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Загрузка списка объектов и свойств.  
 **Зависимости:** CR3D-033, CR3D-038.  
-**Статус:** [CR3D-042 (#88)](https://github.com/Kufaga/Crusader3D/issues/88) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-042 (#88)](https://github.com/Kufaga/Crusader3D/issues/88) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -954,7 +954,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Чтение звуковых метаданных и разрешённого PCM.  
 **Зависимости:** CR3D-034, CR3D-038.  
-**Статус:** [CR3D-043 (#86)](https://github.com/Kufaga/Crusader3D/issues/86) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-043 (#86)](https://github.com/Kufaga/Crusader3D/issues/86) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -968,7 +968,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Парсер декларативных событий новой игры.  
 **Зависимости:** CR3D-035, CR3D-037, CR3D-077.  
-**Статус:** [CR3D-044 (#83)](https://github.com/Kufaga/Crusader3D/issues/83) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-044 (#83)](https://github.com/Kufaga/Crusader3D/issues/83) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -982,7 +982,7 @@
 **Тип:** architecture. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Независимые DTO и валидатор версий.  
 **Зависимости:** CR3D-075, CR3D-037.  
-**Статус:** [CR3D-045 (#81)](https://github.com/Kufaga/Crusader3D/issues/81) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-045 (#81)](https://github.com/Kufaga/Crusader3D/issues/81) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -997,7 +997,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Автономный инструмент импорта собственных данных.  
 **Зависимости:** CR3D-038, CR3D-040, CR3D-041, CR3D-042, CR3D-043, CR3D-044, CR3D-045.  
-**Статус:** [CR3D-046 (#91)](https://github.com/Kufaga/Crusader3D/issues/91) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-046 (#91)](https://github.com/Kufaga/Crusader3D/issues/91) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -1012,7 +1012,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Версионированные JSON-манифесты.  
 **Зависимости:** CR3D-045, CR3D-046.  
-**Статус:** [CR3D-047 (#93)](https://github.com/Kufaga/Crusader3D/issues/93) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-047 (#93)](https://github.com/Kufaga/Crusader3D/issues/93) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -1026,7 +1026,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Экспорт PNG/WAV с метаданными.  
 **Зависимости:** CR3D-040, CR3D-043, CR3D-046.  
-**Статус:** [CR3D-048 (#94)](https://github.com/Kufaga/Crusader3D/issues/94) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-048 (#94)](https://github.com/Kufaga/Crusader3D/issues/94) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -1040,7 +1040,7 @@
 **Тип:** feature. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Воспроизводимый batch import.  
 **Зависимости:** CR3D-047, CR3D-048.  
-**Статус:** [CR3D-049 (#95)](https://github.com/Kufaga/Crusader3D/issues/95) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-049 (#95)](https://github.com/Kufaga/Crusader3D/issues/95) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -1055,7 +1055,7 @@
 **Тип:** testing. **Epic:** EP-04. **Поток:** S2.  
 **Результат:** Отчёт о стабильности конвертера.  
 **Зависимости:** CR3D-049.  
-**Статус:** [CR3D-050 (#96)](https://github.com/Kufaga/Crusader3D/issues/96) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-050 (#96)](https://github.com/Kufaga/Crusader3D/issues/96) — open; Backlog, назначен [M6](https://github.com/Kufaga/Crusader3D/milestone/7).
 
 **Критерии приёмки:**
 
@@ -1072,7 +1072,7 @@
 **Тип:** feature. **Epic:** EP-05. **Поток:** S2.  
 **Результат:** Просмотр собственной карты по JSON.  
 **Зависимости:** CR3D-047, CR3D-050, CR3D-076.  
-**Статус:** [CR3D-051 (#97)](https://github.com/Kufaga/Crusader3D/issues/97) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-051 (#97)](https://github.com/Kufaga/Crusader3D/issues/97) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1086,7 +1086,7 @@
 **Тип:** feature. **Epic:** EP-05. **Поток:** S2.  
 **Результат:** Инспектор объектов уровня.  
 **Зависимости:** CR3D-051, CR3D-042.  
-**Статус:** [CR3D-052 (#99)](https://github.com/Kufaga/Crusader3D/issues/99) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-052 (#99)](https://github.com/Kufaga/Crusader3D/issues/99) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1101,7 +1101,7 @@
 **Тип:** feature. **Epic:** EP-05. **Поток:** S2.  
 **Результат:** Единый сервис пространства.  
 **Зависимости:** CR3D-032, CR3D-051.  
-**Статус:** [CR3D-053 (#98)](https://github.com/Kufaga/Crusader3D/issues/98) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-053 (#98)](https://github.com/Kufaga/Crusader3D/issues/98) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1115,7 +1115,7 @@
 **Тип:** content. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Версионированная связь типа и разрешённого prefab.  
 **Зависимости:** CR3D-033, CR3D-045, CR3D-076.  
-**Статус:** [CR3D-054 (#90)](https://github.com/Kufaga/Crusader3D/issues/90) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-054 (#90)](https://github.com/Kufaga/Crusader3D/issues/90) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1129,7 +1129,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Unity Editor tool с dry run.  
 **Зависимости:** CR3D-050, CR3D-053, CR3D-054.  
-**Статус:** [CR3D-055 (#100)](https://github.com/Kufaga/Crusader3D/issues/100) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-055 (#100)](https://github.com/Kufaga/Crusader3D/issues/100) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1144,7 +1144,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Геометрия пола, стен и перепадов высоты.  
 **Зависимости:** CR3D-055.  
-**Статус:** [CR3D-056 (#102)](https://github.com/Kufaga/Crusader3D/issues/102) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-056 (#102)](https://github.com/Kufaga/Crusader3D/issues/102) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1158,7 +1158,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Согласованные colliders.  
 **Зависимости:** CR3D-056.  
-**Статус:** [CR3D-057 (#104)](https://github.com/Kufaga/Crusader3D/issues/104) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-057 (#104)](https://github.com/Kufaga/Crusader3D/issues/104) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1173,7 +1173,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Проверяемая NavMesh.  
 **Зависимости:** CR3D-057, CR3D-021.  
-**Статус:** [CR3D-058 (#105)](https://github.com/Kufaga/Crusader3D/issues/105) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-058 (#105)](https://github.com/Kufaga/Crusader3D/issues/105) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1187,7 +1187,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Сопоставление дверей, терминалов и собственных объектов.  
 **Зависимости:** CR3D-055, CR3D-054, CR3D-022.  
-**Статус:** [CR3D-059 (#101)](https://github.com/Kufaga/Crusader3D/issues/101) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-059 (#101)](https://github.com/Kufaga/Crusader3D/issues/101) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1202,7 +1202,7 @@
 **Тип:** feature. **Epic:** EP-06. **Поток:** S2.  
 **Результат:** Сценарные триггеры с устойчивыми ID.  
 **Зависимости:** CR3D-055, CR3D-059, CR3D-035.  
-**Статус:** [CR3D-060 (#103)](https://github.com/Kufaga/Crusader3D/issues/103) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-060 (#103)](https://github.com/Kufaga/Crusader3D/issues/103) — open; Backlog, назначен [M7](https://github.com/Kufaga/Crusader3D/milestone/8).
 
 **Критерии приёмки:**
 
@@ -1218,7 +1218,7 @@
 **Тип:** content. **Epic:** EP-11. **Поток:** S3.  
 **Результат:** Модульные модели, материалы и звук для новых уровней.  
 **Зависимости:** CR3D-079, CR3D-054, CR3D-088.  
-**Статус:** [CR3D-061 (#92)](https://github.com/Kufaga/Crusader3D/issues/92) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-061 (#92)](https://github.com/Kufaga/Crusader3D/issues/92) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1233,7 +1233,7 @@
 **Тип:** feature. **Epic:** EP-09. **Поток:** S1.  
 **Результат:** Исполнение декларативных условий и действий.  
 **Зависимости:** CR3D-044, CR3D-060, CR3D-024, CR3D-077.  
-**Статус:** [CR3D-062 (#106)](https://github.com/Kufaga/Crusader3D/issues/106) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-062 (#106)](https://github.com/Kufaga/Crusader3D/issues/106) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1247,7 +1247,7 @@
 **Тип:** content. **Epic:** EP-09. **Поток:** S1.  
 **Результат:** Оригинальный уровень от старта до завершения.  
 **Зависимости:** CR3D-056, CR3D-057, CR3D-058, CR3D-059, CR3D-060, CR3D-061, CR3D-062, CR3D-087.  
-**Статус:** [CR3D-063 (#107)](https://github.com/Kufaga/Crusader3D/issues/107) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-063 (#107)](https://github.com/Kufaga/Crusader3D/issues/107) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1261,7 +1261,7 @@
 **Тип:** testing. **Epic:** EP-10. **Поток:** S4.  
 **Результат:** Отчёт о качестве пилота и инструментария.  
 **Зависимости:** CR3D-063, CR3D-078.  
-**Статус:** [CR3D-064 (#108)](https://github.com/Kufaga/Crusader3D/issues/108) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-064 (#108)](https://github.com/Kufaga/Crusader3D/issues/108) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1276,7 +1276,7 @@
 **Тип:** testing. **Epic:** EP-10. **Поток:** S4.  
 **Результат:** Сводный протокол испытаний управления, боёв и UX.  
 **Зависимости:** CR3D-064, CR3D-078.  
-**Статус:** [CR3D-067 (#109)](https://github.com/Kufaga/Crusader3D/issues/109) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-067 (#109)](https://github.com/Kufaga/Crusader3D/issues/109) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1291,7 +1291,7 @@
 **Тип:** design. **Epic:** EP-08. **Поток:** S3.  
 **Результат:** Брифы новых миссий A/B и план производства.  
 **Зависимости:** CR3D-036, CR3D-078, CR3D-079, CR3D-086.  
-**Статус:** [CR3D-087 (#89)](https://github.com/Kufaga/Crusader3D/issues/89) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-087 (#89)](https://github.com/Kufaga/Crusader3D/issues/89) — open; Backlog, назначен [M8](https://github.com/Kufaga/Crusader3D/milestone/9).
 
 **Критерии приёмки:**
 
@@ -1308,7 +1308,7 @@
 **Тип:** content. **Epic:** EP-12. **Поток:** S3.  
 **Результат:** Комплект оригинальных миссий кампании A.  
 **Зависимости:** CR3D-064, CR3D-067, CR3D-087.  
-**Статус:** [CR3D-065 (#110)](https://github.com/Kufaga/Crusader3D/issues/110) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-065 (#110)](https://github.com/Kufaga/Crusader3D/issues/110) — open; Backlog, назначен [M9](https://github.com/Kufaga/Crusader3D/milestone/10).
 
 **Критерии приёмки:**
 
@@ -1325,7 +1325,7 @@
 **Тип:** content. **Epic:** EP-13. **Поток:** S3.  
 **Результат:** Комплект отличающихся оригинальных миссий кампании B.  
 **Зависимости:** CR3D-065, CR3D-087.  
-**Статус:** [CR3D-066 (#111)](https://github.com/Kufaga/Crusader3D/issues/111) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-066 (#111)](https://github.com/Kufaga/Crusader3D/issues/111) — open; Backlog, назначен [M10](https://github.com/Kufaga/Crusader3D/milestone/11).
 
 **Критерии приёмки:**
 
@@ -1342,7 +1342,7 @@
 **Тип:** testing. **Epic:** EP-14. **Поток:** S4.  
 **Результат:** Регрессионная матрица игровых путей.  
 **Зависимости:** CR3D-065, CR3D-066.  
-**Статус:** [CR3D-068 (#112)](https://github.com/Kufaga/Crusader3D/issues/112) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-068 (#112)](https://github.com/Kufaga/Crusader3D/issues/112) — open; Backlog, назначен [M11](https://github.com/Kufaga/Crusader3D/milestone/12).
 
 **Критерии приёмки:**
 
@@ -1356,7 +1356,7 @@
 **Тип:** quality. **Epic:** EP-14. **Поток:** S4.  
 **Результат:** Оптимизированная проверенная Windows-сборка.  
 **Зависимости:** CR3D-068, CR3D-078.  
-**Статус:** [CR3D-069 (#114)](https://github.com/Kufaga/Crusader3D/issues/114) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-069 (#114)](https://github.com/Kufaga/Crusader3D/issues/114) — open; Backlog, назначен [M11](https://github.com/Kufaga/Crusader3D/milestone/12).
 
 **Критерии приёмки:**
 
@@ -1370,7 +1370,7 @@
 **Тип:** ci. **Epic:** EP-18. **Поток:** S5.  
 **Результат:** Актуальное доказательство build, CI и protection.  
 **Зависимости:** CR3D-004, CR3D-023, CR3D-026, CR3D-068.  
-**Статус:** [CR3D-089 (#113)](https://github.com/Kufaga/Crusader3D/issues/113) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-089 (#113)](https://github.com/Kufaga/Crusader3D/issues/113) — open; Backlog, назначен [M11](https://github.com/Kufaga/Crusader3D/milestone/12).
 
 **Критерии приёмки:**
 
@@ -1384,7 +1384,7 @@
 **Тип:** quality. **Epic:** EP-18. **Поток:** S5.  
 **Результат:** Реестр долга и решения по устаревшим PR.  
 **Зависимости:** CR3D-068, CR3D-089.  
-**Статус:** [CR3D-090 (#115)](https://github.com/Kufaga/Crusader3D/issues/115) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-090 (#115)](https://github.com/Kufaga/Crusader3D/issues/115) — open; Backlog, назначен [M11](https://github.com/Kufaga/Crusader3D/milestone/12).
 
 **Критерии приёмки:**
 
@@ -1401,7 +1401,7 @@
 **Тип:** release. **Epic:** EP-15. **Поток:** S4.  
 **Результат:** Проверяемый release candidate и решение владельца.  
 **Зависимости:** CR3D-068, CR3D-069, CR3D-089, CR3D-090, CR3D-085.  
-**Статус:** [CR3D-070 (#116)](https://github.com/Kufaga/Crusader3D/issues/116) — open; Backlog, плановый Milestone указан в body.
+**Статус:** [CR3D-070 (#116)](https://github.com/Kufaga/Crusader3D/issues/116) — open; Backlog, назначен [M12](https://github.com/Kufaga/Crusader3D/milestone/13).
 
 **Критерии приёмки:**
 
@@ -1412,4 +1412,4 @@
 
 **Проверка:** Release rehearsal и ручной go/no-go.
 
-Версия документа: v1.0.
+Версия документа: v1.1.
