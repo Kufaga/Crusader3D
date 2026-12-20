@@ -101,7 +101,7 @@ Issue определяет результат, критерии и зависи�
 
 ## 6. Git, архитектура и полномочия
 
-Перед стартом git fetch/status/rev-parse, не трогать грязную копию. Одна логическая Issue/PR, существующий naming codex/<issue>-<slug>, обычный gameplay target develop, docs/process main по согласованию. Отдельная ветка и worktree для каждого writer; Git metadata общая, worktree не sandbox. Проверить allowed paths, diff --stat/name-only и полный diff; атомарные commits. Draft PR Refs #номер, Closes лишь после фактической приёмки; владелец отдельно утверждает конкретный reviewed head, затем squash merge, post-merge check и закрытие. Никакого прямого push, force push, reset чужой копии или обхода checks. Синхронизация main/develop узкими PR, выбор изменений по diff; include Backlog, ProjectManagement, Markdownlint и принятый input/tests. Не сливать PR #1 целиком.
+Перед стартом git fetch/status/rev-parse, не трогать грязную копию. Одна логическая Issue/PR, существующий naming `codex/<issue>-<slug>`, обычный gameplay target develop, docs/process main по согласованию. Отдельная ветка и worktree для каждого writer; Git metadata общая, worktree не sandbox. Проверить allowed paths, diff --stat/name-only и полный diff; атомарные commits. Draft PR Refs #номер, Closes лишь после фактической приёмки; владелец отдельно утверждает конкретный reviewed head, затем squash merge, post-merge check и закрытие. Никакого прямого push, force push, reset чужой копии или обхода checks. Синхронизация main/develop узкими PR, выбор изменений по diff; include Backlog, ProjectManagement, Markdownlint и принятый input/tests. Не сливать PR #1 целиком.
 
 | Роль | Чтение | Write | PR draft | Scope/ADR/CI | Merge / close / release / admin |
 | --- | --- | --- | --- | --- | --- |
