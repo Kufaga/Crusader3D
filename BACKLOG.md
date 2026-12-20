@@ -6,6 +6,8 @@
 
 - [Решение O-01](docs/ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
 - [Структура и этапы](docs/ProjectManagement/BACKLOG_STRUCTURE.md)
+- [Дорожная карта: M0–M4 и предварительное расширение M5–M12](docs/08_ROADMAP.md)
+- [Решение O-02: предварительный план](docs/ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
 - [Зависимости и сверка GitHub](docs/ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Правила карточки](docs/ProjectManagement/ISSUE_STANDARD.md)
 
