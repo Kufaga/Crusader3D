@@ -1,6 +1,6 @@
 # Crusader3D — комплект проектной документации
 
-Статус: версия v0.2 утверждена владельцем проекта 2026-12-15. Изменения и уточнения принимаются через PR.
+Историческая базовая версия комплекта v0.2 утверждена владельцем проекта 2026-12-15. Roadmap v1.0 и долгосрочное направление утверждены 2026-12-20; изменения интегрируются через PR.
 
 Crusader3D — независимый проект на Unity 6 и C#, вдохновлённый динамикой изометрических боевиков 1990-х. Это не поставка оригинальной игры и не хранилище её ресурсов.
 
@@ -24,16 +24,18 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 - [Референсные показатели и протокол измерений (проект CR3D-010)](REFERENCE_METRICS.md)
 
-## Управление проектом — утверждённый Backlog v0.3
+## Управление проектом — Backlog и Roadmap
 
 - [O-01 — управление Backlog (принято владельцем 2026-12-20; закрытие при слиянии PR #117)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
-- [Backlog v0.3 — 90 зарегистрированных Issues](../BACKLOG.md)
+- [Backlog — 90 зарегистрированных Issues](../BACKLOG.md)
 - [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
 
-- [O-02 — предварительная расширенная Roadmap](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
+- [O-02 — утверждённое решение по Roadmap](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
 - [План этапов M0–M12](ProjectManagement/MILESTONE_PLAN.md)
 - [Межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md)
+- [Change Request O-02](ProjectManagement/CR-2026-001_O02_ROADMAP.md)
+- [Предварительный аудит Production Readiness](ProjectManagement/PRODUCTION_READINESS_PRELIMINARY_AUDIT.md)
 
 ## Правила актуализации
 
@@ -42,3 +44,6 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 - Milestone связывает изменения с этапом дорожной карты; Issue — с проверяемым результатом.
 - Исходные ресурсы Crusader: No Remorse / No Regret не загружаются ни в Git, ни в LFS, ни в артефакты CI.
 
+Версии изменяемых документов указываются в конце: первичная редакция v1.0, малые правки повышают минорную часть, существенные изменения разделов — мажорную часть. Исторические номера утверждённых baseline сохраняются в тексте и истории Git; неизменённые документы не переписываются ради номера.
+
+Версия документа: v1.0.
