@@ -31,6 +31,10 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 - [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
 
+- [O-02 — предварительная расширенная Roadmap](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
+- [План этапов M0–M12](ProjectManagement/MILESTONE_PLAN.md)
+- [Межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md)
+
 ## Правила актуализации
 
 - Документация изменяется через feature-ветку и Pull Request.
