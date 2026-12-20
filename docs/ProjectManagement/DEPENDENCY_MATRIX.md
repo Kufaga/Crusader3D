@@ -1,8 +1,8 @@
 # Матрица зависимостей CR3D-001–090
 
-Снимок GitHub после импорта на 2026-12-19: main `5cc7a5ba2a94db9bcdf9f10b7f330c953e3fa0f1`, develop `5deedd7673224e77e0d40d0c7f0811a6a8bda4b3`. Все 90 базовых ID сопоставлены с фактическими номерами Issues. 10 closed, 80 open. CR3D-027–090 зарегистрированы как Backlog, без назначения новых GitHub Milestones; M5–M12 в таблице — плановые значения. Оперативный статус берётся из GitHub.
+Снимок GitHub после импорта на 2026-12-19: main `5cc7a5ba2a94db9bcdf9f10b7f330c953e3fa0f1`, develop `5deedd7673224e77e0d40d0c7f0811a6a8bda4b3`. Все 90 базовых ID сопоставлены с фактическими номерами Issues. 10 closed, 80 open. CR3D-027–090 зарегистрированы как Backlog, без назначения новых GitHub Milestones; M5–M12 в таблице — плановые значения. Оперативный статус берётся из GitHub. Сверка 2026-12-20: 90 ID и 205 ссылок совпадают с историческим графом до изменения; ниже утверждённая замена одного ребра по [Change Request](CR-2026-001_O02_ROADMAP.md), ожидающая синхронизации body #53 после слияния документации.
 
-Связи — finish-to-start по результату и evidence. Milestone gates — отдельное условие, не дублированное искусственными рёбрами; последующие карточки не обходят утверждение M0–M4 и последовательность организационных решений. Для CR3D-002 «утверждение первоначального документа» — историческое внешнее условие, первоначальный импорт уже завершён.
+Связи — finish-to-start по результату и evidence. Milestone gates — отдельное условие, не дублированное искусственными рёбрами; последующие карточки не обходят утверждение M0–M4 и последовательность организационных решений, кроме согласованного раннего исполнения CR3D-071/072. Реализация M5 только после G4 и пересмотра Roadmap. Для CR3D-002 «утверждение первоначального документа» — историческое внешнее условие, первоначальный импорт уже завершён.
 
 | ID | GitHub Issue / статус | M | Epic | Stream | Прямые зависимости |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@
 | CR3D-068 | [#112](https://github.com/Kufaga/Crusader3D/issues/112) / open | M11 | EP-14 | S4 | [CR3D-065](https://github.com/Kufaga/Crusader3D/issues/110), [CR3D-066](https://github.com/Kufaga/Crusader3D/issues/111) |
 | CR3D-069 | [#114](https://github.com/Kufaga/Crusader3D/issues/114) / open | M11 | EP-14 | S4 | [CR3D-068](https://github.com/Kufaga/Crusader3D/issues/112), [CR3D-078](https://github.com/Kufaga/Crusader3D/issues/66) |
 | CR3D-070 | [#116](https://github.com/Kufaga/Crusader3D/issues/116) / open | M12 | EP-15 | S4 | [CR3D-068](https://github.com/Kufaga/Crusader3D/issues/112), [CR3D-069](https://github.com/Kufaga/Crusader3D/issues/114), [CR3D-089](https://github.com/Kufaga/Crusader3D/issues/113), [CR3D-090](https://github.com/Kufaga/Crusader3D/issues/115), [CR3D-085](https://github.com/Kufaga/Crusader3D/issues/75) |
-| CR3D-071 | [#53](https://github.com/Kufaga/Crusader3D/issues/53) / open | M5 | EP-16 | S5 | [CR3D-026](https://github.com/Kufaga/Crusader3D/issues/27) |
+| CR3D-071 | [#53](https://github.com/Kufaga/Crusader3D/issues/53) / open | M5 | EP-16 | S5 | [CR3D-001](https://github.com/Kufaga/Crusader3D/issues/2) |
 | CR3D-072 | [#54](https://github.com/Kufaga/Crusader3D/issues/54) / open | M5 | EP-16 | S5 | [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53) |
 | CR3D-073 | [#68](https://github.com/Kufaga/Crusader3D/issues/68) / open | M5 | EP-07 | S2 | [CR3D-028](https://github.com/Kufaga/Crusader3D/issues/57), [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53) |
 | CR3D-074 | [#71](https://github.com/Kufaga/Crusader3D/issues/71) / open | M5 | EP-07 | S2 | [CR3D-073](https://github.com/Kufaga/Crusader3D/issues/68) |
@@ -99,12 +99,14 @@
 
 ## Проверка графа
 
-- 90 из 90 Issue-ссылок и все 205 ссылок прямых зависимостей в этой матрице сверены с реальными GitHub-номерами. В body 64 новых Issues проверены все 152 прямые ссылки; 53 исторические зависимости сохранены в матрице без переписывания старых карточек.
+- Все 90 Issue-ссылок и 205 прямых зависимостей до замены сверены по действующим номерам и ID. После замены все ссылки графа корректны; body #53 ещё отражает старую зависимость до синхронизации. Историческая сверка 152 ссылок в body 64 новых Issues и 53 исторических зависимостей сохранена в O-01.
 - Всего 90 уникальных вершин, 205 прямых рёбер; 26 старых и 64 новых. Нет неизвестных/самозависимых ID, циклов и зависимостей на более поздний Milestone.
 - Зависимость не требует, чтобы ID был меньше: например, CR3D-012 ждёт CR3D-013, CR3D-027 ждёт CR3D-071. Нумерация не является порядком исполнения.
-- Один допустимый топологический порядок (без дополнительных gate-ограничений): CR3D-001, CR3D-002, CR3D-003, CR3D-005, CR3D-008, CR3D-006, CR3D-009, CR3D-004, CR3D-007, CR3D-010, CR3D-011, CR3D-013, CR3D-012, CR3D-014, CR3D-015, CR3D-016, CR3D-017, CR3D-018, CR3D-019, CR3D-020, CR3D-021, CR3D-022, CR3D-023, CR3D-024, CR3D-025, CR3D-026, CR3D-071, CR3D-027, CR3D-088, CR3D-028, CR3D-029, CR3D-030, CR3D-031, CR3D-032, CR3D-033, CR3D-034, CR3D-035, CR3D-036, CR3D-073, CR3D-074, CR3D-075, CR3D-037, CR3D-038, CR3D-039, CR3D-040, CR3D-041, CR3D-042, CR3D-043, CR3D-077, CR3D-044, CR3D-045, CR3D-046, CR3D-047, CR3D-048, CR3D-049, CR3D-050, CR3D-076, CR3D-051, CR3D-052, CR3D-053, CR3D-054, CR3D-055, CR3D-056, CR3D-057, CR3D-058, CR3D-059, CR3D-060, CR3D-079, CR3D-061, CR3D-062, CR3D-078, CR3D-072, CR3D-080, CR3D-081, CR3D-082, CR3D-085, CR3D-086, CR3D-087, CR3D-063, CR3D-064, CR3D-067, CR3D-065, CR3D-066, CR3D-068, CR3D-069, CR3D-089, CR3D-090, CR3D-070, CR3D-083, CR3D-084.
+- Один допустимый топологический порядок (без дополнительных gate-ограничений): CR3D-001, CR3D-002, CR3D-003, CR3D-005, CR3D-006, CR3D-007, CR3D-008, CR3D-009, CR3D-004, CR3D-010, CR3D-011, CR3D-013, CR3D-012, CR3D-014, CR3D-015, CR3D-016, CR3D-017, CR3D-018, CR3D-019, CR3D-020, CR3D-021, CR3D-022, CR3D-023, CR3D-024, CR3D-025, CR3D-026, CR3D-071, CR3D-027, CR3D-072, CR3D-080, CR3D-081, CR3D-082, CR3D-083, CR3D-088, CR3D-028, CR3D-029, CR3D-030, CR3D-031, CR3D-032, CR3D-033, CR3D-034, CR3D-035, CR3D-036, CR3D-073, CR3D-074, CR3D-075, CR3D-037, CR3D-038, CR3D-039, CR3D-040, CR3D-041, CR3D-042, CR3D-043, CR3D-045, CR3D-076, CR3D-054, CR3D-077, CR3D-044, CR3D-046, CR3D-047, CR3D-048, CR3D-049, CR3D-050, CR3D-051, CR3D-052, CR3D-053, CR3D-055, CR3D-056, CR3D-057, CR3D-058, CR3D-059, CR3D-060, CR3D-062, CR3D-078, CR3D-079, CR3D-061, CR3D-084, CR3D-085, CR3D-086, CR3D-087, CR3D-063, CR3D-064, CR3D-067, CR3D-065, CR3D-066, CR3D-068, CR3D-069, CR3D-089, CR3D-090, CR3D-070.
 - Ключевые маршруты: M0 → CR3D-017 → CR3D-023 → CR3D-025 → CR3D-026; CR3D-071 → CR3D-073 → CR3D-075 → CR3D-037/045 → CR3D-050 → CR3D-055–060 → CR3D-063 → CR3D-064/067 → CR3D-065 → CR3D-066 → CR3D-068/069 → CR3D-070. Это примеры связей и gates, а не расчёт календарного critical path; он возможен только после оценок.
 
 ## Применение
 
 При изменении критериев или зависимости проводится [change review](CHANGE_MANAGEMENT.md), повторная проверка циклов и связи с этапом. После импорта ссылки на все Issue numbers уже заполнены. При дальнейших изменениях обновлять снимок по фактическим данным GitHub, не переиспользовать ID и не переписывать историю.
+
+Версия документа: v1.0.
