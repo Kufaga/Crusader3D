@@ -31,7 +31,8 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 - [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
 
-- [O-02 — утверждённое решение по Roadmap](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
+- [O-02 — закрыта, Roadmap и Milestones синхронизированы](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
+- [Итоговый отчёт O-02](ProjectManagement/O-02_ACCEPTANCE_REPORT.md)
 - [План этапов M0–M12](ProjectManagement/MILESTONE_PLAN.md)
 - [Межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md)
 - [Change Request O-02](ProjectManagement/CR-2026-001_O02_ROADMAP.md)
@@ -46,4 +47,4 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 Версии изменяемых документов указываются в конце: первичная редакция v1.0, малые правки повышают минорную часть, существенные изменения разделов — мажорную часть. Исторические номера утверждённых baseline сохраняются в тексте и истории Git; неизменённые документы не переписываются ради номера.
 
-Версия документа: v1.0.
+Версия документа: v1.1.

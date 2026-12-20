@@ -7,7 +7,7 @@
 | ID | CR-2026-001 |
 | Инициатор | Координатор проекта |
 | Дата | 2026-12-20 |
-| Статус | Accepted: владелец утвердил предложенный вариант в чате 2026-12-20; интеграция ожидается |
+| Статус | Accepted: владелец утвердил предложенный вариант в чате 2026-12-20; интегрировано и синхронизировано 2026-12-20 |
 | Baseline | [PR #119](https://github.com/Kufaga/Crusader3D/pull/119), [main 4eafa73](https://github.com/Kufaga/Crusader3D/commit/4eafa739a1eabe507918107501d2801236c4d728) |
 | Карточки | [CR3D-071 (#53)](https://github.com/Kufaga/Crusader3D/issues/53), [CR3D-072 (#54)](https://github.com/Kufaga/Crusader3D/issues/54), [CR3D-026 (#27)](https://github.com/Kufaga/Crusader3D/issues/27) |
 
@@ -35,6 +35,6 @@
 
 ## Реализация и evidence
 
-[Предварительный аудит](PRODUCTION_READINESS_PRELIMINARY_AUDIT.md), [Roadmap](../08_ROADMAP.md), [Product Vision](../01_PRODUCT_VISION.md), [Scope](../02_SCOPE.md), [матрица](DEPENDENCY_MATRIX.md), [межэтапные связи](MILESTONE_DEPENDENCIES.md) и [порядок O-02](O-02_ROADMAP_MANAGEMENT.md) подготовлены к отдельному PR. После его принятия сверить GitHub body #53, создание 8 Milestones, назначение 64 существующих Issues и последовательную приёмку #53/#54. Итоговый отчёт и ссылки на PR/CI фиксируются при завершении O-02. Следующие организационные проблемы не входят в изменение.
+[Предварительный аудит](PRODUCTION_READINESS_PRELIMINARY_AUDIT.md), [Roadmap](../08_ROADMAP.md), [Product Vision](../01_PRODUCT_VISION.md), [Scope](../02_SCOPE.md), [матрица](DEPENDENCY_MATRIX.md), [межэтапные связи](MILESTONE_DEPENDENCIES.md) и [порядок O-02](O-02_ROADMAP_MANAGEMENT.md) интегрированы [PR #120](https://github.com/Kufaga/Crusader3D/pull/120). После принятия PR синхронизирован body #53, созданы 8 Milestones, назначены 64 существующих Issues, #53/#54 последовательно закрыты. [Итоговый отчёт](O-02_ACCEPTANCE_REPORT.md) фиксирует сверку и evidence. Следующие организационные проблемы не входят в изменение.
 
-Версия документа: v1.0.
+Версия документа: v1.1.

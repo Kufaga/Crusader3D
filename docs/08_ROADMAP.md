@@ -46,7 +46,7 @@
 
 ## Расширение O-02 — M5–M12
 
-Владелец утвердил структуру Roadmap v1.0 2026-12-20; предварительная версия была интегрирована [PR #119](https://github.com/Kufaga/Crusader3D/pull/119). M0–M4 выше сохранены. Интеграция настоящей редакции, синхронизация GitHub и приёмка CR3D-071/072 выполняются по [решению O-02](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md). GitHub Milestones M5–M12 создаются только после принятия документационного PR.
+Владелец утвердил структуру Roadmap v1.0 2026-12-20; предварительная версия была интегрирована [PR #119](https://github.com/Kufaga/Crusader3D/pull/119). M0–M4 выше сохранены. Редакция утверждённой структуры интегрирована [PR #120](https://github.com/Kufaga/Crusader3D/pull/120). Синхронизация завершена 2026-12-20: [13 GitHub Milestones](https://github.com/Kufaga/Crusader3D/milestones), все 90 задач назначены этапам, CR3D-071/072 закрыты. См. [решение O-02](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md) и [отчёт](ProjectManagement/O-02_ACCEPTANCE_REPORT.md). Структура Roadmap v1.0 не изменена; редакция документа обновляет фактический статус.
 
 | Этап | Название | Задач | Результат |
 | --- | --- | --- | --- |
@@ -82,4 +82,4 @@
 - Календарные сроки и критический путь CPM определяются после CR3D-086 и оценки ресурсов. Плановые этапы не равны единицам времени.
 - Подробности: [O-02](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md), [план этапов](ProjectManagement/MILESTONE_PLAN.md), [межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md).
 
-Версия документа: v1.0.
+Версия документа: v1.1.
