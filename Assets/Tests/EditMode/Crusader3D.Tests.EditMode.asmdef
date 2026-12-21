@@ -1,7 +1,7 @@
 {
   "name": "Crusader3D.Tests.EditMode",
   "rootNamespace": "Crusader3D.Tests.EditMode",
-  "references": [],
+  "references": ["Crusader3D.Input", "Unity.InputSystem"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"]
 }

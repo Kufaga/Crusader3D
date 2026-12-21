@@ -1,6 +1,8 @@
 # Crusader3D — комплект проектной документации
 
-Статус: версия v0.2 утверждена владельцем проекта 2026-12-15. Изменения и уточнения принимаются через PR.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. Разрешение на реализацию карточек M0.5 ещё не выдано. G0 и отдельные условия допуска сохраняются.
+
+Историческая базовая версия комплекта v0.2 утверждена владельцем проекта 2026-12-15. Roadmap v1.0 и долгосрочное направление утверждены 2026-12-20; изменения интегрируются через PR.
 
 Crusader3D — независимый проект на Unity 6 и C#, вдохновлённый динамикой изометрических боевиков 1990-х. Это не поставка оригинальной игры и не хранилище её ресурсов.
 
@@ -20,6 +22,35 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 12. [Политика ресурсов и IP](12_ASSET_AND_IP_POLICY.md)
 13. [Риски и решения](13_RISKS_AND_DECISIONS.md)
 
+## Материалы этапа 0
+
+- [Референсные показатели и протокол измерений (проект CR3D-010)](REFERENCE_METRICS.md)
+
+## Управление проектом — Backlog и Roadmap
+
+- [Единый реестр проблем и технического долга v2.2](PROJECT_PROBLEMS.md)
+- [Матрица трассировки проблем → CR3D/AGT → этап → критерий](ProjectManagement/PROBLEM_TRACEABILITY_MATRIX.md)
+
+- [O-01 — управление Backlog (закрыта 2026-12-20; PR #117)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
+- [Backlog — 90 зарегистрированных Issues](../BACKLOG.md)
+- [Матрица зависимостей и фактических номеров Issues](ProjectManagement/DEPENDENCY_MATRIX.md)
+- [Итоговый отчёт O-01](ProjectManagement/O-01_ACCEPTANCE_REPORT.md)
+
+- [O-02 — закрыта, Roadmap и Milestones синхронизированы](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
+- [Итоговый отчёт O-02](ProjectManagement/O-02_ACCEPTANCE_REPORT.md)
+- [План этапов M0–M12](ProjectManagement/MILESTONE_PLAN.md)
+- [Межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md)
+- [Change Request O-02](ProjectManagement/CR-2026-001_O02_ROADMAP.md)
+- [Предварительный аудит Production Readiness](ProjectManagement/PRODUCTION_READINESS_PRELIMINARY_AUDIT.md)
+
+## AgentWork — M0.5
+
+- [CR-2026-002 — введение окна M0.5](ProjectManagement/CR-2026-002_M05_AGENTWORK.md)
+- [План агентской разработки AW0–AW5](AgentWork/AGENTWORK_IMPLEMENTATION_PLAN.md)
+- [Чек-лист готовности](AgentWork/AGENT_READINESS_CHECKLIST.md)
+
+CR принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются.
+
 ## Правила актуализации
 
 - Документация изменяется через feature-ветку и Pull Request.
@@ -27,3 +58,6 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 - Milestone связывает изменения с этапом дорожной карты; Issue — с проверяемым результатом.
 - Исходные ресурсы Crusader: No Remorse / No Regret не загружаются ни в Git, ни в LFS, ни в артефакты CI.
 
+Версии изменяемых документов указываются в конце: первичная редакция v1.0, малые правки повышают минорную часть, существенные изменения разделов — мажорную часть. Исторические номера утверждённых baseline сохраняются в тексте и истории Git; неизменённые документы не переписываются ради номера.
+
+Версия документа: v2.2.

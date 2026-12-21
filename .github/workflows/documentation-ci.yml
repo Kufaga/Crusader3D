@@ -15,9 +15,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: DavidAnson/markdownlint-cli2-action@v25.0.0
+      - uses: actions/setup-node@v7
         with:
-          globs: 'README.md CONTRIBUTING.md docs/*.md .github/*.md'
+          node-version: '24'
+          package-manager-cache: false
+      - name: Lint every tracked Markdown file and test coverage
+        run: bash .github/scripts/check-markdown.sh --self-test
 
   links:
     runs-on: ubuntu-latest
