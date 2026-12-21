@@ -7,7 +7,7 @@
 | ID | Проверка | Доказательство / решение |
 | --- | --- | --- |
 | E1 | CR принят, актуальная документация интегрирована | PR, SHA, CI — TBD |
-| E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. Решение G0 ожидается |
+| E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
 | E3 | Актуальные main/develop и согласованная общая база | [PR #126](https://github.com/Kufaga/Crusader3D/pull/126) — 0 отличающихся файлов на 2026-12-21. Перед стартом повторно сверить SHA и CI |
 | E4 | DoR каждого задания, полномочия, среда, лимиты | Task Contract, журнал — TBD |
 
