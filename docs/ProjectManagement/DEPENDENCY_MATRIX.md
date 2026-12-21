@@ -2,7 +2,7 @@
 
 Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. Разрешение на реализацию карточек M0.5 ещё не выдано. G0 и отдельные условия допуска сохраняются.
 
-Снимок GitHub после синхронизации O-02 на 2026-12-20: итоговая документация main PR #121 (`d7622ab733b0f8cafd4bcac86544dc77d0312b1c`), develop `5deedd7673224e77e0d40d0c7f0811a6a8bda4b3`. Все 90 базовых ID сопоставлены с фактическими номерами Issues: 12 closed, 78 open; все назначены 13 GitHub Milestones без дат. Утверждённая замена одного ребра по [Change Request](CR-2026-001_O02_ROADMAP.md) синхронизирована в body #53. Оперативный статус берётся из GitHub. [Итоговый отчёт O-02](O-02_ACCEPTANCE_REPORT.md).
+Сверка карточек от 2026-12-21. Все 90 базовых ID сопоставлены с Issues, 13 closed, 77 open; все назначены 13 GitHub Milestones без дат. Утверждённая замена одного ребра по [Change Request](CR-2026-001_O02_ROADMAP.md) синхронизирована в body #53. Оперативный статус берётся из GitHub. [Итоговый отчёт O-02](O-02_ACCEPTANCE_REPORT.md).
 
 Связи — finish-to-start по результату и evidence. Milestone gates — отдельное условие, не дублированное искусственными рёбрами; последующие карточки не обходят утверждение M0–M4 и последовательность организационных решений, кроме исторического раннего исполнения CR3D-071/072 и принятого [CR-2026-002](CR-2026-002_M05_AGENTWORK.md): CR3D-080, CR3D-081, CR3D-082, CR3D-083, CR3D-088 и CR3D-084 в M0.5 после G0, DoR и отдельного согласия. Таблица и рёбра неизменны; реализация остальных M5 только после G4 и пересмотра Roadmap. Для CR3D-002 «утверждение первоначального документа» — историческое внешнее условие, первоначальный импорт уже завершён.
 
@@ -11,7 +11,7 @@
 | CR3D-001 | [#2](https://github.com/Kufaga/Crusader3D/issues/2) / closed | M0 | EP-01 | S5 | — |
 | CR3D-002 | [#3](https://github.com/Kufaga/Crusader3D/issues/3) / closed | M0 | EP-01 | S5 | [CR3D-001](https://github.com/Kufaga/Crusader3D/issues/2) |
 | CR3D-003 | [#4](https://github.com/Kufaga/Crusader3D/issues/4) / closed | M0 | EP-01 | S5 | [CR3D-001](https://github.com/Kufaga/Crusader3D/issues/2) |
-| CR3D-004 | [#5](https://github.com/Kufaga/Crusader3D/issues/5) / open | M0 | EP-01 | S5 | [CR3D-003](https://github.com/Kufaga/Crusader3D/issues/4), [CR3D-008](https://github.com/Kufaga/Crusader3D/issues/9), [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10) |
+| CR3D-004 | [#5](https://github.com/Kufaga/Crusader3D/issues/5) / closed | M0 | EP-01 | S5 | [CR3D-003](https://github.com/Kufaga/Crusader3D/issues/4), [CR3D-008](https://github.com/Kufaga/Crusader3D/issues/9), [CR3D-009](https://github.com/Kufaga/Crusader3D/issues/10) |
 | CR3D-005 | [#6](https://github.com/Kufaga/Crusader3D/issues/6) / closed | M0 | EP-01 | S5 | [CR3D-001](https://github.com/Kufaga/Crusader3D/issues/2) |
 | CR3D-006 | [#7](https://github.com/Kufaga/Crusader3D/issues/7) / closed | M0 | EP-01 | S5 | [CR3D-005](https://github.com/Kufaga/Crusader3D/issues/6) |
 | CR3D-007 | [#8](https://github.com/Kufaga/Crusader3D/issues/8) / closed | M0 | EP-07 | S2 | [CR3D-006](https://github.com/Kufaga/Crusader3D/issues/7) |
