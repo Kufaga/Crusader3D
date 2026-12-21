@@ -1,14 +1,14 @@
 # Критерии готовности AgentWork
 
-Статус: содержание согласовано владельцем 2026-12-20 и принято в main через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123); доказательства не заполнены. Этот документ — приложение к [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md) и [плану AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), не акт приёмки. G0.5 не является Milestone GitHub и не подменяет G0–G12.
+Статус: содержание согласовано владельцем 2026-12-20 и принято в main через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123); доказательства заполнены частично. Этот документ — приложение к [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md) и [плану AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), не акт приёмки. G0.5 не является Milestone GitHub и не подменяет G0–G12.
 
 ## Допуск к M0.5
 
 | ID | Проверка | Доказательство / решение |
 | --- | --- | --- |
 | E1 | CR принят, актуальная документация интегрирована | PR, SHA, CI — TBD |
-| E2 | CR3D-004 выполнена, G0 принят владельцем | Безопасный тест на отдельной ветке, Issue, решение — TBD |
-| E3 | Актуальные main/develop и согласованная общая база | Diff, SHA, CI узких PR — TBD |
+| E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
+| E3 | Актуальные main/develop и согласованная общая база | [PR #126](https://github.com/Kufaga/Crusader3D/pull/126) — 0 отличающихся файлов на 2026-12-21. Перед стартом повторно сверить SHA и CI |
 | E4 | DoR каждого задания, полномочия, среда, лимиты | Task Contract, журнал — TBD |
 
 ## Допуск G0.5 — ограниченное использование агентской разработки M1
