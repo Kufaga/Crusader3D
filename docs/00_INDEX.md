@@ -38,6 +38,11 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 - [O-02 — закрыта, Roadmap и Milestones синхронизированы](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
 - [Итоговый отчёт O-02](ProjectManagement/O-02_ACCEPTANCE_REPORT.md)
+- [O-05 — приёмка CR3D-080](ProjectManagement/CR3D-080_CONTROL_REPORT.md)
+- [Регламент управления изменениями](ProjectManagement/CHANGE_MANAGEMENT.md)
+- [Реестр решений](ProjectManagement/DECISION_REGISTER.md)
+- [Трассировка требований](ProjectManagement/REQUIREMENTS_TRACEABILITY.md)
+- [Машиночитаемый реестр требований](ProjectManagement/REQUIREMENTS_REGISTER.json)
 - [План этапов M0–M12](ProjectManagement/MILESTONE_PLAN.md)
 - [Межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md)
 - [Change Request O-02](ProjectManagement/CR-2026-001_O02_ROADMAP.md)
@@ -46,13 +51,14 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 ## AgentWork — M0.5
 
 - [CR-2026-002 — введение окна M0.5](ProjectManagement/CR-2026-002_M05_AGENTWORK.md)
+- [CR-2026-003 — гибридный режим (принят через PR #143)](ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md)
 - [План агентской разработки AW0–AW5](AgentWork/AGENTWORK_IMPLEMENTATION_PLAN.md)
 - [Чек-лист готовности](AgentWork/AGENT_READINESS_CHECKLIST.md)
 - [Аудит локальной среды M0.5, включая Windows-среду](AgentWork/LOCAL_ENVIRONMENT_AUDIT.md)
 - [Инвентаризация локальных Git-копий (Windows)](AgentWork/LOCAL_GIT_INVENTORY.md)
 - [Консолидация облачной и Windows-среды Codex, решение ENV-R01](AgentWork/CLOUD_ENVIRONMENT_CONSOLIDATION.md)
 
-CR принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются.
+CR-2026-002 принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются. Редакция Hybrid AgentWork принята 2026-12-24 через PR #143; CR3D-080/O-05 закрыты через PR #138. CR3D-081 и техническая реализация не разрешены. ENVIRONMENT_SETUP планируется в AW3.
 
 ## Правила актуализации
 
@@ -63,4 +69,4 @@ CR принят в main через PR #123; выполнение карточе�
 
 Версии изменяемых документов указываются в конце: первичная редакция v1.0, малые правки повышают минорную часть, существенные изменения разделов — мажорную часть. Исторические номера утверждённых baseline сохраняются в тексте и истории Git; неизменённые документы не переписываются ради номера.
 
-Версия документа: v2.8.
+Версия документа: v2.10.

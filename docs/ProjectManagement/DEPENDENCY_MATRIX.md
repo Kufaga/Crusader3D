@@ -1,8 +1,8 @@
 # Матрица зависимостей CR3D-001–090
 
-Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. Разрешение на реализацию карточек M0.5 ещё не выдано. G0 и отдельные условия допуска сохраняются.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. CR3D-080/O-05 приняты 2026-12-24; дальнейшие карточки требуют отдельного допуска, CR3D-081 и техническая реализация Hybrid AgentWork пока не разрешены. G0 и остальные условия допуска сохраняются.
 
-Сверка карточек от 2026-12-21. Все 90 базовых ID сопоставлены с Issues, 13 closed, 77 open; все назначены 13 GitHub Milestones без дат. Утверждённая замена одного ребра по [Change Request](CR-2026-001_O02_ROADMAP.md) синхронизирована в body #53. Оперативный статус берётся из GitHub. [Итоговый отчёт O-02](O-02_ACCEPTANCE_REPORT.md).
+Сверка карточек от 2026-12-24. Все 90 базовых ID сопоставлены с Issues, 14 closed, 76 open; все назначены 13 GitHub Milestones без дат. Утверждённая замена одного ребра по [Change Request](CR-2026-001_O02_ROADMAP.md) синхронизирована в body #53. Оперативный статус берётся из GitHub. [Итоговый отчёт O-02](O-02_ACCEPTANCE_REPORT.md).
 
 Связи — finish-to-start по результату и evidence. Milestone gates — отдельное условие, не дублированное искусственными рёбрами; последующие карточки не обходят утверждение M0–M4 и последовательность организационных решений, кроме исторического раннего исполнения CR3D-071/072 и принятого [CR-2026-002](CR-2026-002_M05_AGENTWORK.md): CR3D-080, CR3D-081, CR3D-082, CR3D-083, CR3D-088 и CR3D-084 в M0.5 после G0, DoR и отдельного согласия. Таблица и рёбра неизменны; реализация остальных M5 только после G4 и пересмотра Roadmap. Для CR3D-002 «утверждение первоначального документа» — историческое внешнее условие, первоначальный импорт уже завершён.
 
@@ -87,7 +87,7 @@
 | CR3D-077 | [#77](https://github.com/Kufaga/Crusader3D/issues/77) / open | M5 | EP-07 | S2 | [CR3D-035](https://github.com/Kufaga/Crusader3D/issues/69), [CR3D-075](https://github.com/Kufaga/Crusader3D/issues/72) |
 | CR3D-078 | [#66](https://github.com/Kufaga/Crusader3D/issues/66) / open | M5 | EP-10 | S4 | [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53), [CR3D-036](https://github.com/Kufaga/Crusader3D/issues/59), [CR3D-010](https://github.com/Kufaga/Crusader3D/issues/11) |
 | CR3D-079 | [#58](https://github.com/Kufaga/Crusader3D/issues/58) / open | M5 | EP-11 | S3 | [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53), [CR3D-088](https://github.com/Kufaga/Crusader3D/issues/55) |
-| CR3D-080 | [#60](https://github.com/Kufaga/Crusader3D/issues/60) / open | M5 | EP-16 | S5 | [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53), [CR3D-072](https://github.com/Kufaga/Crusader3D/issues/54) |
+| CR3D-080 | [#60](https://github.com/Kufaga/Crusader3D/issues/60) / closed | M5 | EP-16 | S5 | [CR3D-071](https://github.com/Kufaga/Crusader3D/issues/53), [CR3D-072](https://github.com/Kufaga/Crusader3D/issues/54) |
 | CR3D-081 | [#70](https://github.com/Kufaga/Crusader3D/issues/70) / open | M5 | EP-17 | S5 | [CR3D-072](https://github.com/Kufaga/Crusader3D/issues/54), [CR3D-080](https://github.com/Kufaga/Crusader3D/issues/60) |
 | CR3D-082 | [#73](https://github.com/Kufaga/Crusader3D/issues/73) / open | M5 | EP-17 | S5 | [CR3D-081](https://github.com/Kufaga/Crusader3D/issues/70) |
 | CR3D-083 | [#74](https://github.com/Kufaga/Crusader3D/issues/74) / open | M5 | EP-17 | S5 | [CR3D-082](https://github.com/Kufaga/Crusader3D/issues/73) |
@@ -111,4 +111,4 @@
 
 При изменении критериев или зависимости проводится [change review](CHANGE_MANAGEMENT.md), повторная проверка циклов и связи с этапом. После импорта ссылки на все Issue numbers уже заполнены. При дальнейших изменениях обновлять снимок по фактическим данным GitHub, не переиспользовать ID и не переписывать историю.
 
-Версия документа: v1.4.
+Версия документа: v1.6.
