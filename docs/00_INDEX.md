@@ -55,11 +55,16 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 - [План агентской разработки AW0–AW5](AgentWork/AGENTWORK_IMPLEMENTATION_PLAN.md)
 - [Чек-лист готовности](AgentWork/AGENT_READINESS_CHECKLIST.md)
 - [Task Contract CR3D-081 и проверка DoR](ProjectManagement/CR3D-081_TASK_CONTRACT.md)
+- [O-03 — управление потоками](ProjectManagement/O-03_WORKSTREAM_MANAGEMENT.md)
+- [Паспорта потоков](ProjectManagement/WORKSTREAMS.md)
+- [Матрица ответственности CR3D-001–090](ProjectManagement/WORKSTREAM_RESPONSIBILITY_MATRIX.md)
+- [Межпоточный handoff](ProjectManagement/CROSS_STREAM_HANDOFF.md)
+- [Отчёт CR3D-081](ProjectManagement/O-03_ACCEPTANCE_REPORT.md)
 - [Аудит локальной среды M0.5, включая Windows-среду](AgentWork/LOCAL_ENVIRONMENT_AUDIT.md)
 - [Инвентаризация локальных Git-копий (Windows)](AgentWork/LOCAL_GIT_INVENTORY.md)
 - [Консолидация облачной и Windows-среды Codex, решение ENV-R01](AgentWork/CLOUD_ENVIRONMENT_CONSOLIDATION.md)
 
-CR-2026-002 принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются. Редакция Hybrid AgentWork принята 2026-12-24 через PR #143; CR3D-080/O-05 закрыты через PR #138. O-09 устранена по проверке четырёх чатов. Task Contract CR3D-081 подготовлен к согласованию; реализация требует отдельного допуска. Техническая реализация требует собственного разрешения. ENVIRONMENT_SETUP планируется в AW3.
+CR-2026-002 принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются. Редакция Hybrid AgentWork принята 2026-12-24 через PR #143; CR3D-080/O-05 закрыты через PR #138. O-09 устранена по проверке четырёх чатов. Task Contract CR3D-081 принят, реализация разрешена владельцем; результат O-03 представлен на приёмку. Техническая реализация требует собственного разрешения. ENVIRONMENT_SETUP планируется в AW3.
 
 ## Правила актуализации
 
