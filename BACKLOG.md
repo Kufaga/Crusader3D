@@ -1,6 +1,6 @@
 # Backlog Crusader3D: CR3D-001–090
 
-Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. Разрешение на реализацию карточек M0.5 ещё не выдано. G0 и отдельные условия допуска сохраняются.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. На 2026-12-24 CR3D-080 принята и закрыта по [PR #138](https://github.com/Kufaga/Crusader3D/pull/138); закрыты 14 из 90 Issues, открыты 76 (сверка GitHub). G0 и отдельные условия допуска сохраняются; CR3D-081 и техническая реализация Hybrid AgentWork не разрешены.
 
 Историческая версия 0.3 — утверждённый Backlog O-01 (2026-12-19, [PR #52](https://github.com/Kufaga/Crusader3D/pull/52)). Снимок после импорта: 90 базовых задач CR3D-001–090 (26 существующих и 64 новых); все зарегистрированы в GitHub Issues, 80 открыты, 10 закрыты. Существующий baseline v0.1 приведён ниже без изменения текста карточек и критериев; упоминание «ровно 26» в CR3D-002 относится к первоначальному импорту, а не к будущему лимиту. Общий Definition of Done распространяется на все 90 задач. Источник оперативного статуса — GitHub Issues; статусы в Markdown являются снимком, не синхронизируются автоматически.
 
@@ -8,7 +8,7 @@
 
 - [Решение O-01](docs/ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
 - [Структура и этапы](docs/ProjectManagement/BACKLOG_STRUCTURE.md)
-- [Дорожная карта: M0–M12 и M0.5 (v2.1)](docs/08_ROADMAP.md)
+- [Дорожная карта: M0–M12 и M0.5 (v2.2)](docs/08_ROADMAP.md)
 - [Решение O-02: утверждённая структура](docs/ProjectManagement/O-02_ROADMAP_MANAGEMENT.md)
 - [Зависимости и сверка GitHub](docs/ProjectManagement/DEPENDENCY_MATRIX.md)
 - [Правила карточки](docs/ProjectManagement/ISSUE_STANDARD.md)
@@ -768,7 +768,7 @@
 **Тип:** process. **Epic:** EP-16. **Поток:** S5.  
 **Результат:** Рабочие правила требований и scope changes.  
 **Зависимости:** CR3D-071, CR3D-072.  
-**Статус:** [CR3D-080 (#60)](https://github.com/Kufaga/Crusader3D/issues/60) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
+**Статус:** [CR3D-080 (#60)](https://github.com/Kufaga/Crusader3D/issues/60) — closed, принята владельцем 2026-12-24 ([протокол](https://github.com/Kufaga/Crusader3D/issues/60#issuecomment-8033452970), [PR #138](https://github.com/Kufaga/Crusader3D/pull/138)); назначение [M5](https://github.com/Kufaga/Crusader3D/milestone/6) сохранено.
 
 **Критерии приёмки:**
 
@@ -1431,4 +1431,4 @@
 
 **Проверка:** Release rehearsal и ручной go/no-go.
 
-Версия документа: v2.1.
+Версия документа: v2.2.
