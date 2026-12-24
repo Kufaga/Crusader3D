@@ -23,7 +23,7 @@
 
 - После слияния [PR #127](https://github.com/Kufaga/Crusader3D/pull/127) решение [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) зафиксировано в закрытом Milestone M0 от 2026-12-21. Для старта M0.5 нужны также [условия допуска](docs/AgentWork/AGENT_READINESS_CHECKLIST.md) и отдельное разрешение.
 - [Unity CI после синхронизации](https://github.com/Kufaga/Crusader3D/actions/runs/50887549425) подтверждает EditMode 6/6 и PlayMode 1/1. Новый запуск Unity в рамках проверки защиты не проводился. Обязателен только `guard`, расширение проверок остаётся в T-03 / CR3D-089. При нуле обязательных GitHub approvals сохраняется отдельное согласование с владельцем.
-- Устаревший [draft #1](https://github.com/Kufaga/Crusader3D/pull/1) требует отдельной сверки. Windows Player, CD и измерения производительности не входят в доказательства G0. Подробности и история приведены в [реестре](docs/PROJECT_PROBLEMS.md).
+- [PR #1](https://github.com/Kufaga/Crusader3D/pull/1) закрыт 2026-12-23 по решению владельца как superseded, без слияния. Windows Player, CD и измерения производительности остаются последующими работами. Подробности и история приведены в [реестре](docs/PROJECT_PROBLEMS.md).
 
 ## Исторический аудит от 2026-12-19
 
