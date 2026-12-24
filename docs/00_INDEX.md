@@ -28,7 +28,7 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 
 ## Управление проектом — Backlog и Roadmap
 
-- [Единый реестр проблем и технического долга v2.6](PROJECT_PROBLEMS.md)
+- [Единый реестр проблем и технического долга](PROJECT_PROBLEMS.md)
 - [Матрица трассировки проблем → CR3D/AGT → этап → критерий](ProjectManagement/PROBLEM_TRACEABILITY_MATRIX.md)
 
 - [O-01 — управление Backlog (закрыта 2026-12-20; PR #117)](ProjectManagement/O-01_BACKLOG_MANAGEMENT.md)
@@ -46,13 +46,14 @@ Crusader3D — независимый проект на Unity 6 и C#, вдох�
 ## AgentWork — M0.5
 
 - [CR-2026-002 — введение окна M0.5](ProjectManagement/CR-2026-002_M05_AGENTWORK.md)
+- [CR-2026-003 — гибридный режим (редакция согласована для PR)](ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md)
 - [План агентской разработки AW0–AW5](AgentWork/AGENTWORK_IMPLEMENTATION_PLAN.md)
 - [Чек-лист готовности](AgentWork/AGENT_READINESS_CHECKLIST.md)
-- [Аудит локальной среды M0.5](AgentWork/LOCAL_ENVIRONMENT_AUDIT.md)
+- [Аудит локальной среды M0.5, включая Windows-среду](AgentWork/LOCAL_ENVIRONMENT_AUDIT.md)
 - [Инвентаризация локальных Git-копий (Windows)](AgentWork/LOCAL_GIT_INVENTORY.md)
-- [Консолидация облачной среды Codex](AgentWork/CLOUD_ENVIRONMENT_CONSOLIDATION.md)
+- [Консолидация облачной и Windows-среды Codex, решение ENV-R01](AgentWork/CLOUD_ENVIRONMENT_CONSOLIDATION.md)
 
-CR принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются.
+CR-2026-002 принят в main через PR #123; выполнение карточек зависит от G0, DoR и отдельных разрешений. M0.5 не новый Milestone; 90 ID сохраняются. Редакция Hybrid AgentWork согласована для PR 2026-12-24; merge не разрешён; техническое руководство ENVIRONMENT_SETUP планируется в AW3.
 
 ## Правила актуализации
 
@@ -63,4 +64,4 @@ CR принят в main через PR #123; выполнение карточе�
 
 Версии изменяемых документов указываются в конце: первичная редакция v1.0, малые правки повышают минорную часть, существенные изменения разделов — мажорную часть. Исторические номера утверждённых baseline сохраняются в тексте и истории Git; неизменённые документы не переписываются ради номера.
 
-Версия документа: v2.6.
+Версия документа: v2.9.
