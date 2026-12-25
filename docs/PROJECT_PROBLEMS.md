@@ -1,6 +1,6 @@
 # Единый реестр проблем и технического долга Crusader3D
 
-Версия 2.14 (на согласование). O-09 устранена в принятом реестре v2.12 через [PR #153](https://github.com/Kufaga/Crusader3D/pull/153). 2026-12-24 владелец принял CR3D-081/O-03 после повторного самостоятельного ревью, [PR #155](https://github.com/Kufaga/Crusader3D/pull/155) слит, [PR #156](https://github.com/Kufaga/Crusader3D/pull/156) синхронизировал ветки. Все 56 ID сохранены; Task Contract CR3D-082 подготовлен.
+Версия 2.15 (на согласование). Реестр v2.14 принят через PR #157, ветки синхронизированы PR #158. CR3D-082 разрешена владельцем, результат представлен на ревью. Все 56 ID сохранены.
 
 ## Источники и состояние проекта
 
@@ -8,7 +8,7 @@
 - **Л** — локальный аудит от 2026-12-20, версия 1.0 данного документа. Локальная база — commit `7bc7d1c`, незакоммиченный worktree `cr3d-011-input`. В нём обнаружена 21 проблема. Его номера пересекались с исходными, поэтому соответствия сохранены в таблице с префиксом Л.
 - **Г** — повторная сверка GitHub 2026-12-20: [main 2bbd440](https://github.com/Kufaga/Crusader3D/commit/2bbd44081e633448090f29c7d70c085c948171a4), [develop 5deedd7](https://github.com/Kufaga/Crusader3D/commit/5deedd7673224e77e0d40d0c7f0811a6a8bda4b3), [сравнение веток](https://github.com/Kufaga/Crusader3D/compare/develop...main), [README](https://github.com/Kufaga/Crusader3D/blob/main/README.md), [аудит M0](https://github.com/Kufaga/Crusader3D/blob/main/STAGE_0_AUDIT.md), [Issues](https://github.com/Kufaga/Crusader3D/issues), [отчёт O-01](https://github.com/Kufaga/Crusader3D/blob/main/docs/ProjectManagement/O-01_ACCEPTANCE_REPORT.md), [отчёт O-02](https://github.com/Kufaga/Crusader3D/blob/main/docs/ProjectManagement/O-02_ACCEPTANCE_REPORT.md), [Product Vision](https://github.com/Kufaga/Crusader3D/blob/main/docs/01_PRODUCT_VISION.md), [Roadmap](https://github.com/Kufaga/Crusader3D/blob/main/docs/08_ROADMAP.md), [код ввода](https://github.com/Kufaga/Crusader3D/blob/main/Assets/Scripts/GameplayInput.cs), [тесты ввода](https://github.com/Kufaga/Crusader3D/blob/main/Assets/Tests/EditMode/GameplayInputTests.cs).
 
-На 2026-12-24 закрыты 15 из 90 задач, открыты 75. M0 — 10/10, [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1). M0.5 — 2/6 организационных карточек, CR3D-080 и O-05 приняты ([PR #138](https://github.com/Kufaga/Crusader3D/pull/138), [PR #145](https://github.com/Kufaga/Crusader3D/pull/145)). Принят [CR-2026-003 Hybrid AgentWork](ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), технический допуск и G0.5 ожидаются. После PR #156 main `8a56722` и develop `d6db1f7` имеют одинаковый tree `a7032c6`, отставание develop 0, дополнительно 14 коммитов истории. Локальный main совпадает с GitHub.
+На 2026-12-24 закрыты 15 из 90 задач, открыты 75. M0 — 10/10, [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1). M0.5 — 2/6 организационных карточек, CR3D-080 и O-05 приняты ([PR #138](https://github.com/Kufaga/Crusader3D/pull/138), [PR #145](https://github.com/Kufaga/Crusader3D/pull/145)). Принят [CR-2026-003 Hybrid AgentWork](ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), технический допуск и G0.5 ожидаются. После PR #158 main `8458b6e` и develop `f90473f` имеют одинаковый tree `85d255f`, отставание develop 0, дополнительно 15 коммитов истории. Локальный main совпадает с GitHub.
 
 Продуктовое видение изменилось по утверждённому 20 декабря Change Request CR-2026-001: две самостоятельные оригинальные кампании A и B, собственные форматы и разрешённые материалы. Исторические формулировки о переносе конкретных игр сохранены для трассировки решений. Текущие задачи интерпретируются согласно принятому Product Vision.
 
@@ -59,7 +59,7 @@
 | O-01 | И — неполный Backlog (26 задач) | Г: PR #52, импорт 64 Issues, PR #117; 90 задач, история сохранена | Устранена | P0 | Закрыта 20.12 по локальному времени (19.12 UTC); сохранять ID и трассировку при дальнейшей декомпозиции |
 | O-02 | И — Roadmap заканчивается M4 | Г: PR #119–122, CR3D-071/072 закрыты, 90/90 назначений на 13 Milestones | Устранена | P0 | Закрыта 20.12; изменения через Change Request |
 | O-03 | И — нет параллельных направлений | [CR3D-081 #70](https://github.com/Kufaga/Crusader3D/issues/70) закрыта 24.12: 90/90 потоков, 90/90 ролей, 63/63 межпоточных связи, 205/205 рёбер подтверждены; [PR #155](https://github.com/Kufaga/Crusader3D/pull/155) принят после повторной самостоятельной проверки по решению владельца | Устранена | — | Поддерживать матрицу ответственности и handoff; переоткрыть при доказанном дефекте распределения или покрытия. RACI и реализация workflow в O-04 |
-| O-04 | И — роли и ответственность ИИ-агентов | П: CR-2026-003 принят через [PR #143](https://github.com/Kufaga/Crusader3D/pull/143), роли и границы гибридного режима определены. CR3D-082/083/084 открыты, R03/R04/R06 и HYB-01–10 TBD | Частично устранена | P1 | Утвердить полномочия, AGENTS.md, контракты, паспорта сред и независимый сквозной пилот AW4a с evidence HYB-01–10 |
+| O-04 | И — роли и ответственность ИИ-агентов | CR-2026-003 принят; CR3D-082: 12 ролей, RACI и матрица полномочий, 10/10 документарных сценариев подтверждены проверками автора; [отчёт](ProjectManagement/CR3D-082_ACCEPTANCE_REPORT.md). Приёмка 082 и результаты 083/084 предстоят | Частично устранена | P1 | Принять CR3D-082, затем 083/084, проверить полномочия и практический Hybrid в соответствующих этапах |
 | O-05 | И — управление требованиями; связь U-02 | 2026-12-24: [PR #138](https://github.com/Kufaga/Crusader3D/pull/138), [Issue #60 и решение владельца](https://github.com/Kufaga/Crusader3D/issues/60#issuecomment-8033452970), [отчёт](ProjectManagement/CR3D-080_CONTROL_REPORT.md); 90/90, 205, SIM-080-001/002 и CI PASS | Устранена | — | Соблюдать принятый регламент; повторно открыть при доказанном дефекте трассировки или процесса. G0.5 и другие проблемы независимо |
 | O-06 | И — критерии переходов и приёмки | П: G0 GO принят, дополнены HYB-01–10 в G0.5; R01 PASS, R02–R15 и все 10 HYB TBD. CR3D-085 открыта, G0.5/G4 ожидают приёмки | Частично устранена | P0 | Утвердить и проверить gates с доказательствами, CR3D-085 |
 | O-07 | И — каталог и план переноса миссий | Г: утверждены кампании A/B, CR3D-036, 087 открыты | Частично устранена | P1 | Утвердить каталог собственных миссий, объём, критерии, карточки |
@@ -207,7 +207,7 @@
 | 5 | Последующие этапы Roadmap | 15 | A-02–A-08, T-04, T-12, T-13, T-15, O-07, O-18, O-19, U-03 |
 | | Всего активных | 38 | |
 
-Привязка O-09 устранена, E3 подтверждён после PR #156. [Результат 081](ProjectManagement/O-03_ACCEPTANCE_REPORT.md) принят, O-03 закрыта. [Task Contract CR3D-082](ProjectManagement/CR3D-082_TASK_CONTRACT.md) подготовлен к согласованию; следующая карточка требует подтверждения DoR и отдельного допуска.
+Привязка O-09 устранена; E3 подтверждён после PR #158. CR3D-081/O-03 приняты. [Task Contract 082](ProjectManagement/CR3D-082_TASK_CONTRACT.md) принят, DoR подтверждён; [результат CR3D-082](ProjectManagement/CR3D-082_ACCEPTANCE_REPORT.md) представлен на ревью. 083 требует отдельного допуска.
 
 | Порядок | Карточка / проверка | Результат |
 | --- | --- | --- |
@@ -231,4 +231,4 @@ Windows-проверка 22.12.2026 подтвердила Git-историю, �
 
 Сверка v2.10 24.12 выполнена по текущему GitHub, статическому чтению нового активного клона и ранее созданным локальным отчётам восстановления. Полная переверификация архивов и запуск Unity на Windows в рамках редакции v2.10 и доработки PR #149 не выполнялись. Доказательства более ранней согласованной полной проверки и переименования приведены в источнике З. Новая привязка T-15 сохранена без изменения утверждённых критериев задач.
 
-Версия документа: v2.14 (на согласование).
+Версия документа: v2.15 (на согласование).
