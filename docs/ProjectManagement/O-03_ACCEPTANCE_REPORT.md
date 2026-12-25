@@ -1,6 +1,6 @@
 # CR3D-081 — отчёт по выполнению и представлению O-03 на приёмку
 
-Дата 2026-12-24. Статус READY_FOR_REVIEW. Исполнитель — текущая локальная сессия Codex `_М0.5`, ведущая роль A01 Coordinator. Владелец согласовал [Task Contract](CR3D-081_TASK_CONTRACT.md), merge [PR #153](https://github.com/Kufaga/Crusader3D/pull/153), синхронизацию [PR #154](https://github.com/Kufaga/Crusader3D/pull/154) и отдельно разрешил исполнение CR3D-081. [Issue #70](https://github.com/Kufaga/Crusader3D/issues/70) остаётся open до приёмки.
+Дата 2026-12-24. Статус: принят владельцем 2026-12-24. Исполнитель — текущая локальная сессия Codex `_М0.5`, ведущая роль A01 Coordinator. Владелец согласовал [Task Contract](CR3D-081_TASK_CONTRACT.md), merge [PR #153](https://github.com/Kufaga/Crusader3D/pull/153), синхронизацию [PR #154](https://github.com/Kufaga/Crusader3D/pull/154) и отдельно разрешил исполнение CR3D-081. [Issue #70](https://github.com/Kufaga/Crusader3D/issues/70) закрыта по решению владельца.
 
 ## 1. DoR и Result Contract
 
@@ -79,4 +79,10 @@ DoR выполнен для последовательного организа�
 
 CR3D-083 получает индекс handoff через согласованную последовательность после 082. Технический Hybrid, новые правила доступа, AGENTS.md и pilot gates не объявляются готовыми настоящим результатом.
 
-Версия документа: v1.0.
+## 6. Принятие 2026-12-24
+
+Владелец разрешил повторную самостоятельную read-only проверку вместо отдельного независимого агента, а при успехе — merge, синхронизацию и закрытие CR3D-081/O-03. [Запись повторной проверки](https://github.com/Kufaga/Crusader3D/pull/155#pullrequestreview-6498144676) фиксирует PowerShell-разбор Git-объектов base/head: 90/90 ID и ролей, 205/205 рёбер, 63/63 межпоточных пары, 0 расхождений, diff --check PASS; все девять изменений в allowed paths, Backlog/DAG/M0–M4 и Unity-код сохранены. Отдельная независимая сессия не выполнялась по выбору владельца. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/51612737488), [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/51612737608) — PASS.
+
+[PR #155](https://github.com/Kufaga/Crusader3D/pull/155) слит: head `6b5cb512b303e9119d5c3ca6115cc9c71b2443d2`, main `8a567225d89432cdca3018129e34ff2ebdabc8e6`; tree совпадает. [PR #156](https://github.com/Kufaga/Crusader3D/pull/156) синхронизировал develop `d6db1f73534e561c054d7c494089b00e7033d2a7`; локальные refs совпадают с опубликованными. [Протокол приёмки](https://github.com/Kufaga/Crusader3D/issues/70#issuecomment-8037958136), Issue closed/completed. O-03 устранена. Фактический результат принимается как вход в [Task Contract CR3D-082](CR3D-082_TASK_CONTRACT.md). Отдельная приёмка AW-G0 и допуск к AW1 запрашиваются в следующем контракте.
+
+Версия документа: v1.1.
