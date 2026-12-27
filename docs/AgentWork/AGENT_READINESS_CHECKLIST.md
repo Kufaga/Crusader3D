@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
-| E3 | Актуальные main/develop и согласованная общая база | PASS для снимка после [PR #160](https://github.com/Kufaga/Crusader3D/pull/160): main `b75452d`, develop `f54fede`, tree `d1b8c33` совпадает; локальный HEAD актуален. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | O-09 устранена; CR3D-082 принята. [Task Contract и DoR CR3D-083](../ProjectManagement/CR3D-083_TASK_CONTRACT.md) подготовлены; назначения, лимиты, pinned SHA после merge и отдельный допуск ожидают подтверждения |
+| E3 | Актуальные main/develop и согласованная общая база | PASS для проведения 083 после [PR #162](https://github.com/Kufaga/Crusader3D/pull/162): main `ab7d6ef`, develop `69a1f60`, одинаковый tree `7043f5f`; локальный HEAD актуален. Перед новым заданием повторить SHA |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для последовательной документационной CR3D-083: 082 принята, O-09 устранена, [Task Contract](../ProjectManagement/CR3D-083_TASK_CONTRACT.md) согласован, владелец разрешил AW2. [Результат](../ProjectManagement/CR3D-083_ACCEPTANCE_REPORT.md) представлен на review; технические проверки отдельно |
 
 ## Допуск G0.5 — ограниченное использование агентской разработки M1
 
@@ -20,7 +20,7 @@
 | R01 | CR3D-080: реестр требований/решений и контрольный сценарий приняты | PASS — 2026-12-24, [решение владельца](https://github.com/Kufaga/Crusader3D/issues/60#issuecomment-8033452970), [PR #138](https://github.com/Kufaga/Crusader3D/pull/138), main `e6e512c`, [отчёт](../ProjectManagement/CR3D-080_CONTROL_REPORT.md). Только организационная приёмка |
 | R02 | CR3D-081: 90/90 ведущих потоков и владельцев ролей, 63 межпоточных ребра покрыты Handoff | PASS — [PR #155](https://github.com/Kufaga/Crusader3D/pull/155), [Issue #70 закрыта](https://github.com/Kufaga/Crusader3D/issues/70#issuecomment-8037958136). Владелец принял повторную самостоятельную проверку вместо отдельного независимого агента; 90/90, 90/90, 63/63 подтверждены |
 | R03 | CR3D-082: RACI и полномочия, независимая проверка и owner approval | Организационный результат принят: [PR #159](https://github.com/Kufaga/Crusader3D/pull/159), [Issue #73 закрыта](https://github.com/Kufaga/Crusader3D/issues/73#issuecomment-8068530131); 12/12, 6/6, 10/10 PASS после повторного самостоятельного ревью. Отдельная независимая проверка для полного G0.5 требует evidence; не объявлена пройденной |
-| R04 | CR3D-083: claim/lock, конфликт, передача контекста на tabletop | TBD |
+| R04 | CR3D-083: claim/lock, конфликт, передача контекста на tabletop | Проверки автора PASS 4/4 раздела, 19/19 синтетических сценариев; [отчёт](../ProjectManagement/CR3D-083_ACCEPTANCE_REPORT.md). Ревью и owner approval ожидаются, R04 ещё не принят |
 | R05 | CR3D-088: классификация разрешённых данных, provenance и блокировка | TBD |
 | R06 | CR3D-084: AGENTS.md, отсутствие секретов и проверенный handoff | TBD |
 | R07 | T01–T02: discovery AGENTS.md, 7 ролей и проверка Skills | TBD |
@@ -74,4 +74,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.7 (на согласование).
+Версия документа: v2.8 (на согласование).
