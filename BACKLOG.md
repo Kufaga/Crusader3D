@@ -1,6 +1,6 @@
 # Backlog Crusader3D: CR3D-001–090
 
-Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. На 2026-12-24 CR3D-080 принята и закрыта по [PR #138](https://github.com/Kufaga/Crusader3D/pull/138); CR3D-081 принята и закрыта по [PR #155](https://github.com/Kufaga/Crusader3D/pull/155); закрыты 15 из 90 Issues, открыты 75 (сверка GitHub). G0 и отдельные условия допуска сохраняются; CR3D-082 и техническая реализация Hybrid AgentWork требуют отдельного допуска.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. На 2026-12-24 CR3D-080 принята и закрыта по [PR #138](https://github.com/Kufaga/Crusader3D/pull/138); CR3D-081 принята и закрыта по [PR #155](https://github.com/Kufaga/Crusader3D/pull/155); CR3D-082 принята и закрыта 2026-12-25 по [PR #159](https://github.com/Kufaga/Crusader3D/pull/159); закрыты 16 из 90 Issues, открыты 74 (сверка GitHub). G0 и отдельные условия допуска сохраняются; CR3D-083 и техническая реализация Hybrid AgentWork требуют отдельного допуска.
 
 Историческая версия 0.3 — утверждённый Backlog O-01 (2026-12-19, [PR #52](https://github.com/Kufaga/Crusader3D/pull/52)). Снимок после импорта: 90 базовых задач CR3D-001–090 (26 существующих и 64 новых); все зарегистрированы в GitHub Issues, 80 открыты, 10 закрыты. Существующий baseline v0.1 приведён ниже без изменения текста карточек и критериев; упоминание «ровно 26» в CR3D-002 относится к первоначальному импорту, а не к будущему лимиту. Общий Definition of Done распространяется на все 90 задач. Источник оперативного статуса — GitHub Issues; статусы в Markdown являются снимком, не синхронизируются автоматически.
 
@@ -798,7 +798,7 @@
 **Тип:** process. **Epic:** EP-17. **Поток:** S5.  
 **Результат:** Матрица RACI и разрешений.  
 **Зависимости:** CR3D-081.  
-**Статус:** [CR3D-082 (#73)](https://github.com/Kufaga/Crusader3D/issues/73) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
+**Статус:** [CR3D-082 (#73)](https://github.com/Kufaga/Crusader3D/issues/73) — closed; принят [PR #159](https://github.com/Kufaga/Crusader3D/pull/159), назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
