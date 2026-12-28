@@ -1,6 +1,6 @@
 # Дорожная карта
 
-Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. CR3D-080/O-05 и CR3D-081/O-03 приняты 2026-12-24; CR3D-082 принята 2026-12-25, CR3D-083 принята 2026-12-27, CR3D-088 принята 2026-12-28; CR3D-084 и техническая реализация Hybrid AgentWork требуют отдельного допуска. G0 и остальные условия допуска сохраняются.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. CR3D-080/O-05 и CR3D-081/O-03 приняты 2026-12-24; CR3D-082 принята 2026-12-25, CR3D-083 принята 2026-12-27, CR3D-088 и CR3D-084 приняты 2026-12-28; 6/6 организационных карточек M0.5 закрыты, техническая реализация Hybrid AgentWork требует отдельного допуска. G0 и остальные условия допуска сохраняются.
 
 ## Milestone M0 — Repository & Compliance
 
@@ -96,4 +96,4 @@
 - AgentWork: [план AW0–AW5](AgentWork/AGENTWORK_IMPLEMENTATION_PLAN.md), [готовность G0.5](AgentWork/AGENT_READINESS_CHECKLIST.md). AW-G0–AW-G5 отделены от игровых G0–G12.
 - Подробности: [O-02](ProjectManagement/O-02_ROADMAP_MANAGEMENT.md), [план этапов](ProjectManagement/MILESTONE_PLAN.md), [межэтапные зависимости](ProjectManagement/MILESTONE_DEPENDENCIES.md).
 
-Версия документа: v2.2.
+Версия документа: v2.3.
