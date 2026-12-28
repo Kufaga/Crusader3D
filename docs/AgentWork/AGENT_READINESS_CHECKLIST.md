@@ -2,7 +2,7 @@
 
 История v1.5: содержание согласовано владельцем 2026-12-20 и принято в main через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123); доказательства заполнены частично. Этот документ — приложение к [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md) и [плану AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), не акт приёмки. G0.5 не является Milestone GitHub и не подменяет G0–G12.
 
-Редакция v2.0 принята владельцем в main через [PR #143](https://github.com/Kufaga/Crusader3D/pull/143) 2026-12-24. Техническая реализация требует отдельного решения. [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md). Исторические evidence ниже сохранены. R01 принят; HYB и остальные R-проверки не объявлены пройденными.
+Редакция v2.0 принята владельцем в main через [PR #143](https://github.com/Kufaga/Crusader3D/pull/143) 2026-12-24. Техническая реализация требует отдельного решения. [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md). Исторические evidence ниже сохранены. R01–R06 приняты в организационном объёме; R07–R15 и HYB требуют технического evidence.
 
 ## Допуск к M0.5
 
@@ -10,8 +10,10 @@
 | --- | --- | --- |
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
-| E3 | Актуальные main/develop и согласованная общая база | PASS для снимка после [PR #170](https://github.com/Kufaga/Crusader3D/pull/170): main `710da27`, develop `a822f99`, tree `ce4a782` совпадает; локальный HEAD актуален. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | O-09 устранена; CR3D-083/088 приняты. [Task Contract и DoR CR3D-084](../ProjectManagement/CR3D-084_TASK_CONTRACT.md) приняты после PR #169/#170, допуск одного writer и DoR подтверждены; reviewer и приёмка ожидаются |
+| E3 | Актуальные main/develop и согласованная общая база | PASS после [PR #172](https://github.com/Kufaga/Crusader3D/pull/172): main `bf96a4e`, develop `4e59287`, tree `4d5446f` совпадает; локальный HEAD актуален. Перед новым заданием повторить SHA |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для всех шести завершённых организационных карточек; отдельные Task Contracts, роли, права, лимиты и pinned SHA для AW3 ожидают назначения |
+
+Организационный вход AW3 подтверждён по [отчёту](AW3_ENTRY_READINESS_REPORT.md); технические работы требуют отдельных допусков. AW-G3 и G0.5 ожидаются.
 
 ## Допуск G0.5 — ограниченное использование агентской разработки M1
 
@@ -22,7 +24,7 @@
 | R03 | CR3D-082: RACI и полномочия, независимая проверка и owner approval | Организационный результат принят: [PR #159](https://github.com/Kufaga/Crusader3D/pull/159), [Issue #73 закрыта](https://github.com/Kufaga/Crusader3D/issues/73#issuecomment-8068530131); 12/12, 6/6, 10/10 PASS после повторного самостоятельного ревью. Отдельная независимая проверка для полного G0.5 требует evidence; не объявлена пройденной |
 | R04 | CR3D-083: claim/lock, конфликт, передача контекста на tabletop | PASS для организационного tabletop — [PR #163](https://github.com/Kufaga/Crusader3D/pull/163), [Issue #74 закрыта](https://github.com/Kufaga/Crusader3D/issues/74#issuecomment-8128487914); 4/4 раздела, 19/19 сценариев после повторной самостоятельной проверки и owner approval. Реальные конкурентные writer и HYB отдельно |
 | R05 | CR3D-088: классификация разрешённых данных, provenance и блокировка | PASS в организационном scope — [PR #167](https://github.com/Kufaga/Crusader3D/pull/167), [Issue #55 закрыта](https://github.com/Kufaga/Crusader3D/issues/55#issuecomment-8142777571); 14/14 типов, 6/6 классов, 17/17 образцов приняты после повторной самостоятельной проверки. Практические HYB-03/10 и аудит выпуска отдельно |
-| R06 | CR3D-084: AGENTS.md, отсутствие секретов и проверенный handoff | [Evidence автора](../ProjectManagement/CR3D-084_ACCEPTANCE_REPORT.md): discovery в изолированной read-only сессии и tabletop PASS; CI, reviewer и приёмка ожидаются |
+| R06 | CR3D-084: AGENTS.md, отсутствие секретов и проверенный handoff | PASS в организационном scope: [PR #171](https://github.com/Kufaga/Crusader3D/pull/171), [Issue #80 закрыта](https://github.com/Kufaga/Crusader3D/issues/80#issuecomment-8153567362), [отчёт](../ProjectManagement/CR3D-084_ACCEPTANCE_REPORT.md); 25/25 ссылок, 9/9 tabletop, discovery CLI, CI PASS; повторная самостоятельная проверка по решению владельца |
 | R07 | T01–T02: discovery AGENTS.md, 7 ролей и проверка Skills | TBD |
 | R08 | T03: два изолированных worktree, один writer, не затронуты основные ветки | TBD |
 | R09 | T04/T05: фактические permissions, sandbox, stop вне scope, лимиты | TBD |
@@ -74,4 +76,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.12 (на согласование).
+Версия документа: v2.13 (на согласование).
