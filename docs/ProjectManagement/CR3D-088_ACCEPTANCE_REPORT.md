@@ -1,6 +1,6 @@
 # CR3D-088 — отчёт по выполнению и представлению на приёмку
 
-Дата 2026-12-28. Статус READY_FOR_REVIEW. Владелец согласовал [Task Contract](CR3D-088_TASK_CONTRACT.md), [PR #165](https://github.com/Kufaga/Crusader3D/pull/165), [PR #166](https://github.com/Kufaga/Crusader3D/pull/166) и отдельно разрешил исполнение CR3D-088. [Issue #55](https://github.com/Kufaga/Crusader3D/issues/55) остаётся open до приёмки.
+Дата 2026-12-28. Статус: принят владельцем 2026-12-28. Владелец согласовал [Task Contract](CR3D-088_TASK_CONTRACT.md), [PR #165](https://github.com/Kufaga/Crusader3D/pull/165), [PR #166](https://github.com/Kufaga/Crusader3D/pull/166) и отдельно разрешил исполнение CR3D-088. [Issue #55](https://github.com/Kufaga/Crusader3D/issues/55) закрыта по решению владельца.
 
 ## 1. DoR и Result Contract
 
@@ -85,4 +85,10 @@ DoR подтверждён для последовательной докуме�
 
 Принятые политика и реестр становятся входом CR3D-084 (после 083/088) для репозиторных инструкций. Технические роли, права, окружения, G0.5 и HYB-03/10 требуют собственных evidence.
 
-Версия документа: v1.0.
+## 6. Принятие 2026-12-28
+
+Владелец разрешил ревью и merge при успешном результате, затем синхронизацию и закрытие CR3D-088/O-08. [Повторная самостоятельная read-only проверка](https://github.com/Kufaga/Crusader3D/pull/167#pullrequestreview-6527190737) из Git-объектов base/head подтвердила 14/14 типов, 6/6 классов, 6/6 каналов, 11 полей provenance, 17/17 строк сценариев без расхождений, 151 tracked path и 0 запрещённых совпадений по guard regex. Сохранены 90/205, требования, M0–M4, guard и Unity-код. Отдельная независимая A12-сессия не назначалась. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52246646606), [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52246646567) — PASS.
+
+[PR #167](https://github.com/Kufaga/Crusader3D/pull/167) слит: head `a813588973013b6f612502c00f4cb7b86114e643`, main `c854df2bef995102a4aa4d9c49a102d135108661`, общий tree `f82f00b102b98aa950c70b4aeb6b00ad7fdda903`. [PR #168](https://github.com/Kufaga/Crusader3D/pull/168) синхронизировал develop `ef6f7651b61b568c480c398a47da3ad9b216f736`. [Протокол приёмки](https://github.com/Kufaga/Crusader3D/issues/55#issuecomment-8142777571), Issue closed/completed; O-08 устранена в исходном объёме классификации, provenance, блокировки и проверки образцов. Аудит релизных прав, CI/LFS/history/artifacts и практический Hybrid сохраняются. Результат доступен как принятый вход [Task Contract 084](CR3D-084_TASK_CONTRACT.md).
+
+Версия документа: v1.1.

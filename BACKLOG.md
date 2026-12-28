@@ -1,6 +1,6 @@
 # Backlog Crusader3D: CR3D-001–090
 
-Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. На 2026-12-24 CR3D-080 принята и закрыта по [PR #138](https://github.com/Kufaga/Crusader3D/pull/138); CR3D-081 принята и закрыта по [PR #155](https://github.com/Kufaga/Crusader3D/pull/155); CR3D-082 принята и закрыта 2026-12-25 по [PR #159](https://github.com/Kufaga/Crusader3D/pull/159); CR3D-083 принята и закрыта 2026-12-27 по [PR #163](https://github.com/Kufaga/Crusader3D/pull/163); закрыты 17 из 90 Issues, открыты 73 (сверка GitHub). G0 и отдельные условия допуска сохраняются; CR3D-088 и техническая реализация Hybrid AgentWork требуют отдельного допуска.
+Статус редакции: CR-2026-002 согласован владельцем и принят в `main` 2026-12-20 через [PR #123](https://github.com/Kufaga/Crusader3D/pull/123), commit `2bbd440`. На 2026-12-24 CR3D-080 принята и закрыта по [PR #138](https://github.com/Kufaga/Crusader3D/pull/138); CR3D-081 принята и закрыта по [PR #155](https://github.com/Kufaga/Crusader3D/pull/155); CR3D-082 принята и закрыта 2026-12-25 по [PR #159](https://github.com/Kufaga/Crusader3D/pull/159); CR3D-083 принята и закрыта 2026-12-27 по [PR #163](https://github.com/Kufaga/Crusader3D/pull/163); CR3D-088 принята и закрыта 2026-12-28 по [PR #167](https://github.com/Kufaga/Crusader3D/pull/167); закрыты 18 из 90 Issues, открыты 72 (сверка GitHub). G0 и отдельные условия допуска сохраняются; CR3D-084 и техническая реализация Hybrid AgentWork требуют отдельного допуска.
 
 Историческая версия 0.3 — утверждённый Backlog O-01 (2026-12-19, [PR #52](https://github.com/Kufaga/Crusader3D/pull/52)). Снимок после импорта: 90 базовых задач CR3D-001–090 (26 существующих и 64 новых); все зарегистрированы в GitHub Issues, 80 открыты, 10 закрыты. Существующий baseline v0.1 приведён ниже без изменения текста карточек и критериев; упоминание «ровно 26» в CR3D-002 относится к первоначальному импорту, а не к будущему лимиту. Общий Definition of Done распространяется на все 90 задач. Источник оперативного статуса — GitHub Issues; статусы в Markdown являются снимком, не синхронизируются автоматически.
 
@@ -871,7 +871,7 @@
 **Тип:** compliance. **Epic:** EP-18. **Поток:** S5.  
 **Результат:** Актуализированная политика и реестр источников.  
 **Зависимости:** CR3D-071.  
-**Статус:** [CR3D-088 (#55)](https://github.com/Kufaga/Crusader3D/issues/55) — open; Backlog, назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
+**Статус:** [CR3D-088 (#55)](https://github.com/Kufaga/Crusader3D/issues/55) — closed; принят [PR #167](https://github.com/Kufaga/Crusader3D/pull/167), назначен [M5](https://github.com/Kufaga/Crusader3D/milestone/6).
 
 **Критерии приёмки:**
 
