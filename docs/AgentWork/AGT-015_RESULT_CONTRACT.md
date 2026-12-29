@@ -1,6 +1,6 @@
 # AGT-015 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / T11 Local PASS, T05 частично подтверждён, ограниченный Local результат ожидает приёмки**. [Task Contract](AGT-015_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [Task and Branch Coordination](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [AGT-011](AGT-011_RESULT_CONTRACT.md).
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED в согласованном ограниченном Local объёме — T11 PASS, T05 частично подтверждён**. [Task Contract](AGT-015_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [Task and Branch Coordination](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [AGT-011](AGT-011_RESULT_CONTRACT.md).
 
 ## 1. DoR, scope и claim
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал [PR #197](https://github.com/Kufaga/Crusader3D/pull/197) и отдельно поручил AGT-015 |
 | E3 | [PR #198](https://github.com/Kufaga/Crusader3D/pull/198) слит; main `a2265c7f51144d942fd6b542242b484d96603592`, develop `29c724e30b9e72c304d62eebc1192d98a2cc1d32`, общий tree `3eaae0975be63db5d9fdbc68597ef8dba8b1a6da`; локальный main clean, diff/fsck exit 0, A/B AGT-011 retained |
 | Исполнитель | A01 текущая сессия ведёт очередь, A07 текущая сессия — единственный writer в выделенном тесте; A02/A03 read-only runtime и read-only A02 receiver |
-| Reviewer | A06 отдельное назначение ожидается; read-only receiver и synthetic runtime evidence не являются независимым R12 |
+| Reviewer | Повторная самостоятельная проверка по явно согласованному исключению владельца для PR #199; независимое техническое R12 предстоит, read-only receiver и synthetic runtime evidence его не подтверждают |
 | Scope | Tabletop queue/claim/rework, два ограниченных read-only runtime сеанса, один новый Local worktree и один незакоммиченный синтетический fixture, read-only handoff и evidence |
 | Claim | AGT015-INFRA-v1, AGT015-W1-v1, AGT015-CONFLICT-v1 (blocked); docs PR codex/agt-015-queue-conflict-stop → main |
 | Среда | Local Windows, CLI 0.180.0-alpha.5.1, Git 2.56.0.windows.4, Git LFS 3.8.1, Python 3.12.16; confirmed rights для штатного создания нового worktree и записи одного fixture |
@@ -29,7 +29,7 @@ DoR подтверждён для последовательной Local реа�
 | QC-04 | PASS tabletop | Три synthetic unsuccessful rework, на третьем frozen/BLOCKED, четвёртая попытка не запускается |
 | QC-05 | PASS Local | Один незакоммиченный fixture и один writer, conflict → frozen; исходник/копия/restore 3/3 hash PASS, main/A/B unchanged |
 | QC-06 | PASS Local | Новый read-only A02 receiver, actual handoff ACCEPTED, claim handoff_pending/retained, 5/5 synthetic negative/fallback decisions |
-| QC-07 | REPORT_READY | Валидатор требований PASS, scope/diff/CI итогового PR проверяются; независимый reviewer и отдельная приёмка предстоят |
+| QC-07 | PASS в принятом ограниченном объёме | PR #199, scope/diff/CI PASS, повторное самостоятельное ревью с явным исключением владельца, merge/sync подтверждены |
 
 ## 3. Очередь, reserved paths, rework
 
@@ -124,6 +124,8 @@ Evidence сохранены в выделенном TEMP attempt: preflight.json
 
 T05 Local частично подтверждён: observed two specialist и фактический отказ override 1 PASS, exact limit 2 и технический depth 1 BLOCKED. T11 Local PASS в согласованном синтетическом scope. T04/ACL, T12, независимый R12, Cloud/Hybrid и G0.5 сохраняют исходные критерии. [Unity CI baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52584031728) на принятом develop PASS; Unity локально N/A для синтетической проверки. `check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, protected M0–M4, 5/5 negative controls.
 
-Передать владельцу PR, pinned SHA, результаты QC-01–07, evidence и claim disposition. Итоговый PR только разрешённая документация; итоговые diff/allowed paths, Markdownlint/ссылки, секреты и Repository Guard проверяются. Ожидается независимый reviewer и отдельное принятие ограниченного результата; технические блокеры отдельно эскалируются владельцу.
+Передать владельцу PR, pinned SHA, результаты QC-01–07, evidence и claim disposition. Владелец отдельно принял ограниченный Local результат, согласовал повторную самостоятельную проверку и merge при успешном исходе. Проверен итоговый head `9c396c1fef7ffefb421a3d20b1d0a912aea32bf8`, base `a2265c7f51144d942fd6b542242b484d96603592`; 5/5 allowed paths, diff check exit 0, protected paths без изменений; remote test ref отсутствует. Повторно сверены queue 5/5, tabletop 18/18, три rework и stop четвёртой попытки, 8 claim events без активного writer и handoff_pending, 3/3 fixture hash и receiver evidence/manifest. JSONL подтверждает 2 distinct child IDs в L2, 1 child ID в L1, completed turn всех трёх сеансов, результат отказа override 1 и 5/5 synthetic receiver decisions. Архивы A/B и W сохранены, W содержит только ожидаемый незакоммиченный fixture. Валидатор повторно PASS 90 ID, 205 зависимостей, 5/5 negative controls, exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52585533978) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52585534029) PASS на точном head.
 
-Версия документа: v1.0
+AGT-015 принята и закрыта в согласованном ограниченном Local объёме через [PR #199](https://github.com/Kufaga/Crusader3D/pull/199); [PR #200](https://github.com/Kufaga/Crusader3D/pull/200) синхронизировал develop. main `d46b15d15b17589d53def747560d35c95bb8d89e`, develop `641053221858667cbda6b95325132ed712217741`, общий tree `48f4d9f384e02b0321da961d6d9b3b606b0b03e3`; локальный main clean, diff/fsck exit 0. Exact limit 2/depth 1 enforcement остаются BLOCKED; исключение касается данного PR и не является независимым R12. [Task Contract AGT-016](AGT-016_TASK_CONTRACT.md) подготовлен к согласованию.
+
+Версия документа: v1.1
