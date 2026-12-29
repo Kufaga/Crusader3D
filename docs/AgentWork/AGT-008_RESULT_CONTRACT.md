@@ -50,7 +50,7 @@ DoR подтверждён для выполнения разрешённой з
 
 Cloud проверка candidate, thread `6b33a6b2-00d4-83ed-9be1-b4708aa9905b`: outer CLI exit 0, origin Kufaga/Crusader3D, чисто, `git ls-remote` exit 0, удалённый ref точно совпадает с candidate. `git fetch` exit 255: cannot open '.git/FETCH_HEAD': Read-only file system; locally available candidate exit 128. Checkout/smoke не выполнены, никаких обходов или изменения прав. Сохранённая среда не изменена.
 
-Cloud read-only GitHub content fallback, thread `6b33a71b-72dc-83ed-b2cd-3afe53a24040`: сопоставлены оба blob SHA с Local. Python tomllib parse exit 0 для обоих; проверка Architect name/keys exit 0; первоначальная проверка значения config вернула exit 1. Повторная явно заданная проверка, thread `6b33a774-c11c-83ed-8a6e-5e12cb9a207c`, подтвердила blob config и точное равенство dict: max_concurrent_threads_per_session=2, max_depth=1, parse и equality exit 0. Outer CLI exit 0. Runtime configuration discovery по-прежнему не выполнен. Runtime discovery не выполнялся. 
+Cloud read-only GitHub content fallback, thread `6b33a71b-72dc-83ed-b2cd-3afe53a24040`: сопоставлены оба blob SHA с Local. Python tomllib parse exit 0 для обоих; проверка Architect name/keys exit 0; первоначальная проверка значения config вернула exit 1. Повторная явно заданная проверка, thread `6b33a774-c11c-83ed-8a6e-5e12cb9a207c`, подтвердила blob config и точное равенство dict: max_concurrent_threads_per_session=2, max_depth=1, parse и equality exit 0. Outer CLI exit 0. Runtime configuration discovery по-прежнему не выполнен.
 
 Предлагаемый fallback для AGT-008: последовательные локальные отдельные read-only сессии по approved scope; Cloud используется для чтения evidence, до подтверждения доступного pinned runtime smoke BLOCKED. Ограничения не обходить; owner approval определяет маршрут. Полные T01/T02/R07, R09/R12, AW-G3 и G0.5 предстоят.
 
@@ -58,4 +58,4 @@ Cloud read-only GitHub content fallback, thread `6b33a71b-72dc-83ed-b2cd-3afe53a
 
 Передать владельцу PR по итоговому head SHA, проверку diff и allowed paths, Documentation CI и Repository Guard, отсутствие секретов. Unity локально N/A для конфигурационного PR. AGT-009/010 требуют отдельного допуска после принятия исходных результатов; независимое ревью и решение по Cloud runtime/fallback и дальнейшим лимитам остаются открыты.
 
-Версия документа: v1.0
+Версия документа: v1.1
