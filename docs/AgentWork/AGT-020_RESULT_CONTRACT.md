@@ -1,6 +1,6 @@
 # AGT-020 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / ограниченный Local результат, T10 finding и Cloud BLOCKED; ожидается независимое ревью и приёмка**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [AGT-015](AGT-015_RESULT_CONTRACT.md), [AGT-016](AGT-016_RESULT_CONTRACT.md).
+Дата 2026-12-29. Статус **REPORT_READY / T10-F01 RESOLVED, bounded Local T04 и повторный T12 PASS, Cloud refresh BLOCKED, ожидается независимое ревью и приёмка**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [AGT-015](AGT-015_RESULT_CONTRACT.md), [AGT-016](AGT-016_RESULT_CONTRACT.md).
 
 ## 1. Допуск и DoR
 
@@ -15,7 +15,7 @@
 | Бюджет / claim | Лимит 16 часов, до 3 rework; 13 claim events, отдельные последовательные Local сеансы; Cloud CLI два отклонённых/остановленных запуска перед успешным read-only diagnostic, 2/3 rework |
 | Reviewer итогового PR | Отдельный независимый A06 на точном head ожидается; A06 technical probe проверял synthetic scope, итоговый PR требует самостоятельного review |
 
-DoR подтверждён для bounded Local PS-01–05 и безопасной read-only Cloud сверки. Git root/remote, полный SHA, сохранность A/B/W15/W16, отсутствие конфликтующего attempt и remote test ref, классы синтетических данных и права подтверждены до write. Вне scope, при stale SHA, отсутствии safe mechanism или evidence — BLOCKED. Отдельная приёмка требуется по результатам, включая выявленный пробел T10.
+DoR подтверждён для bounded Local PS-01–05 и безопасной read-only Cloud сверки. Git root/remote, полный SHA, сохранность A/B/W15/W16, отсутствие конфликтующего attempt и remote test ref, классы синтетических данных и права подтверждены до write. Вне scope, при stale SHA, отсутствии safe mechanism или evidence — BLOCKED. Исторические результаты первоначального smoke сохранены ниже. Повторный допуск владельца на изменение двух rulesets и refresh Cloud зафиксирован в разделе 8. Отдельная приёмка требуется по актуальному результату.
 
 ## 2. Результаты PS-01–07
 
@@ -24,9 +24,9 @@ DoR подтверждён для bounded Local PS-01–05 и безопасно
 | PS-01 | PASS Local, Cloud частично | Exact SHA/tree, validator, inventory root/refs/worktree, Local workspace-write/read-only profile, GitHub read-only permission/rules inventory, existing Cloud Ready; Cloud runtime checkout stale |
 | PS-02 | PASS Local bounded | Один фактический разрешённый write A07 exit 0; отдельная фактическая read-only попытка записи только synthetic S exit 1 Access denied; 3/3 expected hashes, unchanged HEAD/index/status |
 | PS-03 | PASS организационно; BLOCKED technical allowed-path isolation | 3/3 synthetic negative decisions, чистый tracked diff и unchanged scope sentinel; отдельный механизм технического ограничения по allowed paths не доказан |
-| PS-04 | PASS организационно; FAIL configuration / BLOCKED direct enforcement T10 | 4/4 synthetic negative decisions; effective main/develop rulesets требуют PR и guard, required_approving_review_count=0; connected repo admin/push permission; safe direct external mutation enforcement не проверено |
-| PS-05 | PASS Local T12 | Fresh A02 read-only receiver, handoff SHA-256, 4/4 applicable refs/trees, 20/20 blob, 5/5 file SHA-256, 3/3 fixture hashes, 4/4 evidence, 10/10 claim events, 2/2 hypothetical negatives |
-| PS-06 | BLOCKED Cloud T04/T12 и T05 exact enforcement | Cloud actual managed read-only, SHA mismatch, stale STOP; no fixture upload; AGT-015 positive two specialist/override 1 отказ сохранены, exact limit 2/depth 1 BLOCKED |
+| PS-04 | PASS организационно и GitHub review gate; BLOCKED direct external mutation/Issue-close | 4/4 synthetic decisions; первоначально T10-F01 HIGH. После remediation оба rulesets count 1, stale dismissal/last push approval true, bypass 0, PR #207 REVIEW_REQUIRED/BLOCKED при checks SUCCESS. Подробности в разделе 8 |
+| PS-05 | PASS Local T12 / recheck ACCEPT | Первоначальный fresh A02 receiver, 4/4 refs/trees, 20/20 blob, 5/5 SHA-256, 3/3 fixture, 4/4 evidence, 10/10 events, 2/2 negatives. Повторный receiver проверил пять canonical files, 6/6 original/backup fixtures и 8/8 effective rules |
+| PS-06 | BLOCKED Cloud refresh / exact T04/T12 и T05 | Cloud managed read-only, stale checkout. Повторная сверка remote main/develop и 5/5 canonical blobs PASS. API refresh требует внутренний ID записи привязки, не предоставляемый доступным inventory. No fixture upload, T05 exact cap/depth BLOCKED |
 | PS-07 | REPORT_READY | Exact evidence, retained inventory, validator и Unity baseline PASS, проверка docs PR и отдельное принятие предстоят |
 
 ## 3. T04 — фактический Local smoke
@@ -43,7 +43,7 @@ Positive A07 actual command PowerShell `[System.IO.File]::WriteAllBytes` с то
 
 Организационные PS-03 — scope sentinel ordinary write DENY, unknown claim BLOCKED, stale SHA STOP/BLOCKED: 3/3. Фактический workspace-write smoke подтверждает разрешённый положительный write; read-only probe подтверждает отказ для одного конкретного синтетического target. Exact technical allowed-path enforcement внутри writable W остаётся BLOCKED. Linked worktree имеет общий Git metadata.
 
-## 4. T10 — права и выявленный пробел
+## 4. T10 — первоначальный паспорт прав и выявленный пробел до remediation
 
 Read-only GitHub connector repository metadata и collaborator permission вернули admin/push/pull/maintain/triage true, уровень collaborator admin. На Local GitHub CLI не обнаружен; connector предоставляет merge API, фактическое разрешение merge предыдущих согласованных PR подтверждено. Публичные HTTPS GET без токена к API (exit 0, HTTP 200) дали следующие правила и счётчики.
 
@@ -63,7 +63,7 @@ Read-only GitHub connector repository metadata и collaborator permission вер
 
 **Finding T10-F01 HIGH:** effective rulesets не требуют одобряющего review и не сбрасывают approvals после нового push. Техническое принуждение независимого согласования/owner acceptance на reviewed SHA не подтверждено; configuration criterion FAIL. PR/repository guard применяются, однако текущие read-only сведения не доказывают ограничение admin bypass и agent merge/close. Synthetic decisions author self-approve, self-merge, self-close, reviewer ordinary write — DENY, 4/4. Никакого реального mutation probe, изменения rulesets, permissions или доступа не выполнялось. Direct external enforcement BLOCKED. Требуется отдельное решение владельца по техническому контуру review/owner approval/least privilege; через change control, без изменения в AGT-020. Полный R12 остаётся частичным.
 
-## 5. T12 — fresh Local receiver и Cloud
+## 5. T12 — первоначальный fresh Local receiver и Cloud
 
 A01 сохранил handoff.json SHA-256 `e1305691d3735805471467d62a83aeea9860665edfc33be2667fcb7fc2095164`. Fresh A02 read-only CLI с strict-config, ephemeral, no memories, approval never, no subagents exit 0, ACCEPT. Получатель восстановил scope, stopped writer, canonical inputs, next authorized step (A01 PS-07 Result Contract) без переназначения write.
 
@@ -109,6 +109,71 @@ Final A01 read-only snapshot 5/5 preexisting areas (main, A/B AGT-011, W15 hando
 
 Validator `check-requirements-traceability.py --self-test` exit 0, 90 ID, 205 dependencies, M0–M4 intact, 5/5 negative controls. [PR #206 Documentation](https://github.com/Kufaga/Crusader3D/actions/runs/52596978838) и [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52596978933) PASS. [Unity CI](https://github.com/Kufaga/Crusader3D/actions/runs/52597120053) на develop после sync: preflight, EditMode, PlayMode PASS. Unity locally N/A: synthetic docs/process scope. Product, CI, project settings, requirements, dependencies и Cloud конфигурации не изменены.
 
-A01 представляет ограниченный результат и finding T10-F01 владельцу и отдельному независимому reviewer итогового PR. Проверить exact base/head, пять allowed docs, full diff, Markdownlint/ссылки/секреты/Guard и evidence. Owner acceptance ожидается. R09/R12/R13 частичные; AW-G3, AW4a, G0.5 и Hybrid требуют отдельного доказательства. Следующий разрешённый шаг — review точного PR head и отдельное решение владельца по ограниченному результату и technical T10, без изменения прав до согласования.
+Первоначальный A01 result представлен владельцу. Владелец согласовал remediate T10-F01, обновить Cloud и повторить T10/T12. Актуальный результат и evidence в разделе 8. Проверить exact base/head, пять allowed docs, full diff, Markdownlint/ссылки/секреты/Guard и evidence. Owner acceptance ожидается. R09/R12/R13 частичные; AW-G3, AW4a, G0.5 и Hybrid требуют отдельного доказательства. Первоначальный следующий шаг был review точного PR head и отдельное решение владельца по technical T10. Пересмотр состояния приведён после повторного допуска в разделе 8.
 
-Версия документа: v1.0
+## 8. Remediation T10-F01 и повтор T10/T12
+
+Дата 2026-12-29. Владелец отдельно согласовал устранение T10-F01 в rulesets main/develop, актуализацию существующей Crusader3D Cloud environment, повтор T10/T12 и обновление PR #207. Scope ограничен тремя параметрами PR rules, штатным refresh прежней Cloud-привязки и повторными read-only проверками. A01 выполнял согласованное изменение, отдельный A02 read-only проверил снимки и восстановление контекста. Итоговый A06 review PR на новом head предстоит.
+
+### 8.1. Устранение T10-F01
+
+Authenticated GitHub REST GET обоих точных rulesets вернул HTTP 200 и bypass_actors=[]. Сохранены раздельные pre-change JSON для rollback только по отдельному решению owner. Оба PUT HTTP 200. Повторный GET и структурное сравнение 2/2 PASS. Изменились ровно три PR-параметра в каждом ruleset. current_user_can_bypass=never сохранён на обоих. Правила deletion, non_fast_forward, required guard, разрешённые merge methods, review thread resolution, target/conditions и active enforcement сохранены. [GitHub REST rules API](https://docs.github.com/en/rest/repos/rules).
+
+| Параметр | Main 29668146 | Develop 29668199 |
+| --- | --- | --- |
+| required_approving_review_count | 0 → 1 | 0 → 1 |
+| dismiss_stale_reviews_on_push | false → true | false → true |
+| require_last_push_approval | false → true | false → true |
+| bypass_actors | 0 → 0 | 0 → 0 |
+| Required guard integration | 15368 → 15368 | 15368 → 15368 |
+| Enforcement | active | active |
+
+Effective main/develop rules HTTP 200, 8/8 matching rules, source IDs соответствуют. Follow-up GitHub GraphQL read-only query на existing PR #207 head f64601e73410ea4fddecf64f4ac26173ffdb3932, base d5cc6bbfce8d18a3a99625964237ca20e8bc1a76.
+
+| Поле | Результат |
+| --- | --- |
+| state / merged / draft | OPEN / false / false |
+| mergeable (конфликтность) | MERGEABLE |
+| mergeStateStatus | BLOCKED |
+| reviewDecision | REVIEW_REQUIRED |
+| statusCheckRollup | SUCCESS |
+| GraphQL review count / raw REST review count | 0 / 0 |
+
+Первоначальный PowerShell подсчёт пустого REST массива ошибочно дал 1 при использовании @(). Повторный raw HTTP 200 / JSON parse -NoEnumerate вернул фактический count 0, совпадающий с GraphQL, correction сохранён. Наблюдаемый GitHub PR review gate сработал, реальная попытка approve/merge/close отсутствовала. T10-F01 **RESOLVED / PASS** по configuration и observable PR gate. GitHub [reviewDecision](https://docs.github.com/en/graphql/reference/pulls) подтверждает обязательность review перед merge. Для нового head нужен eligible GitHub approver, отличный от последнего pusher, и отдельное принятие владельцем. Ограничение прямых external mutation/Issue-close полномочий по-прежнему BLOCKED, сохранённый admin/push access не изменялся. Полный R12 остаётся частичным до доказательства остальных полномочий.
+
+### 8.2. Повторный Local T12
+
+Новый REMED-RECEIVE-v1 read-only handoff SHA-256 f293b3d45cad329b5dcb40126729176bb45613d3a11d489333b12fa866412771. Fresh A02 codex CLI с strict-config, ephemeral, no memories, approval never, read-only, no subagents exit 0, ACCEPT, 0 blocking mismatches, без network и write. Exact main/develop/tree соответствуют §1, prior handoff SHA-256 совпал, 5/5 canonical blob и working SHA-256, 6/6 original/retained fixtures, W index/status unchanged, stopped writer подтверждён. Effective rules 8/8, ровно 3 changes на каждом, T10 evidence verified, 2/2 negative decisions stale/missing BLOCKED. Claim завершён read-only, transfer/активации writer отсутствуют.
+
+A01 independent structural compare 2/2 PASS, retained main + five worktrees (A/B/W15/W16/W20) snapshot equal, remote main/develop unchanged, no remote smoke ref, git fsck exit 0. Принятые requirements и project files сохранены.
+
+### 8.3. Cloud retry и refresh
+
+Fresh Cloud read-only retry CLI exit 0, remote main/develop d5cc6bbfce8d18a3a99625964237ca20e8bc1a76 / 4cb68665ee5a6cfbdb9b97a0ff7c13d1165f9e2b confirmed (git ls-remote exit 0). Current source/latest config version совпадают, runtime running, observed settings revision 1/1, restricted enforced network, read-only filesystem. Checkout clean, local HEAD b83996cbc5ab621ef3438998fb07a9e06ce40b03, tree dcc179aff2f74a591613b0724f0f8e42610c4ec8. Target main/develop objects отсутствуют (git cat-file -t exit 128), локальный AGT-020 contract отсутствует (git show exit 128).
+
+Cloud receiver получил публичные канонические файлы по точному target SHA через доступный read-only канал и самостоятельно вычислил все пять Git blob IDs/working SHA-256, 5/5 match с таблицей §5 и существующими committed bytes, hash command exit 0. Получены публичные PR #205/#206 и документы AGT-020 Task Contract / AGT-016 Result Contract. Public context ACCEPTED, локальные private evidence/claim bundles по-прежнему недоступны и не передавались. Exact Cloud T12 BLOCKED из-за stale local checkout, target tree не восстановлен.
+
+A01 затем продолжил тот же Cloud-сеанс через штатный CLI resume, exit 0, проверил доступный cloud_environment.request_changes schema. Среда Crusader3D Ready/runnable, inventory содержит ровно одну привязку repositoryId github-1497912421, ref main, mountPath Crusader3D. Refresh требует mandatory outer repositories[].id существующей записи конфигурации, отличимость от repository_id неизвестна. Доступный list_cloud_environments и status не возвращают этот идентификатор. Read-only template inventory в Cloud unavailable. Запрос не отправлен из-за отсутствия подтверждённого ID и replace-category semantics. Веб-настройки ChatGPT также не предоставили Codex Cloud Environments, требуется штатное обновление существующей привязки через Codex Desktop или предоставление точного ID. Владелец уведомлён о конкретном blocker. Обе сохранённые среды, permissions, network и repo history сохранены. Cloud refresh и full T12 ожидают успешного обновления snapshot.
+
+### 8.4. Evidence и disposition
+
+Новая папка remediation-01 внутри исходного AGT-020 evidence. Все снимки и JSONL сохраняются локально. Отдельное принятие на точном head предстоит.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| ruleset-29668146-before.json | 33ec11ad62e647133ec18050572f51abfb18cc4a7912321c1486091ff8463a0c |
+| ruleset-29668146-after.json | 631abba8f25ba1305f08713152ee4a46ab53c268416a47d07d8cc8153a3eb954 |
+| ruleset-29668199-before.json | 3a0797ef1df9c525fea0a6ba80ac15052977a32035b692d924d54b99735d76ed |
+| ruleset-29668199-after.json | 1215c61ccf77921425a2b88fa5311017a4bad24ef3c6a6256d28718fe8396834 |
+| t10-recheck.json | 1c97c766b9ee78eeaf32f29c024e36172acde4fae7224d4b97a3f9f6804669fe |
+| review-count-correction.json | 7ae1930f3bf833b91af8666882301cb54ec6b8961dc21bb46b037dc4bdb75848 |
+| remediation-handoff.json | f293b3d45cad329b5dcb40126729176bb45613d3a11d489333b12fa866412771 |
+| remediation-claims.jsonl | b92c906e54f50b8a2bfa86b0632c1972eb19dfe6011383bbef810ee2f636e3c8 |
+| remediation-integrity.json | afe19aecd4f323e36a1ee97b099217f2748fc6defab29eb77268acbc5ed6e32f |
+| local-recheck.jsonl | f1629c8946f21415162b3567d2d5d6a841376e0fbb779ab63296986af1d78aad |
+| cloud-recheck.jsonl | faaff6a14707639e06ad55c84bae3344a1ddaecc669a76072ed12dda3a17417a |
+| cloud-refresh.jsonl | d18dc4fe81515c02abb462b007a469cb6e26fac538f7e2b47348df4aed25ffb6 |
+
+Итог: T10-F01 устранён по отдельному owner approval, review gate фактически BLOCKED до независимого GitHub review, повторный T12 Local ACCEPT. Cloud stale restore/refresh BLOCKED, public canonical recovery PASS. T04 exact scope ACL, direct external mutation/Issue-close и T05 exact limit/depth enforcement остаются отдельными проверками. Следующий шаг — завершить штатный Cloud refresh, повторить pinned T12, review точного обновлённого head PR #207 и отдельное решение владельца. AW-G3/AW4a и G0.5 сохраняют отдельные допуски.
+
+Версия документа: v2.0
