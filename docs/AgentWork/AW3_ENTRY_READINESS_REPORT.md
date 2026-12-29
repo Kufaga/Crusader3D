@@ -46,8 +46,8 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 ## 4. Решение владельца и следующий шаг
 
 - Организационное завершение шести карточек M0.5 и закрытие O-04 приняты через PR #173.
-- AW-G2 подтверждён; AGT-007 закрыта после принятия [Result Contract](AGT-007_RESULT_CONTRACT.md) и PR #177. [Task Contract AGT-008](AGT-008_TASK_CONTRACT.md) принят через PR #179; [результат](AGT-008_RESULT_CONTRACT.md) представлен на согласование с частичным evidence Local, подтверждённым checkout Cloud setup и Cloud runtime BLOCKED.
+- AW-G2 подтверждён; AGT-007 закрыта после принятия [Result Contract](AGT-007_RESULT_CONTRACT.md) и PR #177. [Task Contract AGT-008](AGT-008_TASK_CONTRACT.md) принят через PR #179; [результат](AGT-008_RESULT_CONTRACT.md) представлен на согласование с частичным evidence Local, подтверждённым опубликованным Cloud pinned checkout и Coordinator 4/4 при явном чтении; Cloud automatic discovery FAIL/named Architect BLOCKED.
 - Полный выход M0.5 требует AW-G3, AW-G4a и отдельного решения G0.5; до него технический параллельный write и кодовый пилот AW4b не допускаются.
 - 90 ID, 205 зависимостей, 13 Milestones, критерии M0–M4 и M5-назначения сохранены.
 
-Версия документа: v1.6
+Версия документа: v1.7
