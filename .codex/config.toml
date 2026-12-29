@@ -1,0 +1,6 @@
+# Crusader3D AGT-008. The main session acts as Coordinator (A01)
+# under AGENTS.md. Role assignment and technical permissions are separate.
+# These limits are candidates for the approved pilot; verify runtime enforcement.
+[agents]
+max_concurrent_threads_per_session = 2
+max_depth = 1
