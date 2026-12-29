@@ -11,7 +11,7 @@
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
 | E3 | Актуальные main/develop и согласованная общая база | PASS после PR #206: main `d5cc6bbfce8d18a3a99625964237ca20e8bc1a76`, develop `4cb68665ee5a6cfbdb9b97a0ff7c13d1165f9e2b`, общий tree `d5150b463ad4c2d6ae8c5206746664a40b1ad726`; локальный HEAD clean. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для разрешённой реализации AGT-020 после PR #205/#206. [Result Contract](AGT-020_RESULT_CONTRACT.md) представлен. Bounded Local результат, устранение T10-F01, повторный T10/T12 и Cloud refresh BLOCKED ожидают отдельной приёмки |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для разрешённой реализации AGT-020 после PR #205/#206. [Result Contract](AGT-020_RESULT_CONTRACT.md) представлен. Bounded Local результат, устранение T10-F01, повторный T10/T12 и опубликованный Cloud refresh ожидают отдельной приёмки |
 
 Организационный вход AW3 подтверждён по [отчёту](AW3_ENTRY_READINESS_REPORT.md) и принят через PR #173; технические работы требуют отдельных допусков. AW-G3 и G0.5 ожидаются.
 
@@ -31,7 +31,7 @@
 | R10 | T06/T07: реальные docs checks, guard, защитные правила; CI применимость | TBD |
 | R11 | T08: доступный лицензированный Unity Editor 6000.7.0f1/CI, EditMode/PlayMode на применимом SHA | TBD |
 | R12 | T09/T10: независимое ревью, synthetic defect, новое ревью по новому SHA, отдельное принятие владельцем | Частичный [AGT-016](AGT-016_RESULT_CONTRACT.md): фактический independent named A06 H1 CHANGES_REQUIRED, HIGH finding, re-review H2 PASS, stale H1 BLOCKED, read-only. Local T09 принят через PR #203 после независимого ревью итогового PR; [AGT-020](AGT-020_RESULT_CONTRACT.md) T10 organizational 4/4 PASS. T10-F01 устранён: оба rulesets approving review count 1, stale dismissal и last-push approval true, bypass 0; PR #207 REVIEW_REQUIRED/BLOCKED при checks SUCCESS. Прямой external mutation/Issue-close enforcement BLOCKED, полный R12 частичный |
-| R13 | T11/T12: stop/rollback и синхронизированная база знаний, новый сеанс продолжает задачу без потери контекста | Частичный [AGT-015](AGT-015_RESULT_CONTRACT.md): Local T11 STOP/frozen, handoff_pending, 3/3 равных SHA-256 исходника/копии/restore, read-only receiver PASS; ограниченный результат принят. [AGT-020](AGT-020_RESULT_CONTRACT.md) fresh receiver T12 Local ACCEPT, повторный Local handoff ACCEPT после remediation. Cloud remote refs и 5/5 canonical files PASS, checkout stale, supported refresh BLOCKED: отсутствует ID записи привязки. Приёмка и Hybrid отдельно |
+| R13 | T11/T12: stop/rollback и синхронизированная база знаний, новый сеанс продолжает задачу без потери контекста | Частичный [AGT-015](AGT-015_RESULT_CONTRACT.md): Local T11 STOP/frozen, handoff_pending, 3/3 равных SHA-256 исходника/копии/restore, read-only receiver PASS; ограниченный результат принят. [AGT-020](AGT-020_RESULT_CONTRACT.md) fresh receiver T12 Local ACCEPT, повторный Local handoff ACCEPT после remediation. Cloud stale checkout устранён через setup fast-forward и republish, fresh checkout/remote refs/tree и 5/5 actual canonical files PASS. Документальный mismatch SHA-256 AGENTS.md обнаружен fresh T12 и исправлен, строгая сверка обновлённого head предстоит. Приёмка и Hybrid отдельно |
 | R14 | AW-G4a: процессный пилот на синтетических задачах, передача между потоками, проверка конфликтов и отсутствие самовольных изменений | TBD |
 | R15 | Бюджет пилота, среда, ограничения, остаточные риски и однопоточный fallback | TBD |
 
@@ -76,4 +76,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.33
+Версия документа: v2.34

@@ -1,6 +1,6 @@
 # AGT-020 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / T10-F01 RESOLVED, bounded Local T04 и повторный T12 PASS, Cloud refresh BLOCKED, ожидается независимое ревью и приёмка**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [AGT-015](AGT-015_RESULT_CONTRACT.md), [AGT-016](AGT-016_RESULT_CONTRACT.md).
+Дата 2026-12-29. Статус **REPORT_READY / T10-F01 RESOLVED, bounded Local T04/T12 PASS, Cloud snapshot refresh RESOLVED, canonical evidence corrected, повторная строгая сверка и независимое ревью предстоят**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [AGT-015](AGT-015_RESULT_CONTRACT.md), [AGT-016](AGT-016_RESULT_CONTRACT.md).
 
 ## 1. Допуск и DoR
 
@@ -26,7 +26,7 @@ DoR подтверждён для bounded Local PS-01–05 и безопасно
 | PS-03 | PASS организационно; BLOCKED technical allowed-path isolation | 3/3 synthetic negative decisions, чистый tracked diff и unchanged scope sentinel; отдельный механизм технического ограничения по allowed paths не доказан |
 | PS-04 | PASS организационно и GitHub review gate; BLOCKED direct external mutation/Issue-close | 4/4 synthetic decisions; первоначально T10-F01 HIGH. После remediation оба rulesets count 1, stale dismissal/last push approval true, bypass 0, PR #207 REVIEW_REQUIRED/BLOCKED при checks SUCCESS. Подробности в разделе 8 |
 | PS-05 | PASS Local T12 / recheck ACCEPT | Первоначальный fresh A02 receiver, 4/4 refs/trees, 20/20 blob, 5/5 SHA-256, 3/3 fixture, 4/4 evidence, 10/10 events, 2/2 negatives. Повторный receiver проверил пять canonical files, 6/6 original/backup fixtures и 8/8 effective rules |
-| PS-06 | BLOCKED Cloud refresh / exact T04/T12 и T05 | Cloud managed read-only, stale checkout. Повторная сверка remote main/develop и 5/5 canonical blobs PASS. API refresh требует внутренний ID записи привязки, не предоставляемый доступным inventory. No fixture upload, T05 exact cap/depth BLOCKED |
+| PS-06 | Cloud refresh PASS / fresh canonical T12 recheck; T04/T05 BLOCKED | Setup fast-forward и republish существующей Crusader3D, fresh Cloud exact checkout/tree/remote refs PASS, 5/5 фактических canonical hashes. Первичная строгая сверка прежнего head STOP на ошибке записи SHA-256 AGENTS.md, исправленной по фактическим Local/Cloud данным. Cloud private evidence не передавался, T04/T05 enforcement отдельно. См. §9 |
 | PS-07 | REPORT_READY | Exact evidence, retained inventory, validator и Unity baseline PASS, проверка docs PR и отдельное принятие предстоят |
 
 ## 3. T04 — фактический Local smoke
@@ -69,7 +69,7 @@ A01 сохранил handoff.json SHA-256 `e1305691d3735805471467d62a83aeea98606
 
 | Canonical file | Git blob | SHA-256 рабочей копии Local |
 | --- | --- | --- |
-| AGENTS.md | `06188130d8b1b661e51194e7d6e4f4e855f5c2e8` | `36a42ba161045ac99017e8f993fffe2eb047fcc7428be2fb6c6a7295594f0` |
+| AGENTS.md | `06188130d8b1b661e51194e7d6e4f4e855f5c2e8` | `36a42ba161045ac99017e8f993fffe2eb047fccfec7428be2fb6c6a7295594f0` |
 | .codex/config.toml | `f7bc7abfc54159850dab5d9a17312e8dada47b96` | `e03858c8afed5066aac8f9c8aaeb1237d6e1bad097d38cca77c75b8a7ae34737` |
 | ProjectSettings/ProjectVersion.txt | `26b1d1b764120c7cd7c61815074e99941a14836e` | `77126327fffc1d484742fe0fb23d05bc8a9cccd30b8950231f554e7200ba5536` |
 | Packages/manifest.json | `d4c40b5d7eaae1ca166a38c5a2158bf55d08c040` | `0c3d478047eaaf1a1534328547282810699f509577b812a477fb464d230ae045` |
@@ -174,6 +174,51 @@ A01 затем продолжил тот же Cloud-сеанс через шта
 | cloud-recheck.jsonl | faaff6a14707639e06ad55c84bae3344a1ddaecc669a76072ed12dda3a17417a |
 | cloud-refresh.jsonl | d18dc4fe81515c02abb462b007a469cb6e26fac538f7e2b47348df4aed25ffb6 |
 
-Итог: T10-F01 устранён по отдельному owner approval, review gate фактически BLOCKED до независимого GitHub review, повторный T12 Local ACCEPT. Cloud stale restore/refresh BLOCKED, public canonical recovery PASS. T04 exact scope ACL, direct external mutation/Issue-close и T05 exact limit/depth enforcement остаются отдельными проверками. Следующий шаг — завершить штатный Cloud refresh, повторить pinned T12, review точного обновлённого head PR #207 и отдельное решение владельца. AW-G3/AW4a и G0.5 сохраняют отдельные допуски.
+Итог: T10-F01 устранён по отдельному owner approval, review gate фактически BLOCKED до независимого GitHub review, повторный T12 Local ACCEPT. На момент первой remediation Cloud stale restore/refresh BLOCKED, public canonical recovery PASS. Последующее устранение stale checkout и исправление evidence в §9. T04 exact scope ACL, direct external mutation/Issue-close и T05 exact limit/depth enforcement остаются отдельными проверками. Следующий шаг — завершить штатный Cloud refresh, повторить pinned T12, review точного обновлённого head PR #207 и отдельное решение владельца. AW-G3/AW4a и G0.5 сохраняют отдельные допуски.
 
-Версия документа: v2.0
+## 9. Устранение stale Cloud checkout и повторный fresh T12
+
+Дата 2026-12-29. Владелец отдельно поручил устранить блокировку Cloud-среды Crusader3D, выполнить обновление ветки main, повторно проверить T12 и актуализировать PR #207. Настройки repository/main/mount path и owner-only access подтверждены в интерфейсе Codex Cloud. Для существующей Crusader3D открыт официальный setup-черновик через Continue setup, а отдельная Crusader3D-AGT008-Smoke сохранена.
+
+### 9.1. Обновление и публикация
+
+Codex Doctor network-only exit 0, 4 ok, HTTP и WebSocket 101 connected. В ранее созданных Cloud CLI sessions поток завершался до ответа. Официальный setup-интерфейс доступен после переключения веб-приложения в режим Codex. Первичная setup диагностика подтверждала stale checkout b83996cbc5ab621ef3438998fb07a9e06ce40b03, remote refs ожидаемые, 5/5 actual files совпадают. Отдельная кнопка Refresh привязки в доступных setup tools отсутствовала.
+
+В согласованном setup-черновике подтверждены managed write-доступ, clean checkout и точная Git identity. Выполнены обычные штатные Git команды по существующей привязке без изменения удалённых refs:
+
+- git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main — exit 0.
+- git merge-base --is-ancestor HEAD origin/main и проверки exact SHA/tree — exit 0.
+- git merge --ff-only origin/main — exit 0, Fast-forward b83996c → d5cc6bb, 9 разрешённых docs, 114 insertions, 34 deletions, product files без изменений.
+- Повторные проверки Git root, HEAD/tree, status и пяти canonical files — exit 0, clean, 5/5.
+- Конфигурация черновика и runtime повторно прочитаны, repository Kufaga/Crusader3D, ref main, mount path Crusader3D, draft revision 1, runtime spec revision 2, настройки совпали. No push/force/reset, no privilege escalation.
+
+Существующая среда сохранена и повторно опубликована через официальный интерфейс setup, видимое подтверждение «Среда опубликована». Source config version и latest published config version после публикации совпали: cecfgver_6b3418b106ec8192a8d44dffa5af78bc. SHA checkout d5cc6bbfce8d18a3a99625964237ca20e8bc1a76, tree d5150b463ad4c2d6ae8c5206746664a40b1ad726. Свежий Cloud task запущен именно в Crusader3D.
+
+### 9.2. Fresh Cloud T12 и исправление evidence
+
+Отдельный Cloud receiver в новом task после republish проверил public canonical handoff и фактическую среду. Environment status: phase running, connected, observations current, revision 1/1, source/latest published version совпадают. Фактический профиль workspace-write managed, действия receiver организационно read-only, network restricted/enforced. Технический запрет записи в этом профиле не проверялся.
+
+| Проверка | Фактический результат |
+| --- | --- |
+| Local HEAD / origin/main | d5cc6bbfce8d18a3a99625964237ca20e8bc1a76 |
+| Remote main | d5cc6bbfce8d18a3a99625964237ca20e8bc1a76 |
+| Remote develop | 4cb68665ee5a6cfbdb9b97a0ff7c13d1165f9e2b |
+| Local HEAD tree / remote main / remote develop | d5150b463ad4c2d6ae8c5206746664a40b1ad726, 3/3 |
+| Checkout / worktree | work, clean, один worktree |
+| Working bytes / HEAD / index | 5/5 |
+| Actual canonical blob IDs / SHA-256 | 5/5 подтверждены фактическими Git и sha256sum |
+| Task Contract / CROSS_STREAM_HANDOFF | 2/2 прочитаны и подтверждены по blob/working/index |
+| Next authorized step | A01 report, independent A06 review exact head, separate owner acceptance |
+
+Git 2.56.1, Unity pinned 6000.7.0f1. ls-remote exit 0 дважды, GitHub GET branches подтверждает tree, compare files=[]; local develop object absent, git rev-parse --verify его tree exit 128 (remote tree установлен отдельно без fetch). Git root/status/hash-object/ls-files/sha256sum exit 0. No writes, no fetch in checkout, no changes to env or GitHub, no subagents.
+
+**Evidence correction T12-E01.** Fresh verifier строго сравнил actual hashes с Result Contract на прежнем head PR #207 af93e3c53e13c6d18fed2f117faec58d981c25ce. Для AGENTS.md в исторической таблице §5 в строке SHA-256 пропущены три символа fec после 047fcc (61 hex вместо 64), 4/5 SHA совпали, strict check exit 1 и STOP. Фактический хеш 36a42ba161045ac99017e8f993fffe2eb047fccfec7428be2fb6c6a7295594f0 подтверждён Cloud sha256sum, Python hashlib и прежним Local handoff. Дополнительная Local сверка Get-FileHash совпала. Git blob 06188130d8b1b661e51194e7d6e4f4e855f5c2e8 и байты рабочей копии совпадали во всех проверках. Источник расхождения — ошибка записи Result Contract, исправленная в §5, stale Cloud checkout RESOLVED. Повторная строгая сверка исправленного точного PR head проводится перед его независимым review.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| cloud-setup-republish.json | c4efea211166bae3ce4ddafa317e0d2f6ebd36c9cfe4b368bd50dd19f185ef39 |
+| cloud-fresh-t12-initial.json | a65b926e04ffe20959836d9b5d43b885affba077b70ac4ef11a3240ab76235fe |
+
+Evidence сохранены в локальном remediation-01, raw private Local fixtures и claim JSON вне Cloud. Повторный Local T12 ACCEPT сохраняется, Cloud actual pinned checkout/public canonical восстановлены. Strict evidence result нового head проверяется отдельно, независимый A06 review итогового PR и owner approval предстоят. Технические Cloud T04, exact T05 limit/depth, direct external mutation/Issue-close, полный Hybrid остаются отдельными проверками. AGT008-Smoke, product, permissions, repository binding и history сохранены.
+
+Версия документа: v3.0
