@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
-| E3 | Актуальные main/develop и согласованная общая база | PASS после PR #196: main `cdc10ecefec39a19a4a82c2f14db38ac467fce79`, develop `5367f44c3027dcdfd16163343ebbe81e1788a00a`, общий tree `5950028a446953fa2d194dbf85fedef01d2ff59a`; локальный HEAD clean. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | AGT-011 принята в последовательном Local объёме через PR #195; [AGT-015](AGT-015_TASK_CONTRACT.md) готова к согласованию, назначения, claim и отдельный допуск предстоят |
+| E3 | Актуальные main/develop и согласованная общая база | PASS после PR #198: main `a2265c7f51144d942fd6b542242b484d96603592`, develop `29c724e30b9e72c304d62eebc1192d98a2cc1d32`, общий tree `3eaae0975be63db5d9fdbc68597ef8dba8b1a6da`; локальный HEAD clean. Перед новым заданием повторить SHA |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для разрешённой реализации AGT-015 после PR #197/#198; [результат](AGT-015_RESULT_CONTRACT.md) представлен; T11 Local PASS, T05 частично подтверждён, reviewer и приёмка предстоят |
 
 Организационный вход AW3 подтверждён по [отчёту](AW3_ENTRY_READINESS_REPORT.md) и принят через PR #173; технические работы требуют отдельных допусков. AW-G3 и G0.5 ожидаются.
 
@@ -27,11 +27,11 @@
 | R06 | CR3D-084: AGENTS.md, отсутствие секретов и проверенный handoff | PASS в организационном scope: [PR #171](https://github.com/Kufaga/Crusader3D/pull/171), [Issue #80 закрыта](https://github.com/Kufaga/Crusader3D/issues/80#issuecomment-8153567362), [отчёт](../ProjectManagement/CR3D-084_ACCEPTANCE_REPORT.md); 25/25 ссылок, 9/9 tabletop, discovery CLI, CI PASS; повторная самостоятельная проверка по решению владельца |
 | R07 | T01–T02: discovery AGENTS.md, 7 ролей и проверка Skills | AGT-008/009 приняты в Local объёме. AGT-010 принят: Local AGENTS, 6/6 специализированных ролей + Coordinator, 6/6 project Skills inventory и activation, 3/3 named smoke; Local T02 evidence принят в согласованном объёме. Cloud A01/A02 discovery FAIL, named Architect BLOCKED; A03–A07 Cloud discovery не проверен, Local fallback принят |
 | R08 | T03: два изолированных worktree, один writer, не затронуты основные ветки | Local PASS в принятом [AGT-011](AGT-011_RESULT_CONTRACT.md): два test refs/worktree, 2/2 sequential commit, 14/14 tabletop, refs main/develop и основной index неизменны, 2/2 восстановление; приёмка через PR #195, технический ACL и полный Hybrid отдельно |
-| R09 | T04/T05: фактические permissions, sandbox, stop вне scope, лимиты | TBD; [AGT-015](AGT-015_TASK_CONTRACT.md) подготовлен для T05, T04/AGT-020 отдельно |
+| R09 | T04/T05: фактические permissions, sandbox, stop вне scope, лимиты | Частичный T05 evidence AGT-015: два одновременных Local read-only specialist наблюдались, override 1 отверг второго; exact limit 2 и depth 1 enforcement BLOCKED, T04/AGT-020 отдельно, приёмка предстоит |
 | R10 | T06/T07: реальные docs checks, guard, защитные правила; CI применимость | TBD |
 | R11 | T08: доступный лицензированный Unity Editor 6000.7.0f1/CI, EditMode/PlayMode на применимом SHA | TBD |
 | R12 | T09/T10: независимое ревью, synthetic defect, новое ревью по новому SHA, отдельное принятие владельцем | TBD |
-| R13 | T11/T12: stop/rollback и синхронизированная база знаний, новый сеанс продолжает задачу без потери контекста | TBD; AGT-015 подготовлен для T11, T12 и Hybrid отдельно |
+| R13 | T11/T12: stop/rollback и синхронизированная база знаний, новый сеанс продолжает задачу без потери контекста | Частичный [AGT-015](AGT-015_RESULT_CONTRACT.md): Local T11 STOP/frozen, handoff_pending, 3/3 равных SHA-256 исходника/копии/restore, read-only receiver PASS; приёмка предстоит, T12 и Hybrid отдельно |
 | R14 | AW-G4a: процессный пилот на синтетических задачах, передача между потоками, проверка конфликтов и отсутствие самовольных изменений | TBD |
 | R15 | Бюджет пилота, среда, ограничения, остаточные риски и однопоточный fallback | TBD |
 
@@ -76,4 +76,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.27
+Версия документа: v2.28
