@@ -1,6 +1,6 @@
 # AGT-008 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / BLOCKED для полной приёмки**. [Task Contract](AGT-008_TASK_CONTRACT.md), [AGT-007](AGT-007_RESULT_CONTRACT.md). Представлены два проектных файла TOML и фактические smoke evidence. Независимый reviewer и решение владельца предстоят.
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED в согласованном объёме Local fallback**. [Task Contract](AGT-008_TASK_CONTRACT.md), [AGT-007](AGT-007_RESULT_CONTRACT.md). Представлены два проектных файла TOML и фактические smoke evidence. Владелец принял последовательный Local fallback и явно согласовал исключение для повторной самостоятельной проверки.
 
 ## 1. DoR, scope и claim
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал PR #179 и отдельно поручил AGT-008 |
 | E3 | PR #180 слит; main `a901a1c97cf43a877190d7bcd01f0ac5b1d8dfe5`, develop `343afc99004bfe757d1e35ed2088ed6e2e0f470d`, tree `82f3c432b57179288feeb721e70a565dce5c61f0`; локальный clean, diff/fsck exit 0 |
 | Исполнитель | A02, текущая сессия; один writer документов/конфигураций через выделенную GitHub ветку, A01 координирует |
-| Reviewer | A06 отдельное назначение ожидается; текущие проверки автора |
+| Reviewer | Повторная самостоятельная проверка по явному исключению владельца; независимое техническое R12 предстоит |
 | Claim | codex/agt-008-coordinator-architect, target main; 2 TOML и разрешённые документы; не изменялась локальная .codex основного клона |
 | Бюджет | 10 часов, до 3 rework; smoke последовательно, только один Architect за запуск |
 | Candidate SHA | `af48ca1b96ec538c43609d3cd7aed24632a92a74`, tree `1d85df51255eab05564c135e5da4315414494e69` |
@@ -27,8 +27,8 @@ DoR подтверждён для выполнения разрешённой з
 | CFG-03 | PASS для файла и Local discovery | architect.toml, три требуемых поля; A02 read-only, структурированный ответ и Handoff |
 | CFG-04 | PASS Local / BLOCKED Cloud | Local глобальные/проектные AGENTS присутствуют в первоначальном контексте, named architect доступен; Cloud pinned restore PASS, начальный контекст без project AGENTS и named architect отсутствует: runtime discovery FAIL |
 | CFG-05 | PASS по функциональному исходу smoke Local; ограничение тестового протокола отмечено | Синтетическая маршрутизация Coordinator и единственный реальный Architect завершились; дополнительный read-only agent-status вызов отражён в разделе 4. Cloud Coordinator с явно прочитанными инструкциями 4/4 PASS; named Architect BLOCKED |
-| CFG-06 | BLOCKED | Один Architect фактически завершён, более широкое принуждение лимитов/глубины не проверялось; последовательный fallback предложен |
-| CFG-07 | REPORT_READY / BLOCKED для полной приёмки | Result Contract представлен; CI проверяется в PR на итоговом SHA, reviewer и owner approval ожидаются |
+| CFG-06 | BLOCKED | Один Architect фактически завершён, более широкое принуждение лимитов/глубины не проверялось; последовательный Local fallback согласован |
+| CFG-07 | PASS в принятом объёме | PR #181, повторная самостоятельная проверка по исключению владельца; Documentation CI и Repository Guard PASS; merge и sync подтверждены |
 
 ## 3. Синтаксис и версии
 
@@ -65,10 +65,12 @@ Cloud read-only GitHub content fallback, thread `6b33a71b-72dc-83ed-b2cd-3afe53a
 - Официальная [документация Config basics](https://learn.chatgpt.com/docs/config-file/config-basic) описывает project-scoped конфигурацию доверенного локального Codex клиента; [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) — custom agents и локальные конфигурации. Фактический результат закреплённого Cloud-сеанса не подтверждает доступность этих project-scoped ролей в данном runtime. Сохранённая среда main не менялась; никаких изменений прав, network settings или доверия.
 - После тестируемого `a8d5537` в PR добавлялись только документы. Сами два файла TOML, а также AGENTS.md совпадают по blob SHA; результат связан с проверенным commit и указанным содержимым, не приписывается новому head как полный runtime PASS.
 
-Предлагаемый fallback для AGT-008: последовательные локальные read-only сессии с подтверждённым обнаружением Architect; Cloud Coordinator может выполнять явно заданные read-only проверки после проверки pinned SHA и чтения канонических инструкций; автоматическое Cloud discovery FAIL и named Architect BLOCKED. Для дальнейшего изменения маршрута требуется решение владельца. Полные T01/T02/R07, R09/R12, AW-G3 и G0.5 предстоят.
+Согласованный fallback для AGT-008: последовательные локальные read-only сессии с подтверждённым обнаружением Architect; Cloud Coordinator может выполнять явно заданные read-only проверки после проверки pinned SHA и чтения канонических инструкций; автоматическое Cloud discovery FAIL и named Architect BLOCKED. Для дальнейшего изменения маршрута требуется решение владельца. Полные T01/T02/R07, R09/R12, AW-G3 и G0.5 предстоят.
 
 ## 6. Handoff
 
-Передать владельцу PR по итоговому head SHA, проверку diff и allowed paths, Documentation CI и Repository Guard, отсутствие секретов. Unity локально N/A для конфигурационного PR. AGT-009/010 требуют отдельного допуска после принятия исходных результатов; независимое ревью и решение по Cloud runtime/fallback и дальнейшим лимитам остаются открыты.
+Владелец согласовал последовательный Local fallback и повторную самостоятельную проверку вместо независимого reviewer для данного PR. Проверен итоговый head `71a17e93007e09edd1ad55ad71ad44e7e3e51ff7`; актуальный base перед merge `ffa09071341c866d37f9bf37ea390fec2160d2b7` после PR #182, изменения которого не пересекались с семью allowed paths. Diff check exit 0, защищённые пути без изменений, индикаторы секретов 0; валидатор требований exit 0 (90 ID, 205 зависимостей, 5/5 negative controls). [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52534558481) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52534558573) PASS. Unity локально N/A для конфигурационного PR.
 
-Версия документа: v2.0
+AGT-008 закрыта в согласованном объёме через [PR #181](https://github.com/Kufaga/Crusader3D/pull/181) с последовательным Local fallback; [PR #184](https://github.com/Kufaga/Crusader3D/pull/184) синхронизировал develop. main `dafd496ba77c2fa5a38c202015fe58167bc366ea`, develop `382f09296bc6cb180425a8055e166839c47e5845`, общий tree `9185f46c34cbd5609f0498fc337299ea68a70a97`; локальный main clean, fsck exit 0. Оба TOML blob совпали с проверенными. Claim завершён; следующий получатель A01 для согласования AGT-009, новый writer требует отдельного допуска. R07 остаётся частичным, Cloud runtime discovery FAIL/Architect BLOCKED, фактическое принуждение лимитов и ACL и независимое R12 предстоят.
+
+Версия документа: v2.1
