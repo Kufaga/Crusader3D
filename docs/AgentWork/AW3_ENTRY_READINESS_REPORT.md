@@ -20,7 +20,7 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 | Проверка | Статус / evidence |
 | --- | --- |
 | E1/E2 | PASS: CR приняты, G0 GO и CR3D-004 закрыта |
-| E3 | PASS: после PR #177/#178 main `4145a1052bc715c4026279f7019b2770eeea4056`, develop `5b567b6b5e523678b35a71e412510d98a49d13f1`, tree `2b49ee734a94c61073ff21b27b1f921f72a31062`; локальный main актуален, чистый, diff exit 0, fsck exit 0 |
+| E3 | PASS: после PR #179/#180 main `a901a1c97cf43a877190d7bcd01f0ac5b1d8dfe5`, develop `343afc99004bfe757d1e35ed2088ed6e2e0f470d`, tree `82f3c432b57179288feeb721e70a565dce5c61f0`; локальный main актуален, чистый, diff exit 0, fsck exit 0 |
 | E4 | PASS для завершённых шести карточек и принятой диагностики AGT-007; для AGT-008 свежая Cloud-база восстановлена в временном checkout, доступ и SHA подтверждены; discovery Cloud требует smoke. Повторить DoR и отдельный допуск |
 | AW-G0 | Принят, 080 и 081 закрыты |
 | AW-G1 | Принят организационно, 082 закрыта |
@@ -46,8 +46,8 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 ## 4. Решение владельца и следующий шаг
 
 - Организационное завершение шести карточек M0.5 и закрытие O-04 приняты через PR #173.
-- AW-G2 подтверждён; AGT-007 закрыта после принятия [Result Contract](AGT-007_RESULT_CONTRACT.md) и PR #177. [Task Contract AGT-008](AGT-008_TASK_CONTRACT.md) представлен на согласование; технические проверки и допуск предстоят.
+- AW-G2 подтверждён; AGT-007 закрыта после принятия [Result Contract](AGT-007_RESULT_CONTRACT.md) и PR #177. [Task Contract AGT-008](AGT-008_TASK_CONTRACT.md) принят через PR #179; [результат](AGT-008_RESULT_CONTRACT.md) представлен на согласование с частичным evidence Local, подтверждённым опубликованным Cloud pinned checkout и Coordinator 4/4 при явном чтении; Cloud automatic discovery FAIL/named Architect BLOCKED.
 - Полный выход M0.5 требует AW-G3, AW-G4a и отдельного решения G0.5; до него технический параллельный write и кодовый пилот AW4b не допускаются.
 - 90 ID, 205 зависимостей, 13 Milestones, критерии M0–M4 и M5-назначения сохранены.
 
-Версия документа: v1.4
+Версия документа: v1.7
