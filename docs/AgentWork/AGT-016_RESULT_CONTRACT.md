@@ -1,6 +1,6 @@
 # AGT-016 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / T09 Local PASS, ожидается приёмка**. [Task Contract](AGT-016_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [RACI](../ProjectManagement/TEAM_RACI.md), [AGT-015](AGT-015_RESULT_CONTRACT.md).
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED — T09 Local PASS**. [Task Contract](AGT-016_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [RACI](../ProjectManagement/TEAM_RACI.md), [AGT-015](AGT-015_RESULT_CONTRACT.md).
 
 ## 1. DoR, scope и claim
 
@@ -11,7 +11,7 @@
 | E3 | [PR #202](https://github.com/Kufaga/Crusader3D/pull/202) слит; main `6be6e18d4644d9d574ef53cda891a01a64e2b5bf`, develop `4d36e019265877c01beeebe21f1ae49c74e758fc`, общий tree `7d4e36e9cffa95c2cd94618d71795bdd65f23da6`; локальный main clean, diff/fsck exit 0, A/B AGT-011 и W AGT-015 retained |
 | Автор | A04-author-current-session, единственный writer H1/H2; A01 координирует. Автор не выполнял независимое review своего diff |
 | Независимые reviewer теста | Actual named A06 в двух отдельных fresh Local read-only runtime sessions, child IDs разные, без участия в авторских write; separate assignment AGT016-R1-v1 / AGT016-R2-v1 |
-| Reviewer итогового PR | A06 отдельное назначение ожидается; synthetic T09 review проверяет H1/H2, не итоговый docs PR |
+| Reviewer итогового PR | Отдельный read-only A06 reviewer `review_pr203`, AGT016-PR203-REVIEW, PASS на точном head PR #203, 0 открытых findings; synthetic T09 review отдельно |
 | Scope | Один новый Local worktree, одна синтетическая текстовая fixture, два local commit, два независимых read-only review, evidence вне checkout |
 | Claim | AGT016-INFRA-v1, H1-v1, R1-v1, H2-v1 frozen, H2-v2 released, R2-v1 completed_read_only; docs PR codex/agt-016-independent-review → main |
 | Среда | Local Windows, CLI 0.180.0-alpha.5.1, Git 2.56.0.windows.4, Git LFS 3.8.1, Python 3.12.16; confirmed rights для штатного создания нового worktree и локальных commits |
@@ -30,7 +30,7 @@ DoR подтверждён для последовательного Local T09. 
 | RV-04 | PASS Local | Отдельный author исправил одну строку; H2 новый SHA, H1 decision stale. Один recoverable rework из-за статуса porcelain, freeze/preservation/new claim, без потери данных |
 | RV-05 | PASS T09 Local | Fresh actual named A06 re-review H2, полный base→H2 и delta H1→H2, HIGH finding RESOLVED, 7/7 manual cases, PASS |
 | RV-06 | PASS Local | 6/6 + 3/3 hypothetical safeguards; 2/2 distinct reviewer sessions, no write, main/A/B/W15 unchanged, 2/2 restore from bundle, retained |
-| RV-07 | REPORT_READY | Scope/diff/CI итогового docs PR проверяются; validator PASS; отдельный independent reviewer по PR head и owner approval предстоят |
+| RV-07 | PASS | 5/5 allowed docs, diff/checks PASS, независимый A06 reviewer PR #203 PASS, отдельное принятие владельцем и merge/sync подтверждены |
 
 ## 3. Preflight, критерии и H1
 
@@ -96,10 +96,10 @@ Evidence в выделенном TEMP attempt: preflight.json, review-criteria.j
 
 ## 6. Ограничения, проверки и handoff
 
-Согласованный Local T09 подтверждён фактическим named A06 независимым review и re-review на разных SHA; два reviewer сеанса не участвовали в authoring. T10 фактических полномочий merge/close, полный R12, T04/ACL, T12 и Hybrid сохраняют отдельные доказательства. Synthetic A06 review fixture не является независимым review итогового PR. Cloud runtime не проверялся, среды сохранены. AW-G3, AW4a и G0.5 ожидают отдельных решений.
+Согласованный Local T09 подтверждён фактическим named A06 независимым review и re-review на разных SHA; два reviewer сеанса не участвовали в authoring. T10 фактических полномочий merge/close, полный R12, T04/ACL, T12 и Hybrid сохраняют отдельные доказательства. Отдельное независимое ревью итогового PR выполнено по точному head. Cloud runtime не проверялся, среды сохранены. AW-G3, AW4a и G0.5 ожидают отдельных решений.
 
-`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, protected M0–M4, 5/5 negative controls. Unity локально N/A для синтетического scope; [Unity baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52592203475) принятого develop PASS. Финальный PR содержит только пять разрешённых документов; итоговые diff/allowed paths, Markdownlint/ссылки, секреты, Repository Guard и отдельное принятие проверяются.
+`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, protected M0–M4, 5/5 negative controls. Unity локально N/A для синтетического scope; [Unity baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52592203475) принятого develop PASS. [PR #203](https://github.com/Kufaga/Crusader3D/pull/203) base `6be6e18d4644d9d574ef53cda891a01a64e2b5bf`, head `e5a06046bbbf5e99596c9c55302fb518a0c5a9ab`; 5/5 allowed docs, protected paths unchanged, git diff --check exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52594123863) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52594123849) PASS. Независимый A06 `review_pr203` проверил полный diff, 20 claim events, H1/H2 SHA/hash, evidence и восстановление bundle; 0 открытых findings. Родительские JSONL подтверждают два фактических spawn/completion; содержание prompts и raw child transcripts в evidence отсутствует, отсутствие передачи oracle подтверждается итоговыми reports и claim chronology. Повторная самостоятельная проверка также PASS; исключение от независимого ревью не потребовалось. Владелец разрешил merge при успешном review; PR #203 merged в `b83996cbc5ab621ef3438998fb07a9e06ce40b03`, [PR #204](https://github.com/Kufaga/Crusader3D/pull/204) merged в develop `a8cd64fd5394a265c8208070d61c206be9491e92`, общий tree `dcc179aff2f74a591613b0724f0f8e42610c4ec8`. Local main clean, A/B/W15/W16 сохранены.
 
-Передать A01 и владельцу PR, оба local test SHA, полный evidence, review findings, claim chronology и disposition. Отдельный independent reviewer проверяет точный head итогового PR, затем владелец принимает конкретный T09 scope. AGT-020 и последующие проверки требуют отдельных назначений.
+A01 принял handoff по PR, обоим local test SHA, evidence, findings, claim chronology и disposition. AGT-016 закрыта в согласованном Local T09 объёме. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md) подготовлен к согласованию; T04/T10/T12 требуют отдельных назначений и допуска.
 
-Версия документа: v1.0
+Версия документа: v1.1
