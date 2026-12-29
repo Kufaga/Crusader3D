@@ -1,6 +1,6 @@
 # ENVIRONMENT_SETUP — паспорта сред AgentWork
 
-Дата проверки 2026-12-29. Основание: [AGT-007](AGT-007_TASK_CONTRACT.md), [Result Contract](AGT-007_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md). Снимок диагностики, неполное подтверждение возможностей.
+Дата проверки 2026-12-29. Основание: [AGT-007](AGT-007_TASK_CONTRACT.md), [Result Contract](AGT-007_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md). Снимок диагностики принят в PR #177 с согласованными ограничениями 2026-12-29. Фактическое подтверждение технических полномочий, лимитов, trusted config и custom agents предстоит.
 
 ## 1. Паспорта
 
@@ -27,6 +27,8 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 - SHA-256 packages-lock.json (локальный файл) `384ef11c9e2412d6db6fa5d2281b5d4430d54d9b349c7b8790652d570bf434a3`. ProjectVersion.txt — 6000.7.0f1.
 - Cloud setup (сеанс `6b33a09f-122c-83eb-acd4-ffcb4976707a`) и отдельный свежий CLI Cloud-сеанс подтвердили HEAD, общий tree, clean status, версии и SHA-256 трёх файлов; локальная повторная сверка совпала 3/3. Cloud AGENTS.md `36a42ba161045ac99017e8f993fffe2eb047fccfec7428be2fb6c6a7295594f0`, ProjectVersion.txt `77126327fffc1d484742fe0fb23d05bc8a9cccd30b8950231f554e7200ba5536`, packages-lock.json указан выше. Независимое ревью результата предстоит.
 
+После PR #177/#178 новая Cloud-сессия восстановила предыдущий снимок. В отдельном чистом временном checkout проверены origin и remote main, выполнены `git fetch origin main`, сверка FETCH_HEAD и `git switch --detach` на принятый SHA. Итоговый HEAD `4145a1052bc715c4026279f7019b2770eeea4056`, tree `2b49ee734a94c61073ff21b27b1f921f72a31062`, clean, команды exit 0. Сохранённая конфигурация не изменена, push не выполнялся. Перед каждым новым Cloud-заданием проверять remote и pinned SHA, обновлять только чистый выделенный checkout. AGENTS.md на диске присутствует, первоначальное обнаружение Cloud требует дополнительной проверки AGT-008.
+
 Перед новой задачей в каждом ПК/окружении проверить `git rev-parse --show-toplevel`, `git status --short --branch`, актуальные refs и `git rev-parse HEAD`, tree, AGENTS.md и package lock. При несовпадении остановиться, сохранить уникальные правки, передать Coordinator. Передача через согласованный PR/commit SHA; не копировать Unity Library, IDE state или credential-файлы.
 
 ## 3. Codex и кандидаты конфигурации
@@ -47,11 +49,11 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 | --- | --- |
 | Docs, review, планирование | Cloud, если назначена; иначе Local по согласованию |
 | C# и автоматические тесты | Cloud/CI при подтверждении доступа; текущий fallback — разрешённый CI для проверок, Local при доступном scope |
-| Editor/3D | Local с подтверждённой лицензией; иначе BLOCKED. CI подтверждает тесты Unity, но не возможность ручной работы в Editor |
+| Editor/3D | Local с подтверждённой лицензией; иначе BLOCKED. Для автоматических проверок принят CI. Ручная работа в Editor требует подтверждённой лицензии |
 | Windows build | По отдельным CR3D-023/026/089 |
 | Запрещённые данные | DENY/STOP |
 | Отсутствие среды или лимита | STOP/BLOCKED; смена маршрута по решению владельца |
 
 Cloud-среда Crusader3D опубликована и подтверждена новым сеансом; при каждой задаче оператор выбирает сохранённую конфигурацию, проверяет runtime, repository access, pinned SHA и паспорт. Полный Hybrid требует самостоятельных проверок. CI-runner не заменяет Cloud writer/reviewer. Оператор подтверждает новый Handoff и один writer; независимый review и отдельный owner approval обязательны.
 
-Версия документа: v1.1
+Версия документа: v1.2

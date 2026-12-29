@@ -1,6 +1,6 @@
 # AGT-007 — Result Contract
 
-Дата 2026-12-29. Статус **BLOCKED / частичный отчёт на согласование**. [Task Contract](AGT-007_TASK_CONTRACT.md), [ENVIRONMENT_SETUP](ENVIRONMENT_SETUP.md).
+Дата 2026-12-29. Статус **принята / закрыта с согласованными ограничениями** после PR #177. [Task Contract](AGT-007_TASK_CONTRACT.md), [ENVIRONMENT_SETUP](ENVIRONMENT_SETUP.md).
 
 ## 1. DoR, claim и scope
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал PR #175 и отдельно поручил AGT-007 |
 | E3 | PASS после PR #176: main `dfd1d37937fd6f4cfbb4c86c3e20b624f90eeefe`, develop `2f66e65dfedee3a702e06f303006a1ee0001f68b`, tree `0af403a24ca74ba9abfcb77482aa5bbcfb984712`; локальный clean, diff/fsck exit 0 |
 | Исполнитель и claim | A07, текущая локальная сессия, один writer документов в ветке codex/agt-007-environment-readiness |
-| Reviewer | A06 независимый read-only reviewer ожидает назначения |
+| Reviewer | Владелец отдельно согласовал повторное самостоятельное ревью вместо A06 для данной приёмки; независимая техническая проверка R12/T09–T10 предстоит |
 | Лимит | 10 часов, до 3 rework; диагностика в пределах согласованного объёма |
 | Cloud | PASS для диагностики: владелец поручил создание, сохранённая среда Crusader3D Ready/runnable, репозиторий main, приватность «Только я» |
 
@@ -21,12 +21,12 @@ DoR подтверждён для диагностики Local/Cloud/CI и по�
 | ID | Статус | Evidence |
 | --- | --- | --- |
 | ENV-01 | PASS для паспортов | Local/Cloud/CI паспорта заполнены; Cloud опубликована, Ready/runnable, самостоятельное восстановление PASS; второй ПК N/A |
-| ENV-02 | BLOCKED (частично) | CLI version/help; global TOML parse PASS и trusted; AGENTS.md discovery текущий контекст, свежий CLI discovery PASS; features list; строгий exec и два кандидатных overrides exit 0, Cloud CLI, strict-config и feature flags отмечены в setup; trusted config/custom agents и actual enforcement не подтверждены |
+| ENV-02 | Принято с остатком | CLI version/help; global TOML parse PASS и trusted; AGENTS.md discovery текущий контекст, свежий CLI discovery PASS; features list; строгий exec и два кандидатных overrides exit 0, Cloud CLI, strict-config и feature flags отмечены в setup; trusted config/custom agents и actual enforcement не подтверждены |
 | ENV-03 | PASS | Local/Cloud SHA/tree, clean status, Git/LFS, AGENTS.md, ProjectVersion.txt и package lock сверены; CI run pinned SHA, общий tree |
-| ENV-04 | BLOCKED (частично) | Editor binary 6000.7.0f1 подтверждён, локальная лицензия UNKNOWN; Bash в Local не найден, Cloud Bash 5.2.37; Node 24 в обеих средах, CI текущая база EditMode 6/6 и PlayMode 1/1; текущий run указан ниже |
-| ENV-05 | BLOCKED (частично) | Managed workspace-write и защищённые пути зафиксированы; Cloud read access и ограниченная сеть подтверждены, приватность «Только я»; actual ACL / квоты не проверены; credential-значения не использованы |
+| ENV-04 | Принят маршрут CI с ограничениями Local | Editor binary 6000.7.0f1 подтверждён, локальная лицензия UNKNOWN; Bash в Local не найден, Cloud Bash 5.2.37; Node 24 в обеих средах, CI текущая база EditMode 6/6 и PlayMode 1/1; текущий run указан ниже |
+| ENV-05 | Принято с остатком | Managed workspace-write и защищённые пути зафиксированы; Cloud read access и ограниченная сеть подтверждены, приватность «Только я»; actual ACL / квоты не проверены; credential-значения не использованы |
 | ENV-06 | PASS tabletop | Семь синтетических сценариев, см. раздел 4; не фактическая проверка принуждения |
-| ENV-07 | REPORT_READY / BLOCKED | Паспорта и Result Contract подготовлены; полное evidence и независимый reviewer ожидаются |
+| ENV-07 | Принято | Паспорта и Result Contract приняты владельцем после согласованной повторной самостоятельной проверки |
 
 ## 3. Фактические команды и CI
 
@@ -58,6 +58,8 @@ Tabletop автора по зафиксированным паспортам и 
 
 ## 5. Handoff и решение владельца
 
-Проверить итоговый SHA PR, allowed paths, Markdownlint, относительные ссылки, секреты и Repository Guard. Представлен частичный отчёт; Cloud-среда назначена и подтверждена read-only диагностикой и повторным запуском. Для полного принятия AGT-007 остаются решение по локальному Unity-маршруту/Bash и квотам, независимое ревью. Технический smoke поддержки лимитов, custom agents, ACL и принуждения в соответствующих отдельных контрактах остаётся обязательным для последующих gates. Допустимый fallback для отдельных работ требует решения владельца. AW-G3 и G0.5 остаются открытыми. Не запускать технические работы AGT-008/009/010 без принятых необходимых входов и отдельных контрактов.
+Владелец 2026-12-29 согласовал локальные ограничения и отдельно выбрал повторную самостоятельную проверку вместо независимого reviewer для данного PR. Сверены полный base `dfd1d37937fd6f4cfbb4c86c3e20b624f90eeefe` и head `8125ae159a4d8414917fd05296276df4b00b7852`, шесть allowed paths, diff-check exit 0, неизменность защищённых путей exit 0; хеши Local/Cloud совпадают 3/3, Cloud Ready/runnable повторно подтверждена. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52516819781) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52516818419) PASS; валидатор требований 90/205 и 5/5 negative controls PASS. Замечаний, препятствующих принятому объёму диагностики, не выявлено. [PR #177](https://github.com/Kufaga/Crusader3D/pull/177) слит в main `4145a1052bc715c4026279f7019b2770eeea4056`, [PR #178](https://github.com/Kufaga/Crusader3D/pull/178) синхронизировал develop `5b567b6b5e523678b35a71e412510d98a49d13f1`, tree `2b49ee734a94c61073ff21b27b1f921f72a31062`.
 
-Версия документа: v1.1
+Локальный Bash и лицензия Unity остаются неподтверждёнными; для применимых проверок Unity используется подтверждённый CI, для Bash-зависимых шагов — назначенная Cloud/CI. Если обязательная возможность недоступна на нужном маршруте, соответствующая работа BLOCKED. Cloud trusted config/custom agents, фактическое принуждение ограничений, ACL и квоты сохраняются отдельными проверками AGT-008/009/010/015/019/020. R07–R15 и HYB-01–10 не объявляются PASS. Принятие AGT-007 ограничено диагностикой и паспортами; независимое техническое ревью R12/T09–T10 требуется по исходным критериям. [Task Contract AGT-008](AGT-008_TASK_CONTRACT.md) представлен на согласование, AW-G3 и G0.5 предстоят.
+
+Версия документа: v1.2
