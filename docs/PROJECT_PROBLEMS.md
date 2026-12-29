@@ -1,6 +1,6 @@
 # Единый реестр проблем и технического долга Crusader3D
 
-Версия 2.25 (на согласование). PR #175/#176 слиты, выполнена частичная диагностика AGT-007. Все 56 ID, 36 активных проблем и ранее принятые статусы сохранены.
+Версия 2.26 (на согласование). PR #177/#178 слиты, AGT-007 принята с согласованными ограничениями. Task Contract AGT-008 подготовлен. Все 56 ID, 36 активных проблем и ранее принятые статусы сохранены.
 
 ## Источники и состояние проекта
 
@@ -8,7 +8,7 @@
 - **Л** — локальный аудит от 2026-12-20, версия 1.0 данного документа. Локальная база — commit `7bc7d1c`, незакоммиченный worktree `cr3d-011-input`. В нём обнаружена 21 проблема. Его номера пересекались с исходными, поэтому соответствия сохранены в таблице с префиксом Л.
 - **Г** — повторная сверка GitHub 2026-12-20: [main 2bbd440](https://github.com/Kufaga/Crusader3D/commit/2bbd44081e633448090f29c7d70c085c948171a4), [develop 5deedd7](https://github.com/Kufaga/Crusader3D/commit/5deedd7673224e77e0d40d0c7f0811a6a8bda4b3), [сравнение веток](https://github.com/Kufaga/Crusader3D/compare/develop...main), [README](https://github.com/Kufaga/Crusader3D/blob/main/README.md), [аудит M0](https://github.com/Kufaga/Crusader3D/blob/main/STAGE_0_AUDIT.md), [Issues](https://github.com/Kufaga/Crusader3D/issues), [отчёт O-01](https://github.com/Kufaga/Crusader3D/blob/main/docs/ProjectManagement/O-01_ACCEPTANCE_REPORT.md), [отчёт O-02](https://github.com/Kufaga/Crusader3D/blob/main/docs/ProjectManagement/O-02_ACCEPTANCE_REPORT.md), [Product Vision](https://github.com/Kufaga/Crusader3D/blob/main/docs/01_PRODUCT_VISION.md), [Roadmap](https://github.com/Kufaga/Crusader3D/blob/main/docs/08_ROADMAP.md), [код ввода](https://github.com/Kufaga/Crusader3D/blob/main/Assets/Scripts/GameplayInput.cs), [тесты ввода](https://github.com/Kufaga/Crusader3D/blob/main/Assets/Tests/EditMode/GameplayInputTests.cs).
 
-На 2026-12-28 закрыты 19 из 90 задач, открыта 71. M0 — 10/10, [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1). M0.5 — 6/6 организационных карточек приняты; AW3/AW4a и G0.5 предстоят. После PR #176 main `dfd1d37` и develop `2f66e65` имеют одинаковый tree `0af403a`, отставание develop 0.  Локальный main совпадает с GitHub. [Отчёт готовности AW3](AgentWork/AW3_ENTRY_READINESS_REPORT.md).
+На 2026-12-28 закрыты 19 из 90 задач, открыта 71. M0 — 10/10, [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1). M0.5 — 6/6 организационных карточек приняты; AW3/AW4a и G0.5 предстоят. После PR #178 main `4145a10` и develop `5b567b6` имеют одинаковый tree `2b49ee7`, отставание develop 0, дополнительно 25 коммитов истории. Локальный main совпадает с GitHub. [Отчёт готовности AW3](AgentWork/AW3_ENTRY_READINESS_REPORT.md).
 
 Продуктовое видение изменилось по утверждённому 20 декабря Change Request CR-2026-001: две самостоятельные оригинальные кампании A и B, собственные форматы и разрешённые материалы. Исторические формулировки о переносе конкретных игр сохранены для трассировки решений. Текущие задачи интерпретируются согласно принятому Product Vision.
 
@@ -156,6 +156,8 @@
 
 ## История технического долга
 
+- 2026-12-29 — предложена v2.26: PR #177/#178 слиты, AGT-007 принята с согласованными ограничениями; [Task Contract AGT-008](AgentWork/AGT-008_TASK_CONTRACT.md) подготовлен. 56 ID и 36 активных проблем сохранены.
+
 - 2026-12-29 — предложена v2.24: PR #175/#176 слиты, диагностика AGT-007 выполнена в доступном объёме. [Result Contract](AgentWork/AGT-007_RESULT_CONTRACT.md) BLOCKED для полной приёмки, 56 ID и 36 активных проблем сохранены.
 
 - 2026-12-28 — предложена v2.23: PR #173/#174 слиты, вход AW3 принят, [Task Contract AGT-007](AgentWork/AGT-007_TASK_CONTRACT.md) подготовлен. 56 ID и 36 активных проблем сохранены.
@@ -220,7 +222,7 @@
 | 5 | Последующие этапы Roadmap | 15 | A-02–A-08, T-04, T-12, T-13, T-15, O-07, O-18, O-19, U-03 |
 | | Всего активных | 36 | |
 
-Привязка O-09 устранена; E3 подтверждён после PR #176. Все шесть организационных карточек M0.5 приняты, O-03/O-04/O-05/O-08 устранены в исходном объёме. [Task Contract AGT-007](AgentWork/AGT-007_TASK_CONTRACT.md) принят; [частичный результат](AgentWork/AGT-007_RESULT_CONTRACT.md) представлен на согласование, Cloud-среда подтверждена; остаются условия полной приёмки.
+Привязка O-09 устранена; E3 подтверждён после PR #178. Все шесть организационных карточек M0.5 приняты, O-03/O-04/O-05/O-08 устранены в исходном объёме. [AGT-007](AgentWork/AGT-007_RESULT_CONTRACT.md) принята; [Task Contract AGT-008](AgentWork/AGT-008_TASK_CONTRACT.md) представлен на согласование.
 
 | Порядок | Карточка / проверка | Результат |
 | --- | --- | --- |
@@ -244,4 +246,4 @@ Windows-проверка 22.12.2026 подтвердила Git-историю, �
 
 Сверка v2.10 24.12 выполнена по текущему GitHub, статическому чтению нового активного клона и ранее созданным локальным отчётам восстановления. Полная переверификация архивов и запуск Unity на Windows в рамках редакции v2.10 и доработки PR #149 не выполнялись. Доказательства более ранней согласованной полной проверки и переименования приведены в источнике З. Новая привязка T-15 сохранена без изменения утверждённых критериев задач.
 
-Версия документа: v2.25
+Версия документа: v2.26
