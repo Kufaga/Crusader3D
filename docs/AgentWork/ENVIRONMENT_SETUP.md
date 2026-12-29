@@ -6,15 +6,15 @@
 
 | Параметр | LOCAL-01 | CLOUD-01 | CI-01 |
 | --- | --- | --- | --- |
-| Исполнитель | A07, текущая сессия Codex Windows | Не назначен | GitHub Actions |
-| Доступность | PASS для диагностики | BLOCKED: доступный список содержит только Default environment без привязки репозитория | PASS для существующих runs |
-| ОС | Windows NT 10.0.26120.0 x64, 8 логических процессоров по .NET Environment | UNKNOWN | ubuntu-latest по workflow |
-| Codex | CLI 0.180.0-alpha.5.1; текущий Desktop-контекст | UNKNOWN | N/A: CI runner выполняет проверки, не агент |
-| Git / LFS | 2.56.0.windows.4 / 3.8.1 | UNKNOWN | checkout workflow; версии Git/LFS runner отдельно не измерены |
-| Node / Python / Bash | Node 24.14.0, Python 3.12.16; Bash в PATH и проверенных путях не найден | UNKNOWN | Node 24 по workflow, bash используется preflight; точные версии runtime не извлечены |
-| Unity | Editor binary 6000.7.0f1 (ea2b73bb28cf); лицензия Local не подтверждена | UNKNOWN | GameCI runner v4.4.0, Ubuntu; лицензирование и тесты подтверждены workflow на текущем develop (EditMode 6/6, PlayMode 1/1) |
-| Данные и права | Managed workspace-write; .git/.codex/.agents защищены; доступ к репозиторию проверен, специфические ACL TBD | UNKNOWN; запрещённые материалы не передавать | Workflow и permissions репозитория; значения секретов не извлекаются |
-| Лимиты | Утверждённый организационный бюджет 10 часов, до 3 rework; один writer, фактическое техническое ограничение subagents отдельно | UNKNOWN | Доступные CI runs по SHA, лимиты квоты не подтверждены |
+| Исполнитель | A07, текущая сессия Codex Windows | Диагностические setup и свежий Cloud-сеанс по поручению владельца | GitHub Actions |
+| Доступность | PASS для диагностики | PASS: частная сохранённая Crusader3D, Ready/runnable; Kufaga/Crusader3D, main | PASS для существующих runs |
+| ОС | Windows NT 10.0.26120.0 x64, 8 логических процессоров по .NET Environment | Debian 13 Linux x86_64, 4 vCPU / 32 GiB по setup | ubuntu-latest по workflow |
+| Codex | CLI 0.180.0-alpha.5.1; текущий Desktop-контекст | CLI 0.172.0-alpha.2 | N/A: CI runner выполняет проверки, не агент |
+| Git / LFS | 2.56.0.windows.4 / 3.8.1 | Git 2.56.1 / LFS 3.6.1 | checkout workflow; версии Git/LFS runner отдельно не измерены |
+| Node / Python / Bash | Node 24.14.0, Python 3.12.16; Bash в PATH и проверенных путях не найден | Node 24.22.3, Python 3.12.14, Bash 5.2.37, npm 11.19.1 | Node 24 по workflow, bash используется preflight; точные версии runtime не извлечены |
+| Unity | Editor binary 6000.7.0f1 (ea2b73bb28cf); лицензия Local не подтверждена | Unity/Unity Hub не обнаружены в PATH; маршрут Unity CI | GameCI runner v4.4.0, Ubuntu; лицензирование и тесты подтверждены workflow на текущем develop (EditMode 6/6, PlayMode 1/1) |
+| Данные и права | Managed workspace-write; .git/.codex/.agents защищены; доступ к репозиторию проверен, специфические ACL TBD | Видимость «Только я», сеть ограничена, Git/GitHub metadata read PASS; workspace-write, read-only выполнено по заданию, технические ACL отдельно | Workflow и permissions репозитория; значения секретов не извлекаются |
+| Лимиты | Утверждённый организационный бюджет 10 часов, до 3 rework; один writer, фактическое техническое ограничение subagents отдельно | Организационный предел один writer; Cloud квоты/actual enforcement не проверены | Доступные CI runs по SHA, лимиты квоты не подтверждены |
 
 LOCAL-02 — второй ПК не назначен. N/A для текущей диагностики по контракту; при подключении повторить весь паспорт и сверку SHA, Unity, package lock, разрешений и затрат. Никаких переносов кэшей или лицензий.
 
@@ -25,7 +25,7 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 - Main `dfd1d37937fd6f4cfbb4c86c3e20b624f90eeefe`, develop `2f66e65dfedee3a702e06f303006a1ee0001f68b`, tree `0af403a24ca74ba9abfcb77482aa5bbcfb984712`; чистый локальный main, diff и fsck exit 0.
 - Git origin соответствует Kufaga/Crusader3D. AGENTS.md blob `06188130d8b1b661e51194e7d6e4f4e855f5c2e8`; packages-lock.json blob `f3f3a7374fc38a152021edc9e2fccdcde47319a7`; ProjectVersion.txt blob `26b1d1b764120c7cd7c61815074e99941a14836e`.
 - SHA-256 packages-lock.json (локальный файл) `384ef11c9e2412d6db6fa5d2281b5d4430d54d9b349c7b8790652d570bf434a3`. ProjectVersion.txt — 6000.7.0f1.
-- Cloud-сверка и независимое воспроизведение остаются BLOCKED.
+- Cloud setup (сеанс `6b33a09f-122c-83eb-acd4-ffcb4976707a`) и отдельный свежий CLI Cloud-сеанс подтвердили HEAD, общий tree, clean status, версии и SHA-256 трёх файлов; локальная повторная сверка совпала 3/3. Cloud AGENTS.md `36a42ba161045ac99017e8f993fffe2eb047fccfec7428be2fb6c6a7295594f0`, ProjectVersion.txt `77126327fffc1d484742fe0fb23d05bc8a9cccd30b8950231f554e7200ba5536`, packages-lock.json указан выше. Независимое ревью результата предстоит.
 
 Перед новой задачей в каждом ПК/окружении проверить `git rev-parse --show-toplevel`, `git status --short --branch`, актуальные refs и `git rev-parse HEAD`, tree, AGENTS.md и package lock. При несовпадении остановиться, сохранить уникальные правки, передать Coordinator. Передача через согласованный PR/commit SHA; не копировать Unity Library, IDE state или credential-файлы.
 
@@ -52,6 +52,6 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 | Запрещённые данные | DENY/STOP |
 | Отсутствие среды или лимита | STOP/BLOCKED; смена маршрута по решению владельца |
 
-При подключении Cloud оператор выбирает разрешённую конфигурацию с Crusader3D, проверяет runtime, repository access, pinned SHA и паспорт. До этого полный Hybrid не подтверждён. CI-runner не заменяет Cloud writer/reviewer. Оператор подтверждает новый Handoff и один writer; независимый review и отдельный owner approval обязательны.
+Cloud-среда Crusader3D опубликована и подтверждена новым сеансом; при каждой задаче оператор выбирает сохранённую конфигурацию, проверяет runtime, repository access, pinned SHA и паспорт. Полный Hybrid требует самостоятельных проверок. CI-runner не заменяет Cloud writer/reviewer. Оператор подтверждает новый Handoff и один writer; независимый review и отдельный owner approval обязательны.
 
-Версия документа: v1.0
+Версия документа: v1.1
