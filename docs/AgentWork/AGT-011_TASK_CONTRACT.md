@@ -39,7 +39,7 @@ DoR подтверждён для согласования AGT-011. Допуск
 | --- | --- |
 | Base / SHA | Актуальный main после отдельного принятия этого контракта и sync develop; pin полного base/head и основных refs |
 | Ветка PR / target | codex/agt-011-worktree-isolation → main, только документация результата |
-| Временные ветки | Локальные codex/agt-011-smoke-a-<attempt> и codex/agt-011-smoke-b-<attempt> от одного pinned base; уникальный attempt фиксируется до создания. Не публиковать эти ветки |
+| Временные ветки | Локальные codex/agt-011-smoke-a-ATTEMPT-ID и codex/agt-011-smoke-b-ATTEMPT-ID от одного pinned base; уникальный attempt фиксируется до создания. Не публиковать эти ветки |
 | Рабочие области | Два новых linked worktree A/B в проверенном выделенном временном каталоге, отдельные абсолютные корни; зафиксировать разрешённые resolved paths, состояние и владельца |
 | Claim | A01 фиксирует один active writer и версию claim; A и B изначально read-only/reserved. Write в B только после остановки A, сохранения evidence и release/freeze/подтверждения нового reserved → active |
 | Evidence | Результат с SHA, diff, status/index, хешами, refs, версиями claim и disposition; local evidence хранить только в согласованном тестовом каталоге/канале |
@@ -72,4 +72,4 @@ Result Contract передаёт A01 и владельцу схему, резу�
 
 Согласовать назначения, бюджет, paths и разрешённые временные операции, включая два новых local refs/worktree и два локальных synthetic commit. После merge/sync повторить E3/DoR и отдельно допустить AGT-011. Согласование теста не разрешает уборку существующих каталогов, удаление новых областей/refs, конкурентный write или эксплуатацию Hybrid.
 
-Версия документа: v1.0
+Версия документа: v1.1
