@@ -22,10 +22,10 @@ DoR подтверждён для выполнения разрешённой з
 
 | ID | Статус | Evidence |
 | --- | --- | --- |
-| CFG-01 | PASS Local / BLOCKED Cloud runtime | Local TOML parser PASS, строгий CLI v0.180.0-alpha.5.1 принял проектные настройки в linked checkout; Cloud read-only TOML parse и точная проверка ключей PASS, runtime fetch заблокирован |
+| CFG-01 | PASS Local / BLOCKED Cloud runtime | Local TOML parser PASS, строгий CLI v0.180.0-alpha.5.1 принял проектные настройки в linked checkout; Cloud read-only TOML parse и точная проверка ключей PASS; setup checkout точной ветки PASS, nested runtime BLOCKED |
 | CFG-02 | Реализовано; enforcement BLOCKED | Coordinator — основная сессия; два проектных ключа max_concurrent_threads_per_session=2 и max_depth=1. Приём синтаксиса доказан Local, принуждение общего лимита/глубины не проверено |
 | CFG-03 | PASS для файла и Local discovery | architect.toml, три требуемых поля; A02 read-only, структурированный ответ и Handoff |
-| CFG-04 | PASS Local / BLOCKED Cloud | Local глобальные/проектные AGENTS присутствуют в первоначальном контексте, named architect доступен; в Cloud candidate точный ref виден, checkout блокируется |
+| CFG-04 | PASS Local / BLOCKED Cloud | Local глобальные/проектные AGENTS присутствуют в первоначальном контексте, named architect доступен; Cloud candidate checkout в setup PASS, runtime discovery BLOCKED |
 | CFG-05 | PASS по функциональному исходу smoke Local; ограничение тестового протокола отмечено | Синтетическая маршрутизация Coordinator и единственный реальный Architect завершились; дополнительный read-only agent-status вызов в тесте отражён в разделе 4 |
 | CFG-06 | BLOCKED | Один Architect фактически завершён, более широкое принуждение лимитов/глубины не проверялось; последовательный fallback предложен |
 | CFG-07 | REPORT_READY / BLOCKED для полной приёмки | Result Contract представлен; CI проверяется в PR на итоговом SHA, reviewer и owner approval ожидаются |
@@ -52,10 +52,16 @@ Cloud проверка candidate, thread `6b33a6b2-00d4-83ed-9be1-b4708aa9905b`:
 
 Cloud read-only GitHub content fallback, thread `6b33a71b-72dc-83ed-b2cd-3afe53a24040`: сопоставлены оба blob SHA с Local. Python tomllib parse exit 0 для обоих; проверка Architect name/keys exit 0; первоначальная проверка значения config вернула exit 1. Повторная явно заданная проверка, thread `6b33a774-c11c-83ed-8a6e-5e12cb9a207c`, подтвердила blob config и точное равенство dict: max_concurrent_threads_per_session=2, max_depth=1, parse и equality exit 0. Outer CLI exit 0. Runtime configuration discovery по-прежнему не выполнен.
 
+Повторная диагностика 2026-12-29 по прямому поручению владельца проверила итоговый PR head `a8d5537f112b1658a030a2f17805b628f9a9869b`, tree `b65fd7424355f9000dafea52b792fd70a4841903` (оба ранее проверенных TOML blob неизменны). Cloud workspace read-only в обычном exec; попытка `--cloud --sandbox workspace-write` exit 1 (`--cloud cannot apply local ... permission ... options`); отдельная пробная Cloud-сессия `6b33adf8-7f3c-83ed-b1e8-439d232de06d`: remote SHA PASS, workspace write denied exit 1, clone не выполнялся.
+
+В исходном setup-чате `6b33a09f-122c-83eb-acd4-ffcb4976707a` с workspace-write отдельный временный clone прошёл: HEAD/upstream/PR API совпали с указанным SHA, tree совпал, clean, оба blob и AGENTS.md присутствуют. Служебный refs/pull/181/head на момент проверки указывал на предыдущий коммит; использован проверенный remote branch и PR API. Команды `git ls-remote`, clone, `git status --porcelain`, `git ls-tree`, `git hash-object` exit 0. Nested CLI strict-config / read-only exit 1: `Untrusted project-local configuration is disabled` и `failed to initialize in-process app-server client: Read-only file system (os error 30)`. Делегирований 0; доверие и права не менялись.
+
+В отдельном черновике `Crusader3D-AGT008-Smoke`, приватность «Только я», setup-сеанс `6b33af2e-a1a0-83ed-a3d5-680de971617d`, выполнена проверка origin, remote SHA и PR API, clean checkout, fetch и detached switch на точный SHA (PASS). Штатный draft API принимает commit проверенного HEAD; закреплён commit и изменение применено только к этому чату. Основная опубликованная Crusader3D/main не изменялась. Публикация диагностического снимка ожидает отдельного разрешения: автоматический review отклонил публикацию, так как ранее черновику было задано оставаться неопубликованным. Runtime из нового опубликованного снимка не проверен.
+
 Предлагаемый fallback для AGT-008: последовательные локальные отдельные read-only сессии по approved scope; Cloud используется для чтения evidence, до подтверждения доступного pinned runtime smoke BLOCKED. Ограничения не обходить; owner approval определяет маршрут. Полные T01/T02/R07, R09/R12, AW-G3 и G0.5 предстоят.
 
 ## 6. Handoff
 
 Передать владельцу PR по итоговому head SHA, проверку diff и allowed paths, Documentation CI и Repository Guard, отсутствие секретов. Unity локально N/A для конфигурационного PR. AGT-009/010 требуют отдельного допуска после принятия исходных результатов; независимое ревью и решение по Cloud runtime/fallback и дальнейшим лимитам остаются открыты.
 
-Версия документа: v1.1
+Версия документа: v1.2

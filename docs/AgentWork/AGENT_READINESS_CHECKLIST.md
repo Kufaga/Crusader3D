@@ -11,7 +11,7 @@
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
 | E3 | Актуальные main/develop и согласованная общая база | PASS после [PR #180](https://github.com/Kufaga/Crusader3D/pull/180): main `a901a1c`, develop `343afc9`, tree `82f3c43` совпадает; локальный HEAD актуален. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для разрешённой реализации AGT-008 по PR #179/#180. [Результат AGT-008](AGT-008_RESULT_CONTRACT.md) содержит Local discovery/Architect smoke; Cloud runtime BLOCKED, независимый reviewer и приёмка ожидаются |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | PASS для разрешённой реализации AGT-008 по PR #179/#180. [Результат AGT-008](AGT-008_RESULT_CONTRACT.md) содержит Local discovery/Architect smoke; Cloud setup checkout PASS, nested runtime BLOCKED, независимый reviewer и приёмка ожидаются |
 
 Организационный вход AW3 подтверждён по [отчёту](AW3_ENTRY_READINESS_REPORT.md) и принят через PR #173; технические работы требуют отдельных допусков. AW-G3 и G0.5 ожидаются.
 
@@ -76,4 +76,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.18
+Версия документа: v2.19
