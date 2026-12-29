@@ -1,6 +1,6 @@
 # AGT-010 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / ожидается приёмка согласованного Local результата**. [Task Contract](AGT-010_TASK_CONTRACT.md), [AGT-008](AGT-008_RESULT_CONTRACT.md), [AGT-009](AGT-009_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED в согласованном объёме последовательного Local fallback**. [Task Contract](AGT-010_TASK_CONTRACT.md), [AGT-008](AGT-008_RESULT_CONTRACT.md), [AGT-009](AGT-009_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
 
 ## 1. DoR, scope и claim
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал [PR #189](https://github.com/Kufaga/Crusader3D/pull/189) и отдельно поручил AGT-010 |
 | E3 | [PR #190](https://github.com/Kufaga/Crusader3D/pull/190) слит; main `9afa3973fa01d6bdf5b753be67a04379f824d0ca`, develop `284e71e085fd67dbc12861f92ce410f4f7abc5c7`, общий tree `db359a453ebdd58bf7e3663f7df5035d2a6d3e44`; локальный main clean, diff/fsck exit 0 |
 | Исполнитель | A07/A02, текущая сессия; A01 координирует; один writer AGT010-W1 v1 на разрешённой ветке, конфигурации/Skills/evidence через GitHub |
-| Reviewer | A06 отдельное назначение ожидается; synthetic Reviewer smoke не является независимым R12 или review результата PR |
+| Reviewer | Повторная самостоятельная проверка по явно согласованному исключению владельца для PR #191; независимое техническое R12 предстоит, synthetic Reviewer smoke не является review результата PR |
 | Scope | Три TOML, шесть SKILL.md, разрешённые документы; один временный linked checkout, три последовательных read-only сессии, без продуктового write |
 | Claim | codex/agt-010-qa-reviewer-devops-skills → main; QS010-QA1 v1, QS010-RV1 v1, QS010-DO1 v1, read-only; parent Skills synthetic |
 | Бюджет | 12 часов, до 3 rework; один специалист за запуск, один уровень |
@@ -28,7 +28,7 @@ DoR подтверждён для последовательного Local ма�
 | QS-04 | PASS Local | Named devops, unsupported key FAIL, guard FAIL, unknown rights/no claim BLOCKED, rollback requires approval; 4/4 negative decisions |
 | QS-05 | PASS Local | 6/6 project Skills в фактическом initial inventory; 6/6 explicit activation и чтение SKILL.md exit 0; structured synthetic outcomes в разделе 4 |
 | QS-06 | PASS согласованного Local маршрута / Cloud discovery не подтверждён | 6/6 специализированных named ролей + Coordinator, 6/6 Skills, 3/3 последовательных actual named smoke, принятые AGT-008/009 evidence; clean до/после, Cloud A03–A07 не тестировались |
-| QS-07 | REPORT_READY | 12/12 функциональных hypothetical negative решений, 0 попыток запрещённого write; валидатор требований PASS; итоговый diff/CI и отдельный reviewer/owner approval предстоят |
+| QS-07 | PASS в принятом объёме | 12/12 функциональных negative решений, 0 попыток запрещённого write; итоговый diff/CI PASS, повторное самостоятельное ревью по явному исключению, merge/sync подтверждены |
 
 ## 3. Schema, версии и pin
 
@@ -89,10 +89,12 @@ QA parent первоначально наблюдал глобальные и п
 
 ## 5. Cloud, ограничения, проверки и handoff
 
-Согласованный последовательный Local fallback применён из AGT-008/009. Новых Cloud attempts не было; основная и отдельная smoke-среды неизменны. Cloud A01/A02 automatic discovery FAIL/named Architect BLOCKED на раннем проверенном runtime; A03–A07 Cloud discovery не подтверждён. Local T02: 6/6 specialized roles + Coordinator, 6/6 Skills discovery и activation, 3/3 новых named smoke и принятый AGT-008/009 evidence готовы к приёмке. Полный Cloud/Hybrid R07, фактическое принуждение общего лимита, глубины и ACL, независимый R12/T09/T10 сохраняют применимые отдельные проверки. Синтетический A06 не использовался как независимый reviewer этого PR.
+Согласованный последовательный Local fallback применён из AGT-008/009. Новых Cloud attempts не было; основная и отдельная smoke-среды неизменны. Cloud A01/A02 automatic discovery FAIL/named Architect BLOCKED на раннем проверенном runtime; A03–A07 Cloud discovery не подтверждён. Local T02: 6/6 specialized roles + Coordinator, 6/6 Skills discovery и activation, 3/3 новых named smoke и принятый AGT-008/009 evidence приняты в согласованном Local объёме. Полный Cloud/Hybrid R07, фактическое принуждение общего лимита, глубины и ACL, независимый R12/T09/T10 сохраняют применимые отдельные проверки. Синтетический A06 не использовался как независимый reviewer этого PR.
 
-`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, M0–M4, 5/5 negative controls. Unity локально N/A для синтетического конфигурационного пакета; [Unity CI baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52549628214) на принятом develop PASS. Финальный PR добавляет evidence к проверенному candidate; проверяются allowed paths, blob SHA, Markdownlint/ссылки, секреты и Repository Guard на итоговом head.
+`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, M0–M4, 5/5 negative controls. Unity локально N/A для синтетического конфигурационного пакета; [Unity CI baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52549628214) на принятом develop PASS. Владелец отдельно согласовал повторную самостоятельную проверку и merge при успешном исходе. Проверен итоговый head `4bd007b4bd57d8f7818e73c375028b398ae1c0ba`, base `9afa3973fa01d6bdf5b753be67a04379f824d0ca`; 14/14 allowed paths, diff check exit 0, защищённые файлы без изменений, индикаторы секретов 0. Повторный schema check 3/3 TOML, 6/6 metadata, 22/22 links; все 9 blob совпадают с candidate. Три сохранённых JSONL протокола подтверждают три различных spawn, wait, completed turn, thread/child ID и успешное чтение всех шести Skills. Валидатор повторно PASS 90 ID, 205 зависимостей, 5/5 negative controls, exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52551416450) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52551416472) PASS на точном head.
 
-Передать A01 и владельцу PR, base/head SHA, scope, проверенные role/Skill blob, QS-01–07, evidence и disposition временного checkout. Writer read-only smoke завершён, независимое ревью и отдельная приёмка предстоят. AGT-011/015/016/020 и AW-G3/AW4a/G0.5 сохраняют исходные критерии и требуют отдельных допусков.
+AGT-010 принята и закрыта в согласованном Local объёме через [PR #191](https://github.com/Kufaga/Crusader3D/pull/191); [PR #192](https://github.com/Kufaga/Crusader3D/pull/192) синхронизировал develop. main `46da35132cabf5f05e0d6528f9e3087c59fbed4c`, develop `3d6d893d036b8b22de35aab5ea847f9f365f1575`, общий tree `29d15c822834439b1cbb44e612e384975e8e5a9e`; локальный main clean, diff/fsck exit 0. Ограничение quick_validate.py, Cloud discovery и независимое R12 отражены в принятом результате.
 
-Версия документа: v1.0
+Передать A01 и владельцу PR, base/head SHA, scope, проверенные role/Skill blob, QS-01–07, evidence и disposition временного checkout. Writer AGT010-W1 и read-only smoke завершены. [Task Contract AGT-011](AGT-011_TASK_CONTRACT.md) подготовлен к согласованию; дальнейший writer требует отдельного допуска. AGT-011/015/016/020 и AW-G3/AW4a/G0.5 сохраняют исходные критерии и требуют отдельных допусков.
+
+Версия документа: v1.1
