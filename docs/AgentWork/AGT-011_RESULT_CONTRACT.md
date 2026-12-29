@@ -1,6 +1,6 @@
 # AGT-011 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / T03 Local PASS, ожидается приёмка**. [Task Contract v1.1](AGT-011_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [Task and Branch Coordination](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [AGT-010](AGT-010_RESULT_CONTRACT.md).
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED — T03/R08 в согласованном последовательном Local объёме**. [Task Contract v1.1](AGT-011_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [Task and Branch Coordination](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [AGT-010](AGT-010_RESULT_CONTRACT.md).
 
 ## 1. DoR, scope и claim
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал [PR #193](https://github.com/Kufaga/Crusader3D/pull/193) и отдельно поручил AGT-011 |
 | E3 | [PR #194](https://github.com/Kufaga/Crusader3D/pull/194) слит; main `663486448955852fe5c937dc8a2e0d79f3a214f4`, develop `91eb47c57673cb74d0247b5e066209e1cf895484`, общий tree `bb72f87eef377e57230f425c8c0e53fc7276694a`; локальный main clean, diff/fsck exit 0, перед тестом один основной worktree |
 | Исполнитель | A07 текущая сессия; A01 координирует. Единственный назначенный writer в каждой фазе, без отдельных параллельных исполнителей |
-| Reviewer | A06 отдельное назначение ожидается; текущие проверки автора и автоматические evidence не являются независимым R12 |
+| Reviewer | Повторная самостоятельная проверка по явно согласованному исключению владельца для PR #195; независимое техническое R12 предстоит |
 | Scope | Две временные локальные ветки и связанные worktree A/B, два последовательных локальных synthetic commit; один fixture AGT011_SMOKE_FIXTURE.txt в каждом; evidence вне основного checkout |
 | Claim | AGT011-INFRA-v1, AGT011-A-v1, AGT011-B-v1 последовательно, отдельный docs PR codex/agt-011-worktree-isolation → main |
 | Среда | Local Windows, Git 2.56.0.windows.4, Git LFS 3.8.1, Python 3.12.16; штатные Git-команды с подтверждённым разрешением на отдельные тестовые пути и metadata |
@@ -29,7 +29,7 @@ DoR подтверждён для последовательного Local ма�
 | WT-04 | PASS Local | Две реальные последовательные записи и commits только разрешённого fixture; 2/2 distinct SHA/tree/hash, неактивная область и основной checkout неизменны во время каждой фазы |
 | WT-05 | PASS Local | Все pre-existing refs, local/remote main/develop и основной index/status сохранены; два новых local refs, remote test refs отсутствуют; git fsck exit 0 |
 | WT-06 | PASS inventory/restore Local | 2/2 inventory clean, stash/reflogs/refs, ignored/untracked, доступность LFS, scoped processes 0; Git bundle verified, 2/2 restore и hash в независимом bare evidence repo; disposition archive/retained без удаления |
-| WT-07 | REPORT_READY | Scope, diff, секреты, Markdownlint/ссылки/Guard и CI итогового PR проверяются; валидатор требований PASS; независимый reviewer и owner approval предстоят |
+| WT-07 | PASS в принятом объёме | Итоговый PR #195: scope, diff и CI PASS; повторное самостоятельное ревью с явным исключением владельца; оба test SHA, evidence и merge/sync проверены |
 
 ## 3. Проект изоляции и tabletop
 
@@ -104,8 +104,10 @@ Tabletop выполнен до создания новых refs/файлов. Py
 
 Согласованный последовательный Local T03/R08 показал Git working tree/index isolation, неизменность основных refs и одного writer. Технический запрет внешнего write, actual ACL T04/AGT-020, фактическое принуждение лимитов T05/AGT-015, независимое R12/T09/T10 и полный HYB-06/09 в AW4a сохраняют отдельные доказательства. Cloud worktree/runtime permissions не проверялись, среды не изменялись. AW-G3, AW4a и G0.5 ожидают отдельных решений.
 
-`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, protected M0–M4, 5/5 negative controls. Unity локально N/A для синтетического scope; CI baseline отслеживается на принятом develop. Итоговый PR только документация результата и разрешённых адресных ссылок; проверяются diff, allowed paths, Markdownlint/ссылки, секреты, Repository Guard и отдельное принятие.
+`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, protected M0–M4, 5/5 negative controls. Unity локально N/A для синтетического scope; [Unity baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52554407344) на принятом develop PASS. Владелец отдельно согласовал повторную самостоятельную проверку и merge при успешном исходе. Проверен итоговый head `6b2c31c99a38d69ee66ba3412e6c82ce43fd50cf`, base `663486448955852fe5c937dc8a2e0d79f3a214f4`; 5/5 allowed paths, diff check exit 0, protected paths без изменений; remote test refs отсутствуют. Повторно проверены 11 последовательных claim events и равенство before/after snapshots, два local test SHA и их parent, clean/ignored status и единственный fixture, SHA-256 исходных и восстановленных байт 2/2; bundle verify и fsck восстановленного bare repo exit 0. Валидатор повторно PASS 90 ID, 205 зависимостей, 5/5 negative controls, exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52555465729) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52555465779) PASS на точном head.
 
-Передать A01 и владельцу PR, оба local test SHA, полный evidence, claim chronology и disposition; A/B остаются read-only archived worktree до отдельного решения. Reviewer A06 проверяет точный head PR и оба test SHA, затем владелец принимает конкретный T03/R08 scope. AGT-015/016/020 и AGT-024 требуют отдельных назначений.
+AGT-011 принята и закрыта в согласованном Local объёме через [PR #195](https://github.com/Kufaga/Crusader3D/pull/195); [PR #196](https://github.com/Kufaga/Crusader3D/pull/196) синхронизировал develop. main `cdc10ecefec39a19a4a82c2f14db38ac467fce79`, develop `5367f44c3027dcdfd16163343ebbe81e1788a00a`, общий tree `5950028a446953fa2d194dbf85fedef01d2ff59a`; локальный main clean, diff/fsck exit 0. Обе архивные области и test refs сохранены, решение об удалении не принималось. R12 и технический ACL сохраняют отдельные доказательства.
 
-Версия документа: v1.0
+Передать A01 и владельцу PR, оба local test SHA, полный evidence, claim chronology и disposition; A/B остаются read-only archived worktree до отдельного решения. Повторное самостоятельное ревью итогового PR и обоих test SHA принято по исключению владельца. [Task Contract AGT-015](AGT-015_TASK_CONTRACT.md) подготовлен к согласованию; AGT-015/016/020 и AGT-024 требуют отдельных назначений.
+
+Версия документа: v1.1
