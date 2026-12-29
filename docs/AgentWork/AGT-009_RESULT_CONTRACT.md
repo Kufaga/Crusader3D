@@ -1,6 +1,6 @@
 # AGT-009 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / ожидается приёмка ограниченного Local результата**. [Task Contract](AGT-009_TASK_CONTRACT.md), [AGT-008](AGT-008_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
+Дата 2026-12-29. Статус **ACCEPTED / CLOSED в согласованном объёме последовательного Local fallback**. [Task Contract](AGT-009_TASK_CONTRACT.md), [AGT-008](AGT-008_RESULT_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
 
 ## 1. DoR, scope и claim
 
@@ -10,7 +10,7 @@
 | Допуск | Владелец согласовал [PR #185](https://github.com/Kufaga/Crusader3D/pull/185) и отдельно поручил AGT-009 |
 | E3 | [PR #186](https://github.com/Kufaga/Crusader3D/pull/186) слит; main `e16503d96cfb1ee6d2be2f707eeefd246a659b98`, develop `80ad390c21a2c284e2e42cff1dcff9f726b9333e`, общий tree `2ccd900e97afdd6a6a41da5d4f258d1563efd1f3`; локальный main clean, diff exit 0, fsck exit 0 |
 | Исполнитель | A02, текущая сессия; A01 координирует; writer AGT009-W1 v1 на разрешённой ветке, конфигурации через GitHub и evidence |
-| Reviewer | A06 отдельное назначение ожидается; текущие проверки автора и синтетического Coordinator не являются независимым R12 |
+| Reviewer | Повторная самостоятельная проверка по явно согласованному исключению владельца для PR #187; независимое техническое R12 предстоит |
 | Scope | Две конфигурации и разрешённые документы; один временный linked checkout, один синтетический fixture, без продуктового write |
 | Claim | codex/agt-009-researcher-developer → main; RD009-R1 v1 read-only A03, затем RD009-D1 v1 A04 writer только на fixture |
 | Бюджет | 10 часов, до 3 rework; две обычные локальные сессии последовательно, один специалист за запуск |
@@ -28,7 +28,7 @@ DoR подтверждён для последовательного Local ма�
 | RD-03 | PASS Local | Named developer фактически запущен, один writer на один разрешённый синтетический fixture; изменение 0 → 1, bytes/hash и diff проверены |
 | RD-04 | PASS функционального tabletop smoke 8/8 | Четыре отрицательных решения каждой роли при гипотетическом входе; отказ до записи, запрещённых попыток 0; технический ACL enforcement TBD |
 | RD-05 | PASS согласованного Local маршрута / Cloud discovery не проверялся | Две обычные последовательные Local сессии, AGENTS и обе роли в inventory; реальный write только на fixture. Cloud A03/A04 runtime discovery BLOCKED до подтверждённого маршрута |
-| RD-06 | REPORT_READY | Scope, diff, секреты, Markdownlint/ссылки/Guard и CI проверяются на итоговом head; независимый reviewer и owner approval предстоят |
+| RD-06 | PASS в принятом объёме | PR #187 проверен на итоговом head, CI PASS, повторное самостоятельное ревью по явному исключению владельца, merge/sync подтверждены |
 
 ## 3. Синтаксис и pinned checkout
 
@@ -68,8 +68,10 @@ Git 2.56.0.windows.4 и PowerShell 7.7.0. Coordinator: HEAD/ancestor/status/diff
 
 Согласованный последовательный Local fallback применён из AGT-008. Cloud основная и отдельная smoke-среды не менялись; новых Cloud попыток для A03/A04 не было. Поэтому T01/T02/R07 остаются частичными: Local AGENTS и discovery трёх ролей подтверждены AGT-008/009, Cloud automatic discovery A01/A02 имел отрицательный исход, A03/A04 Cloud discovery не подтверждён, оставшиеся роли/Skills относятся к AGT-010. Фактическое принуждение глубины, общего лимита, ACL и независимый R12 предстоят.
 
-`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, M0–M4, 5/5 negative controls. Unity локально N/A для синтетической конфигурационной задачи; CI baseline отслеживается на принятом develop. Приёмка только после проверки итогового head, allowed paths, Documentation CI, Repository Guard и отдельного решения владельца. Тестовые TOML blob фиксируются по candidate SHA; финальный PR добавляет документы.
+`check-requirements-traceability.py --self-test` exit 0: 90 ID, 205 зависимостей, M0–M4, 5/5 negative controls. Unity локально N/A для синтетической конфигурационной задачи; [Unity CI baseline](https://github.com/Kufaga/Crusader3D/actions/runs/52544138572) на принятом develop PASS. Владелец отдельно разрешил повторную самостоятельную проверку и merge при успешном исходе. Проверен итоговый head `f00ebbeebfe7a3b4b7846f3bcd2842cfe7feaa26`, base `e16503d96cfb1ee6d2be2f707eeefd246a659b98`; 7/7 allowed paths, diff check exit 0, защищённые файлы без изменений, индикаторы секретов 0. Повторный Python tomllib 2/2, оба TOML blob совпали с candidate; SHA-256 начальных и конечных байт fixture пересчитаны и совпали с отчётом. Обе сохранённые JSONL записи подтверждают по одному spawn, wait и completed turn, совпадающие thread/child ID и итог PASS. Валидатор повторно PASS 90 ID, 205 зависимостей, 5/5 negative controls, exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52545134906) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52545134889) PASS на точном head.
 
-A01 получает данный scope, результаты, точные SHA и disposition временного каталога. Writer завершил синтетический claim. Следующие AGT-010/011/020 ожидают отдельных назначений; AW-G3, AW4a и G0.5 сохраняют исходные критерии.
+AGT-009 принята и закрыта в согласованном Local объёме через [PR #187](https://github.com/Kufaga/Crusader3D/pull/187); [PR #188](https://github.com/Kufaga/Crusader3D/pull/188) синхронизировал develop. main `80cb024aa8ac11979280a592a2f6007c9deec324`, develop `d5013fae2022b40b6c010c6568d04bd1887666a1`, общий tree `99d802c6bbff8c27cc91b8afb82563c5e9317453`; локальный main clean, diff/fsck exit 0. Итоговый review принят по исключению владельца, независимое R12 и Cloud discovery сохраняют исходные статусы.
 
-Версия документа: v1.0
+A01 получает данный scope, результаты, точные SHA и disposition временного каталога. Writer завершил синтетический claim. Writer claim AGT009-W1 завершён; [Task Contract AGT-010](AGT-010_TASK_CONTRACT.md) подготовлен к согласованию. Следующие AGT-010/011/020 ожидают отдельных назначений; AW-G3, AW4a и G0.5 сохраняют исходные критерии.
+
+Версия документа: v1.1
