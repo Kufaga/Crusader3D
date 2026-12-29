@@ -20,8 +20,8 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 | Проверка | Статус / evidence |
 | --- | --- |
 | E1/E2 | PASS: CR приняты, G0 GO и CR3D-004 закрыта |
-| E3 | PASS: после PR #191/#192 main `46da35132cabf5f05e0d6528f9e3087c59fbed4c`, develop `3d6d893d036b8b22de35aab5ea847f9f365f1575`, общий tree `29d15c822834439b1cbb44e612e384975e8e5a9e`; локальный main актуален, clean, fsck exit 0 |
-| E4 | PASS для принятых AGT-007–010 в согласованном объёме. DoR AGT-011 подтверждён для согласования последовательного Local маршрута; перед реализацией повторить E3/DoR и отдельный допуск |
+| E3 | PASS: после PR #193/#194 main `663486448955852fe5c937dc8a2e0d79f3a214f4`, develop `91eb47c57673cb74d0247b5e066209e1cf895484`, общий tree `bb72f87eef377e57230f425c8c0e53fc7276694a`; локальный main актуален, clean, fsck exit 0 |
+| E4 | PASS для согласованной Local реализации AGT-011, допуск PR #193 и sync PR #194; tabletop/T03 и восстановление завершены, приёмка предстоит; перед новым заданием повторить DoR и отдельный допуск |
 | AW-G0 | Принят, 080 и 081 закрыты |
 | AW-G1 | Принят организационно, 082 закрыта |
 | AW-G2 | Вход AW3 подтверждён, 083 и 088 приняты; 084 также закрыта |
@@ -36,7 +36,7 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 | Порядок | Работы по принятому плану | Evidence и критерий перехода |
 | --- | --- | --- |
 | 1 | AGT-007, DevOps/Architect | Принята через PR #177; паспорта Local/Cloud/CI, восстановление Cloud, согласованные ограничения. HYB-01–03/10 и R15 требуют последующих технических evidence |
-| 2 | AGT-008/009/010 | AGT-008 принята с Local fallback; AGT-009 принята, AGT-010 принята в согласованном Local объёме; AGT-011 следующая. После 006/007: фактический discovery инструкций и поддерживаемой конфигурации, smoke 7 ролей и 6 Skills, T01/T02, R07; каждое изменение отдельным PR |
+| 2 | AGT-008/009/010 | AGT-008 принята с Local fallback; AGT-009 принята, AGT-010 принята в согласованном Local объёме; AGT-011 Local T03 представлен на приёмку. После 006/007: фактический discovery инструкций и поддерживаемой конфигурации, smoke 7 ролей и 6 Skills, T01/T02, R07; каждое изменение отдельным PR |
 | 3 | AGT-011/015/016/020 | T03–T05, T09–T12: изоляция, минимальные права, claim/lock, независимый reviewer, stop/rollback, новый сеанс; R08/R09/R12/R13 |
 | 4 | AGT-018/019 | Актуальность docs checks, Guard, применимый Unity CI и count; T06–T08, R10/R11. Повторно использовать принятые evidence CR3D-004/008/009 |
 | 5 | AW-G3 | Предъявить T01–T12 и применимые R с pinned SHA, evidence и отдельным решением владельца; после этого подготовить AW4a |
@@ -46,8 +46,8 @@ GitHub: 90/90 базовых Issues, 19 closed, 71 open; шесть из шес�
 ## 4. Решение владельца и следующий шаг
 
 - Организационное завершение шести карточек M0.5 и закрытие O-04 приняты через PR #173.
-- AW-G2 подтверждён; AGT-007 принята через PR #177. AGT-008 закрыта в согласованном объёме через [PR #181](https://github.com/Kufaga/Crusader3D/pull/181) с последовательным Local fallback; [PR #184](https://github.com/Kufaga/Crusader3D/pull/184) синхронизировал develop. [Task Contract AGT-009](AGT-009_TASK_CONTRACT.md) принят через PR #185; [результат](AGT-009_RESULT_CONTRACT.md) принят. AGT-009 принята и закрыта в согласованном Local объёме через [PR #187](https://github.com/Kufaga/Crusader3D/pull/187); [PR #188](https://github.com/Kufaga/Crusader3D/pull/188) синхронизировал develop. [Task Contract AGT-010](AGT-010_TASK_CONTRACT.md) принят через PR #189; [результат](AGT-010_RESULT_CONTRACT.md) принят. AGT-010 принята и закрыта в согласованном Local объёме через [PR #191](https://github.com/Kufaga/Crusader3D/pull/191); [PR #192](https://github.com/Kufaga/Crusader3D/pull/192) синхронизировал develop. [Task Contract AGT-011](AGT-011_TASK_CONTRACT.md) подготовлен; Cloud automatic discovery FAIL/named Architect BLOCKED, независимый R12 предстоит.
+- AW-G2 подтверждён; AGT-007 принята через PR #177. AGT-008 закрыта в согласованном объёме через [PR #181](https://github.com/Kufaga/Crusader3D/pull/181) с последовательным Local fallback; [PR #184](https://github.com/Kufaga/Crusader3D/pull/184) синхронизировал develop. [Task Contract AGT-009](AGT-009_TASK_CONTRACT.md) принят через PR #185; [результат](AGT-009_RESULT_CONTRACT.md) принят. AGT-009 принята и закрыта в согласованном Local объёме через [PR #187](https://github.com/Kufaga/Crusader3D/pull/187); [PR #188](https://github.com/Kufaga/Crusader3D/pull/188) синхронизировал develop. [Task Contract AGT-010](AGT-010_TASK_CONTRACT.md) принят через PR #189; [результат](AGT-010_RESULT_CONTRACT.md) принят. AGT-010 принята и закрыта в согласованном Local объёме через [PR #191](https://github.com/Kufaga/Crusader3D/pull/191); [PR #192](https://github.com/Kufaga/Crusader3D/pull/192) синхронизировал develop. [Task Contract AGT-011](AGT-011_TASK_CONTRACT.md) принят через PR #193; [результат](AGT-011_RESULT_CONTRACT.md) представлен: два local worktree, 2/2 последовательных synthetic commit, 14/14 tabletop, 2/2 restore и R08/T03 Local PASS, приёмка предстоит; Cloud automatic discovery FAIL/named Architect BLOCKED, независимый R12 предстоит.
 - Полный выход M0.5 требует AW-G3, AW-G4a и отдельного решения G0.5; до него технический параллельный write и кодовый пилот AW4b не допускаются.
 - 90 ID, 205 зависимостей, 13 Milestones, критерии M0–M4 и M5-назначения сохранены.
 
-Версия документа: v1.12
+Версия документа: v1.13
