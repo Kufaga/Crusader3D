@@ -1,6 +1,6 @@
 # AGT-018 — Result Contract
 
-Дата 2026-12-30. Статус **REPORT_READY / T06 PASS, T07 partial, ограничение AGT-018-F01**. [Task Contract AGT-018](AGT-018_TASK_CONTRACT.md) v1.0 принят через [PR #209](https://github.com/Kufaga/Crusader3D/pull/209), синхронизация через [PR #210](https://github.com/Kufaga/Crusader3D/pull/210). [GitHub workflow](../10_GITHUB_WORKFLOW.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
+Дата 2026-12-30. Статус **ACCEPTED / CLOSED в согласованном объёме — T06 PASS, T07/R10 partial, AGT-018-F01 принято владельцем**. [Task Contract AGT-018](AGT-018_TASK_CONTRACT.md) v1.0 принят через [PR #209](https://github.com/Kufaga/Crusader3D/pull/209), синхронизация через [PR #210](https://github.com/Kufaga/Crusader3D/pull/210). Исторические результаты разделов 1–7 сохранены; итоговая приёмка в разделе 8. [GitHub workflow](../10_GITHUB_WORKFLOW.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md).
 
 ## 1. Допуск, область и DoR
 
@@ -102,4 +102,20 @@ A05 `qa_agt018` read-only независимо подтвердил DC-01/02/03/
 
 Sender A07/A01, receiver A06 и владелец, claim AGT-018-DOCS-CI-120be87-01. База и scope в разделе 1; result branch `codex/agt-018-docs-ci-coverage`, target main, только пять allowed docs. W clean на pinned base, fixture removed, прежние worktrees/refs сохранены, evidence retained. Перед review зафиксировать frozen claim и full result head в PR, сверить diff, документационный CI/guard и requirements validator. При stale SHA/недоступном evidence STOP/BLOCKED. A06 должен независимо проверить exact head, включая AGT-018-F01 и границы T07/R10, затем eligible approval через отдельную идентичность App и решение владельца. Результат представлен для приёмки в проверенном объёме; полный R10/R11, AW-G3, AW4a и G0.5 требуют отдельных решений.
 
-Версия документа: v1.0
+## 8. Независимая итоговая проверка, приёмка и закрытие
+
+2026-12-30 владелец согласовал ограничение AGT-018-F01, поручил независимое review/merge PR #211, sync develop и закрытие AGT-018.
+
+| Проверка | Фактический результат |
+| --- | --- |
+| A06 review211 | PASS, 0 новых findings; exact base `120be87e4dd9a5a707dce954925161960ce1870c`, head `6fbd65a07fbd2fc3a070cc127db4b67d2b6257e1`, 5/5 allowed docs, full diff 120+/11-, diff --check exit 0, 6/6 preserved evidence hashes. Reviewer read-only подтвердил fixture absence и W index hash; прямой Git status W в sandbox недоступен из-за ownership, отдельная A01 read-only сверка в пользовательском контексте подтвердила W clean/pinned и index SHA-256. Git trust config без изменений |
+| Candidate CI | [Documentation CI 52705198244](https://github.com/Kufaga/Crusader3D/actions/runs/52705198244) SUCCESS, actual 91/91 positive 0 issues, negative 92/92 ровно MD001, links 91/0, Gitleaks 1 scanned commit/no leaks; [Repository Guard 52705198246](https://github.com/Kufaga/Crusader3D/actions/runs/52705198246) SUCCESS |
+| PR #211 | [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/211#pullrequestreview-6557188873) APPROVED на exact head; GraphQL APPROVED/CLEAN/SUCCESS, merged `93db05af62276cc4862a2d36b85776550f1d83ef` |
+| PR #212 | Independent A06 review_sync212 PASS, 0 findings, full patch 36 590 characters идентична принятой #211, 5/5 docs, diff checks exit 0, source/workflows/requirements unchanged. [Documentation CI 52707953324](https://github.com/Kufaga/Crusader3D/actions/runs/52707953324) и [Repository Guard 52707953323](https://github.com/Kufaga/Crusader3D/actions/runs/52707953323) SUCCESS; [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/212#pullrequestreview-6557200032), APPROVED/CLEAN/SUCCESS, merged `2771371d3b43369ceec382c3e56b34e692e8e53f` |
+| E3 и scope | main `93db05af62276cc4862a2d36b85776550f1d83ef`, develop `2771371d3b43369ceec382c3e56b34e692e8e53f`, общий tree `ef466aa9de26984f5746bf8778a820d640e0a475`; diff exit 0, Local main clean, fsck exit 0 (прежний dangling tree и retained synthetic fixture blob), validator 90/205 и 5/5 negative controls, 57 problems unchanged |
+| Post-merge CI | main [Documentation CI 52707931350](https://github.com/Kufaga/Crusader3D/actions/runs/52707931350), [Guard 52707931650](https://github.com/Kufaga/Crusader3D/actions/runs/52707931650) SUCCESS; develop [Documentation CI 52708141845](https://github.com/Kufaga/Crusader3D/actions/runs/52708141845), [Guard 52708141809](https://github.com/Kufaga/Crusader3D/actions/runs/52708141809), [Unity CI 52708141796](https://github.com/Kufaga/Crusader3D/actions/runs/52708141796) SUCCESS, Unity EditMode 6/6, PlayMode 1/1 |
+| Claim | [AGT-018-DOCS-CI-120be87-01 v1.2](https://github.com/Kufaga/Crusader3D/pull/209#issuecomment-8214404959) released после owner acceptance и sync; W и evidence retained, нет активного writer |
+
+DC-06 PASS для принятого результата. AGT-018 закрыта в согласованном объёме, T06 PASS, T07/R10 partial. AGT-018-F01 остаётся согласованным coverage limitation; отдельный change control по CR3D-089 при необходимости. Ни rulesets, ни workflow, ни permissions не изменялись. Полный Local Unity/Hybrid, R11, AW-G3, AW4a и G0.5 имеют отдельные критерии. Следующий разрешённый шаг — согласование [Task Contract AGT-019](AGT-019_TASK_CONTRACT.md).
+
+Версия документа: v2.0
