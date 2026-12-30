@@ -1,6 +1,6 @@
 # Матрица трассировки проблем и технического долга
 
-Сверка от 2026-12-30 по [реестру v2.45 (на согласование)](../PROJECT_PROBLEMS.md), main `5fc4c2a` после PR #233/#235. Все 58 ID и ранее принятые статусы сохранены. Порядок следует принятому плану снятия блокеров AW-G3 и ограниченным результатам P1/P2/P3. Прежние редакции сохранены в истории Git. Статусы берутся из реестра.
+Сверка от 2026-12-30 по [реестру v2.46 (на согласование)](../PROJECT_PROBLEMS.md), main `5fc4c2a` после PR #233/#235. Все 58 ID и ранее принятые статусы сохранены. Порядок следует принятому плану снятия блокеров AW-G3 и ограниченным результатам P1/P2/P3. Прежние редакции сохранены в истории Git. Статусы берутся из реестра.
 
 ## Правила использования
 
@@ -63,7 +63,7 @@
 | T-16 | CR3D-082, CR3D-083, CR3D-084 | AGT-008, AGT-009, AGT-010, AGT-015, AGT-020 | AW3; AW4a/G0.5 | Предлагаемая; закрытые CR3D дают организационные критерии | Частично устранена: Local discovery, roles/Skills, T03/T09/T11 и bounded T04, approval 1 и historical public T12 приняты. P1 PR #224/#226: Cloud exact source/rollback и public CD-04 в проверенном scope, native T01/T02 BLOCKED. P2 PR #229/#230: Local positive/runtime read-only refusal scoped PASS, 3/3 fixture и 12/12 evidence hashes; filesystem ACL, exact scope ACL и Cloud T04 BLOCKED. [P3 принят](https://github.com/Kufaga/Crusader3D/pull/233#issuecomment-8221485658) PR #233/#235: static/historical/preservation evidence, 513/513 hashes, 31/31 historical artifacts, A06 PASS/0, claim released; actual limit 2/depth 1, total inventory и общий cap/Cloud T05 BLOCKED. Пакеты 4/5 — external permissions и fresh receiver/R15; пакет 6 повторный аудит. Согласованный fallback или BLOCKED |
 | T-17 | CR3D-089 | AGT-018, AGT-020 | AW-G3 пакет 4; M11 | Предлагаемая; выделена из AGT-018-F01/T-03 | AGT-018-F01 повторно подтверждён: [secrets job develop 3869509](https://github.com/Kufaga/Crusader3D/actions/runs/52753976418/job/163277696429) SUCCESS, 0 commits scanned. Пакет 4 — сопоставить применимую secret scan coverage и проверенный исходный PR/tree, согласовать безопасные контроли; изменение scanner/mandatory checks по change control CR3D-089 |
 | O-15 | CR3D-080 | AGT-005, AGT-013 | Документация подготовки; M0.5 (M5) | Предлагаемая | Сверять статусы, версии, pinned SHA и порядок после merge/closure, сохранять исторические снимки |
-| O-16 | CR3D-080, CR3D-083, CR3D-085, CR3D-090 | AGT-002, AGT-013, AGT-029 | Документация подготовки; M0.5/M5/M11 | Предлагаемая; согласование матрицы | 58/58 ID, 90 REQ/VER и 205 связей; предложенные follow-up и практическое Hybrid evidence, PR #233 не принят на момент сверки |
+| O-16 | CR3D-080, CR3D-083, CR3D-085, CR3D-090 | AGT-002, AGT-013, AGT-029 | Документация подготовки; M0.5/M5/M11 | Предлагаемая; согласование матрицы | 58/58 ID, 90 REQ/VER и 205 связей. PR #233 принят в ограниченном scope; практическое Hybrid evidence и согласование follow-up предстоят |
 | O-17 | CR3D-083 | AGT-005, AGT-011, AGT-014 | M0.5 (M5) | Предлагаемая | HYB-09: evidence inventory и disposition. Уборка старых веток/рабочих областей по отдельному согласованию после проверки сохранности |
 | O-18 | CR3D-080, CR3D-085, CR3D-086 | AGT-002, AGT-013, AGT-029 | M0.5; M5 | Предлагаемая | Общие критерии имеют первичный результат и ссылки на SHA evidence, отдельные задачи сохраняют различимые критерии |
 | O-19 | CR3D-085, CR3D-086 | AGT-029, AGT-030 | M5; проверка статуса | Предлагаемая | Сопоставить агрегаты с отдельными Issues всех milestones, зафиксировать источник подсчёта и устранение расхождения |
@@ -107,4 +107,4 @@
 
 58 строк / 58 ID реестра, 90 базовых CR3D и 30 AGT подтверждены существующим Backlog и планом AgentWork. Все указанные ссылки на ID проверены на наличие. Подтверждение конкретных предложенных follow-up и критериев остаётся предметом согласования этого PR.
 
-Версия документа: v1.38
+Версия документа: v1.39
