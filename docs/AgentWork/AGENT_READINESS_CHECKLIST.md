@@ -11,7 +11,7 @@
 | E1 | CR принят, актуальная документация интегрирована | [PR #123](https://github.com/Kufaga/Crusader3D/pull/123) слит, commit 2bbd440; [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/50675432788) success |
 | E2 | CR3D-004 выполнена, G0 принят владельцем | [протокол #5](https://github.com/Kufaga/Crusader3D/issues/5#issuecomment-7925279709), задача закрыта. [G0 GO](https://github.com/Kufaga/Crusader3D/milestone/1) принято 2026-12-21 |
 | E3 | Актуальные main/develop и согласованная общая база | PASS после PR #218: main `8f36f7a4dd1b7f234f1d91c0b13214ab38ff1d10`, develop `52f8568bdabb99f1e0187b08a86bf2bee6b8c29b`, общий tree `53a981436fd455accd6a326b19f3db31fbdc00e8`; local main clean. Перед новым заданием повторить SHA |
-| E4 | DoR каждого задания, полномочия, среда, лимиты | [AGT-018](AGT-018_RESULT_CONTRACT.md), [AGT-019](AGT-019_RESULT_CONTRACT.md) ACCEPTED/CLOSED; [AW-G3/AW4a audit](AW3_EXIT_READINESS_REPORT.md) принят PR #217/#218. [План устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md) к согласованию; отдельные DoR/claim/budget для каждого пакета |
+| E4 | DoR каждого задания, полномочия, среда, лимиты | [AGT-018](AGT-018_RESULT_CONTRACT.md), [AGT-019](AGT-019_RESULT_CONTRACT.md) ACCEPTED/CLOSED; [AW-G3/AW4a audit](AW3_EXIT_READINESS_REPORT.md) принят PR #217/#218. [План устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md) принят через [PR #219](https://github.com/Kufaga/Crusader3D/pull/219), sync [PR #220](https://github.com/Kufaga/Crusader3D/pull/220); [Task Contract пакета 1](AW3_CLOUD_DISCOVERY_TASK_CONTRACT.md) подготовлен, DoR исполнения BLOCKED до допуска/claim/budget |
 
 Организационный вход AW3 подтверждён по [отчёту](AW3_ENTRY_READINESS_REPORT.md) и принят через PR #173; технические работы требуют отдельных допусков. AW-G3 и G0.5 ожидаются.
 
@@ -37,7 +37,7 @@
 
 R01–R06 обязательны в предложенном полном режиме. R08, R09, R12, R13, R14 нельзя объявлять N/A для параллельного write. Если недоступны технические ограничения, допускается только безопасный read-only/однопоточный режим по отдельному решению; G0.5 не считается принятым для параллельного write. Отсутствие запуска Unity в docs-only PR допустимо N/A для самого PR, но перед кодовым пилотом требуется подтверждённая среда и реальный применимый тест. Не снижать критерии ради green CI.
 
-[Аудит AW-G3/AW4a](AW3_EXIT_READINESS_REPORT.md) принят PR #217/#218: T01–T12 сверены, 5/12 PASS в принятых scope, 7/12 BLOCKED для полного AW-G3. Штатный вход AW4a BLOCKED. [План устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md) на согласование; шесть последовательных пакетов и отдельный owner decision по каждому. Partial HYB findings в принятом аудите; полноценный пилот не запущен.
+[Аудит AW-G3/AW4a](AW3_EXIT_READINESS_REPORT.md) принят PR #217/#218: T01–T12 сверены, 5/12 PASS в принятых scope, 7/12 BLOCKED для полного AW-G3. Штатный вход AW4a BLOCKED. [План устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md) принят через [PR #219](https://github.com/Kufaga/Crusader3D/pull/219), sync [PR #220](https://github.com/Kufaga/Crusader3D/pull/220); шесть последовательных пакетов, [Task Contract пакета 1](AW3_CLOUD_DISCOVERY_TASK_CONTRACT.md) на согласование и отдельный owner decision по каждому. Partial HYB findings в принятом аудите; полноценный пилот не запущен.
 
 ## Проверки Hybrid AgentWork
 
@@ -78,4 +78,4 @@ R01–R06 обязательны в предложенном полном реж
 
 Для каждой проверки: PASS / FAIL / BLOCKED / N/A (обоснование); ссылка на Issue, PR, commit SHA, CI, лог/артефакт, исполнитель, дата и ограничение. Не заполнять заранее. Критические проверки не пропускать. Go — доказательства и отдельное согласие на ограниченный кодовый пилот; Conditional Go — только названный безопасный режим и срок пересмотра; No Go — остановка автоматизации, обычный PR-процесс по решению владельца. AW-G5 — отдельное решение о регулярном режиме. Все G0–G12 сохраняются.
 
-Версия документа: v2.40
+Версия документа: v2.41
