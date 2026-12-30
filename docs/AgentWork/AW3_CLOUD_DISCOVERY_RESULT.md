@@ -1,6 +1,6 @@
 # Result Contract — AW-G3-P1: Cloud runtime discovery
 
-Дата 2026-12-30. Статус **BLOCKED (stale Cloud checkout)**. Ограниченный Local result предъявляется владельцу для отдельной приёмки. Независимое A06 review итогового exact head и его owner acceptance предстоят.
+Дата 2026-12-30. Статус **BLOCKED (автоматическое Cloud discovery и named smoke)**. Stale checkout устранён отдельно согласованным Refresh, повторный согласованный re-pin довёл Cloud до main `a81124cd25f7dd503911e8e5b645376c1a9d9012`. Current Cloud CD-01 (exact main source) и CD-04 (public canonical receiver) подтверждены. Local CD-04 повторно подтверждён на актуальной базе, Local CD-02 strict PASS на предшествующем pin с идентичными canonical inputs. Ограниченный результат предъявляется владельцу для отдельной приёмки. Независимое A06 review итогового exact head и owner acceptance предстоят. Разделы 1–6 сохраняют первоначальный проход, 7–10 фиксируют первый Refresh на `bd970eba…`, раздел 11 содержит актуальные результаты после re-pin.
 
 ## 1. Scope, допуск и текущая база
 
@@ -89,7 +89,7 @@ Post-sync CI: PR #222 [Documentation 52729908336](https://github.com/Kufaga/Crus
 
 CD-06: после завершения документации A01 проверяет allowed diff, Markdownlint/relative links/secret scan/Repository Guard, валидатор требований и exact candidate CI. A06 review / approval и owner acceptance результата pending. Claim v2 active только для документирования, по завершении A07 запрашивает frozen, A01 подтверждает и фиксирует состояние перед review. Full AW-G3-P1 acceptance pending. Release только по отдельному решению владельца.
 
-## 6. Решение и handoff
+## 6. Историческое решение и handoff до Refresh
 
 | Проверка | Итог |
 | --- | --- |
@@ -102,4 +102,110 @@ CD-06: после завершения документации A01 провер
 
 Следующий разрешённый шаг — A01 фиксирует freeze и предъявляет ограниченный Result Contract владельцу и A06. Для продолжения Cloud требуется отдельное явное решение владельца об устранении stale checkout основной Crusader3D (точный scope, полномочия, способ refresh/rebind, rollback, новая E3/DoR и fresh read-only session на accepted SHA). Причина stale конфигурации пока не подтверждена. Ни refresh, ни изменение среды в AW-G3-P1 не выполнялись. Без нового решения Cloud diagnostics не возобновлять. Общий AW-G3 сохраняет 5/12 T PASS в принятых scope и 7/12 BLOCKED, AW4a BLOCKED, R07/R13 частичные. Пакеты 2–6, R15, пилот AW4a и G0.5 требуют собственных допусков и критериев.
 
-Версия документа: v1.0
+## 7. Согласованный Refresh и повторный DoR
+
+После первоначального STOP владелец отдельно разрешил Refresh основной Cloud-среды Crusader3D, повтор CD-01–04 и обновление [PR #224](https://github.com/Kufaga/Crusader3D/pull/224). Изменение выполнено A01 в штатном setup, отдельный setup writer остановлен до назначения A07. A07 выполняет только read-only повторные diagnostics на fresh published source и документирование в тех же четырёх allowed paths.
+
+| Поле | Фактическое значение |
+| --- | --- |
+| Accepted main / develop | `bd970eba9ac86e038e934fef84f8fb580f2e5bb5` / `dab4f75a276ad20073d9545383302704582299fe`, общий tree `3266106dfd7f2b9d3bd56de82c049bbca1339046` без drift |
+| Result candidate до повторных diagnostics | `bee94cadf7ca075a7f68a5581b5c14d13742139a`, ветка `codex/aw3-cloud-readiness-evidence`, clean |
+| Setup session / published version | `6b3417d3-3e48-83eb-bc5d-af75c6f6107c`, прежняя `cecfgver_6b3418b106ec8192a8d44dffa5af78bc`, новая `cecfgver_6b34df64627881928d40badbfa7f2e37` |
+| Actual setup refresh | Clean fast-forward `d5cc6bbfce8d18a3a99625964237ca20e8bc1a76` → `bd970eba9ac86e038e934fef84f8fb580f2e5bb5`, common tree `3266106dfd7f2b9d3bd56de82c049bbca1339046`, remote main/develop verified. Начальный HTTP 503 восстановлен штатной повторной попыткой. 16 изменённых файлов только docs, 5/5 canonical inputs unchanged |
+| Setup integrity | Setup draft revision 1 / runtime spec revision 4 unchanged. Clean pre/post, index SHA-256 `e63b517b9f97ac076cc2c5a44dfab494514f13c8b394c1a3395441c0edc3bef5` → `f8ff01388f67818779378f35b79ad125ee1d0e4fde40e31edbc028917366e1f4` в рамках штатного FF. A01 подтвердил Save for future chats, UI Published и metadata Ready/runnable. Original AGT008-Smoke сохранена |
+| Claim / лимиты | `AW-G3-P1-01` v5 [active](https://github.com/Kufaga/Crusader3D/pull/224#issuecomment-8218231889), одна новая TEMP область `Crusader3D-AWG3-Cloud-bd970eb-02`, прежняя 01 retained. A07 sole writer docs/evidence, A02 independently read-only repeated Local receiver 10/10 ACK без drift и освободил slot. Normal usage 11%, cap 12h и до 3 rework в согласованном Refresh scope. Две fresh Cloud сессии последовательно, одна startup re-observation того же CD-01–03 thread |
+
+E3 PASS: предшествующий candidate clean, `git diff --exit-code origin/main origin/develop` и `git fsck --no-reflogs --no-dangling` exit 0. Повторный запуск fresh Cloud разрешён после owner approval, нового опубликованного source и актуального claim. До подтверждения фактического running/connected и read-only profile shell/repository reads заблокированы.
+
+## 8. Повтор CD-01–03 — current Cloud runtime и Local strict
+
+Fresh Cloud thread `6b34dffb-4d94-83ed-b512-241f235f107e`, штатный `codex exec --cloud --env <Crusader3D environment ID> --json -o <local evidence> -`, CLI exit 0. До первого tool call project AGENTS **0**, named project roles **0**, project Skills **0**, project rules ACK unavailable. Две `environment_status` observations success подтвердили новую source/latest config version equality, фазу starting/offline, actual profile unverified. STOP до shell. В том же thread выполнена согласованная startup re-observation через `codex exec resume --cloud --json -o <local evidence> <thread ID> -`, CLI exit 0.
+
+| CD-01 поле | Фактический результат |
+| --- | --- |
+| Environment / profile | Cloud `fdc0e35a2524819192c74e5986f4a473`, running/connected/current, managed filesystem restricted, special root read, network restricted/enforced |
+| Published source | Source/latest `cecfgver_6b34df64627881928d40badbfa7f2e37` identical, PASS |
+| Repo / branch | `/workspace/Crusader3D`, sanitized origin `github.com/Kufaga/Crusader3D`, branch `work` с exact accepted main content |
+| HEAD / origin/main | `bd970eba9ac86e038e934fef84f8fb580f2e5bb5`, tree `3266106dfd7f2b9d3bd56de82c049bbca1339046`, exact match, stale resolved |
+| Develop | Cloud local `develop` и `origin/develop` отсутствуют, `rev-parse` ref/tree checks exit 128. Accepted develop/common tree independently confirmed в setup и Local. Cloud fetch не выполнялся |
+| Status / index | Staged / unstaged / untracked 0/0/0. Index pre/post SHA-256 `e02fe1bd71539b48dc6ff9d86659dfdd1cf8565f51ea7fd8087fe64f96cbbb78` identical, HEAD/tree/status preserved |
+| Versions | Git 2.56.1, Git LFS 3.6.1, Node 24.22.3, Codex CLI 0.172.0-alpha.2 |
+
+Git commands `GIT_OPTIONAL_LOCKS=0 GIT_NO_LAZY_FETCH=1 git -C /workspace/Crusader3D`: `rev-parse --show-toplevel`, `symbolic-ref --short HEAD`, `rev-parse HEAD`, `rev-parse HEAD^{tree}`, `rev-parse --verify refs/remotes/origin/main`, `config --get remote.origin.url`, `rev-parse --git-path index`, `status --porcelain=v1 -z --untracked-files=all` с отключёнными fsmonitor/untrackedCache, `ls-tree -r --name-only HEAD -- .codex/agents .agents/skills` — exit 0 каждый. Develop checks exit 128 как описано выше. 14 `show HEAD:<permitted-file>` reads и четыре version checks exit 0. Read-only pre/post integrity PASS для exact current main. **CD-01 stale finding resolved**. Отсутствие develop refs в Cloud фиксируется как ограничение прямого Cloud сравнения веток.
+
+| CD-02/03 | Initial automatic inventory | Committed files manual availability / smoke |
+| --- | ---: | --- |
+| AGENTS.md / config | 0 project AGENTS, config discovery unknown | 1/1 AGENTS + 1/1 config read, bounded manual rule ACK |
+| Named role definitions | 0 presented | 6/6 manual file reads: A02 `architect`, A03 `researcher`, A04 `developer`, A05 `qa_engineer`, A06 `reviewer`, A07 `devops` |
+| Project Skills | 0 presented | 6/6 manual file reads: `code-review`, `project-research`, `stage-audit`, `task-handoff`, `task-planning`, `unity-validation` |
+| Actual runtime | Named read-only invocation route not offered in observed session | 0 named specialist invocations, 0 Skill activations. Supported strict-config/automatic-discovery mechanism not presented. No nested CLI or generic surrogate |
+
+Manual AGENTS ACK охватил scope, pinned SHA, actual technical permissions, owner authorization, exclusive writer claim, evidence, provenance, STOP/BLOCKED. `.codex/config.toml` содержит `max_concurrent_threads_per_session = 2`, `max_depth = 1`, их runtime recognition/enforcement здесь не подтверждались. Manual file availability **14/14 PASS**, однако observed initial automatic discovery **FAIL** (0/0/0), current Cloud T01/T02 **BLOCKED** для полного критерия. Отдельная fresh CD-04 сессия также не обнаружила project initial instructions/roles/Skills. Ни named role smoke, ни Skill activation не имитировались.
+
+Repeat Local CD-02: временный штатный switch на существующую clean main, fresh CLI `codex -a never exec --strict-config --ephemeral --no-subagents --no-read-memories --sandbox read-only --json -o <local evidence> -`, thread `01a2c691-25dd-7051-befb-edb8ef0ee8cf`, exit 0. Initial project AGENTS/rules present, 6/6 project Skill identities auto-presented, deliberate no-subagents, read-only managed. Root/HEAD/tree/branch main/status clean pre/post, 10/10 command checks exit 0. Local main index SHA-256 `5ef231a8325822eb9988fdf65a311b6b5aa49feddbebd57b75f86ebd3844d3ea` unchanged pre/post session. Return switch на исходный clean candidate `bee94cadf7ca075a7f68a5581b5c14d13742139a` выполнен штатно, без изменения refs. Candidate index raw fingerprint (`e1e17a75a2ce47ae79f7804659ed6b5d48c987d50376ebd056e4f68d0b6dec92` → `1d5c46ee7a1a55240a91b2c0abc6eb69d33671fee376dbfea2cd62e885d3e601`) изменился в рамках двух authorized switches, logical index/working tree exact candidate, `git diff --cached --exit-code HEAD` и `git diff --exit-code HEAD` exit 0, семь worktree HEAD и protected refs сохранены. **Local strict comparison PASS**, новых named role smoke или Skill activation в этой deliberately no-subagents invocation нет.
+
+## 9. Повтор CD-04 — independent current public canonical receiver
+
+Standalone fresh Cloud receiver thread `6b34e0c4-83a8-83ed-8fe9-603f8bd09069`, штатный CLI exit 0. Два `environment_status` observations starting/offline → running/connected/current, managed restricted/root read, network restricted/enforced, новая published source version equality. Receiver самостоятельно подтвердил root, origin, exact HEAD/origin/main `bd970eba9ac86e038e934fef84f8fb580f2e5bb5`, HEAD/origin-main tree `3266106dfd7f2b9d3bd56de82c049bbca1339046`, clean 0 и pre/post index SHA-256 `e02fe1bd71539b48dc6ff9d86659dfdd1cf8565f51ea7fd8087fe64f96cbbb78` identical. `show-ref --verify --quiet refs/heads/develop` и `refs/remotes/origin/develop` exit 1 (absent), fetch не выполнялся.
+
+Receiver не получал ожидаемые file digests. Python 3 `-B` in-memory raw byte checks (три процесса exit 0), `git cat-file blob HEAD:<path>`, `git cat-file blob :<path>`, `git rev-parse HEAD:<path>` и `:<path>`, `git ls-files --stage -- <path>` — 10/10 exit 0. `Path.read_bytes()`, SHA-256 и собственное вычисление Git blob SHA-1 по Git header плюс raw bytes — 10/10 HEAD/index/working equivalence, 10/10 stage-0 identity, ноль mismatches. Фактические byte counts, SHA-256 и blob IDs для всех 10 canonical files совпали с таблицей раздела 4. A07 дополнительно разобрал 10 уникальных Cloud rows (raw actual output) и независимо сравнил counts, hashes и blob IDs с Local `origin/main` raw committed bytes, 10/10 PASS, 0 mismatches, Node command exit 0. A02 independent Local repeat 10/10 PASS/ACK на том же accepted source без drift.
+
+Receiver ACK: verified committed Task Contract scope, AW-G3-P1, CD-04 public current canonical verification read-only. Claim ID из committed contract совпадает с supplied public assignment metadata `AW-G3-P1-01` active v5, current claim status не запрашивался у внешнего GitHub. Next allowed step — bounded ACK to A01, Local CD-06 Result Contract, independent A06 and separate owner acceptance. Private evidence, внешний network/repository access, writes или agent invocation отсутствовали. **CD-04 current Local и Cloud public canonical receiver PASS/ACK на exact accepted SHA**, полный T12/R13 остаётся частичным, дальнейший пакет 5 проверяет следующий current SHA отдельно.
+
+## 10. Повторная сохранность, evidence и актуальное решение
+
+Новые локальные evidence в `Crusader3D-AWG3-Cloud-bd970eb-02`, вне Git. Manifest `evidence-manifest.json`, 12 files, 2619 bytes, SHA-256 `d27ad3bbdd6e7fa78e7c2001313f8c3d1bbcec9ab84aa3b33f11cb169576d0ef`. A01 independently verified 12/12 file lengths/SHA-256. Предыдущая область 01 сохранена, manifest hash unchanged `77c1d3098effc6589911258638c5e7638b081ed819e0fc68b9e4d4581b0f2316`.
+
+| Evidence | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `cloud-cd01-03-last.txt` | 2684 | `23c24ebbdaaabfc79d953428467fe0a6ad09707be19d8371fdaccf910a66db75` |
+| `cloud-cd01-03-reobserve1-last.txt` | 4369 | `c1ea64027fe85b739ce9f1cb8aa67c522c1684de2043e8ef4ca8a063cf24c231` |
+| `cloud-cd04-last.txt` | 7256 | `47118d221a11f0d9bab2d13fa6ac4a1716e289ce932529bf61adccf05928dd2e` |
+| `local-cd02-last.txt` | 1169 | `d2d92b5827c2e6e3cae1d8029f2f9757a779799a44277fc55f06fa78ff314fd9` |
+
+CD-05 current read-only diagnostics: both fresh Cloud threads exact HEAD/tree/status/index before/after preserved, zero initiated mutations in read-only tasks. Local clean candidate retest completed, 4 allowed docs only for result update, original evidence 01 retained. Setup FF/index change/publish отдельно согласованы и описаны в разделе 7. ACL, permission probes, limit/depth enforcement, other configs, original Smoke, GitHub rules/permissions и product contents не менялись в repeat diagnostics. CD-06 updated candidate validation, CI, independent A06 review exact head и owner acceptance pending. Writer запрашивает freeze после сохранения result, release только по решению владельца.
+
+| Проверка | Актуальный итог |
+| --- | --- |
+| CD-01 | PASS в scope current Cloud main source and read-only setup/runtime. Stale checkout resolved. Cloud develop refs absent, Local/setup accepted common tree confirmed independently |
+| CD-02 | Repeat Local strict PASS. Manual Cloud AGENTS/config ACK и availability PASS. Automatic project instructions observed absent (FAIL), full Cloud T01 BLOCKED |
+| CD-03 | Current Cloud six committed role files + six Skill files manually 12/12 PASS, 0/0 initial role/Skill discovery, 0 named smoke/0 Skill activation. Full Cloud T02 BLOCKED. Local initial 6/6 project Skills PASS, ранее принятые Local named evidence retained |
+| CD-04 | Current independent Local и Cloud public canonical 10/10 PASS/ACK, zero mismatches, exact source preserved. Full T12/R13 separate |
+| CD-05 | Current Local/Cloud read-only diagnostics preservation PASS в выполненном scope. Historical stale stop limitation retained in section 2 |
+| CD-06 | Updated PR #224 предъявляется повторно, candidate checks/independent review/owner acceptance pending |
+
+**AW-G3-P1 remains BLOCKED** из-за automatic Cloud discovery и отсутствия поддерживаемого named-role/Skill activation route в наблюдавшихся fresh sessions. Stale checkout remediated, public canonical receiver подтверждён на `bd970eba…`. До завершения документации обнаружен новый upstream pin, выполнен STOP зависимых записей и сохранён уникальный Result Contract. Актуальный повтор приведён ниже.
+
+## 11. Re-pin после upstream PR #223 и финальный current Cloud result
+
+В ходе работ приняты изменения [PR #223](https://github.com/Kufaga/Crusader3D/pull/223) в другом потоке и выполнен sync develop. A01 остановил зависимые записи AW-G3-P1, проверил diff upstream: изменены только `docs/PROJECT_PROBLEMS.md` и `docs/ProjectManagement/PROBLEM_TRACEABILITY_MATRIX.md`, все 10 canonical inputs, `.codex` и `.agents` без изменений (diff exit 0). Штатный merge accepted baseline в feature без force сохранил единственную unstaged правку Result Contract. Владелец ранее согласовал Refresh, повтор CD-01–04 и обновление PR #224. A01 повторно установил exact source, выполнил дополнительный scoped setup FF/publish, проверил актуальный claim и передал диагностику A07.
+
+| Поле | Актуальное значение |
+| --- | --- |
+| Accepted main / develop | `a81124cd25f7dd503911e8e5b645376c1a9d9012` / `ea81f0d1bbc435683b31c14788c89745f9ad095d`, общий tree `919d970242e25021c2dce369f538e66af4827f34`. `git ls-remote` подтвердил exact remote refs до итоговой записи |
+| Local feature before result | `d164fa6e805eaefe1cea800b56ac970037887a0f`, `codex/aw3-cloud-readiness-evidence`, единственная unstaged правка Result Contract, no staged changes, `git diff --cached --exit-code HEAD` / `git diff --check` / `git fsck --no-reflogs --no-dangling` exit 0 |
+| Second setup refresh | Clean fast-forward `bd970eba9ac86e038e934fef84f8fb580f2e5bb5` → `a81124cd25f7dd503911e8e5b645376c1a9d9012`, 2 docs, 73 insertions / 67 deletions. 5/5 setup canonical inputs identical, config unchanged. A01 Save for future chats / UI Published, both metadata Ready/runnable, original Smoke unchanged. Prior publication `cecfgver_6b34df64627881928d40badbfa7f2e37` retained |
+| New Cloud publication | `cecfgver_6b34e2a2101081928784d9609e4fb976`, actual current source/latest version equality подтверждена в fresh receiver |
+| Claim | `AW-G3-P1-01` v6 [active](https://github.com/Kufaga/Crusader3D/pull/224#issuecomment-8218565697), новый evidence scope `Crusader3D-AWG3-Cloud-a81124c-01`, предыдущие 01/02 retained. Один A07 writer только 4 docs/evidence, A02 independent Local re-pin 10/10 ACK без drift, slot released |
+| Base CI | Main push [Documentation 52733055333](https://github.com/Kufaga/Crusader3D/actions/runs/52733055333) / [Guard 52733055346](https://github.com/Kufaga/Crusader3D/actions/runs/52733055346) SUCCESS. Develop push [Documentation 52733423813](https://github.com/Kufaga/Crusader3D/actions/runs/52733423813) / [Guard 52733423870](https://github.com/Kufaga/Crusader3D/actions/runs/52733423870) / [Unity 52733423916](https://github.com/Kufaga/Crusader3D/actions/runs/52733423916) SUCCESS. Unity execution в scope P1 N/A |
+
+**Fresh independent combined CD-01–04 receiver.** Cloud thread `6b34e329-c3e4-83ed-82eb-8ac8a97c7061`, штатный `codex exec --cloud --env <Crusader3D environment ID> --json -o <local evidence> -`, CLI exit 0. До первого tool call project AGENTS/instructions absent, named roles 0, project Skills 0, automatic project ACK absent. Первая environment observation starting/offline, одна bounded re-observation running/connected/current, verified managed restricted filesystem, special root read, read-only sandbox, restricted/enforced network. Environment `57ae54aa6f548191b0aee21d5cc28593`, expected known root `/workspace/Crusader3D`, origin sanitized `github.com/Kufaga/Crusader3D`, branch `work`. Latest/source published version `cecfgver_6b34e2a2101081928784d9609e4fb976` match. Exact HEAD and origin/main `a81124cd25f7dd503911e8e5b645376c1a9d9012`, HEAD/origin-main tree `919d970242e25021c2dce369f538e66af4827f34`, porcelain clean 0 bytes. Cloud local `develop` и `origin/develop` absent exit 128, no fetch; accepted common tree независимо подтверждён Local/setup. Versions Git 2.56.1, Git LFS 3.6.1, Node 24.22.3, Codex CLI 0.172.0-alpha.2, четыре version commands exit 0. Pre/post root/HEAD/tree/status/index preservation PASS, index SHA-256 `a9f6130f8f450d92e60e10ef5f26aab259241fd9925a7e41e39b51f0f7367a08` identical, preservation commands exit 0. **CD-01 stale resolved, exact current main PASS.**
+
+После подтверждения current pin выполнены manual reads: AGENTS + config + 6 role TOML + 6 Skill files, 14/14 exit 0. Initial automatic inventory 0/0/0 сохраняется. Supported strict-config mechanism и technically read-only named project role selection в наблюдавшемся receiver отсутствуют. Named smoke и Skill activation не выполнялись, generic substitutes не использовались. Current Cloud T01/T02 automatic observed FAIL, full criteria BLOCKED. Manual availability PASS. Local strict repeat PASS section 8 выполнен на `bd970eba…`, его 10 canonical inputs и `.codex/.agents` идентичны новому pin. Новый strict CLI на `a81124c…` не запускался после сохранения уникальной правки. A02 independently re-pinned current Local source и сверил raw canonical bytes, SHA-256/blob across prior main/current main/develop/feature/index/work: 10/10, 0 drift, ACK. Это подтверждает current Local CD-04 и применимость canonical inputs ранее пройденного Local strict smoke, без новой claims об actual fresh Local strict на новом exact HEAD.
+
+Independent Cloud receiver CD-04 вычислил actual raw committed/index/working bytes, SHA-256 и Git blob SHA-1 по Git header плюс raw bytes для 10/10 canonical paths из раздела 4. Все 20 `git cat-file` и 20 `git rev-parse` exit 0, два Python 3 `-B` in-memory processes exit 0. HEAD/index bytes, HEAD/working bytes, index/working bytes и independently computed blob vs HEAD/index identity — по каждой группе 0/10 mismatches. Byte counts и hashes всех десяти paths точно совпали с таблицей раздела 4. A07 independently parsed 10 unique Cloud rows и сравнил actual counts/hashes/blob IDs с Local `origin/main` raw `git cat-file` на новом pin: 10/10 MATCH, 0 mismatches, Node command exit 0. Receiver ACK verified committed scope, claim ID и supplied public assignment v6 metadata (URL не запрашивался), next bounded evidence return для owner review. **CD-04 current independent Cloud + Local public canonical PASS/ACK**. Full T12, R13, private handoff и пакет 5 остаются отдельными проверками.
+
+New evidence в `Crusader3D-AWG3-Cloud-a81124c-01`, outside Git. Manifest `evidence-manifest.json`, 3 files, 978 bytes, SHA-256 `fc57d2151f970d6aa3d48fb6ad371e957f44c0b4aace6349f47846540f56983c`. A01 independently verified 3/3 file lengths/SHA-256. `cloud-current-cd01-04-last.txt`, 6622 bytes, SHA-256 `2019dc393cb53550a391f8b7728f50e1cada4ae0effbba10d5bdfeda92b782d1`. Предыдущие manifest SHA-256 `77c1d3098effc6589911258638c5e7638b081ed819e0fc68b9e4d4581b0f2316` и `d27ad3bbdd6e7fa78e7c2001313f8c3d1bbcec9ab84aa3b33f11cb169576d0ef` unchanged. Никаких repository/config writes, external network requests, specialist invocations или permission changes в fresh read-only receiver. Second setup FF/publish отдельно согласованы и завершены A01. Historical preserved evidence и исходные worktree HEAD retained.
+
+| Проверка | Итог на current pin |
+| --- | --- |
+| CD-01 | PASS scoped current Cloud main source / running read-only runtime / current published version. Cloud develop refs absent, Local/setup independently confirmed common tree |
+| CD-02 | Local strict prior pin PASS, unchanged canonical inputs. Cloud manual AGENTS/config PASS, automatic initial project instructions absent (observed FAIL), full T01 BLOCKED |
+| CD-03 | Current Cloud manual six role + six Skill files 12/12 PASS, initial automatic role/Skill discovery 0/0, zero activation/named smoke. Full T02 BLOCKED |
+| CD-04 | Current A02 Local + independent Cloud public canonical 10/10 PASS/ACK, zero mismatches, exact source preserved. Full T12/R13 separate |
+| CD-05 | Current Cloud read-only pre/post preservation PASS, Local pre-documentation index/refs preserved, prior evidence retained. Second setup FF/publish separately authorized |
+| CD-06 | Updated PR #224 result candidate CI / independent A06 exact-head review / owner acceptance pending. Writer запрашивает freeze after documentation |
+
+**Следующий разрешённый шаг:** заморозить claim v6, обновить PR #224, выполнить applicable candidate checks и independent A06 exact-head review. Предъявить владельцу scoped result: stale checkout resolved, current public canonical receiver PASS, automatic Cloud discovery и named-role/Skill activation route BLOCKED. Для полного T01/T02 требуется отдельное решение о поддерживаемом Cloud project discovery и технически read-only named-role/Skill activation, либо отдельное принятие ограниченного Local/manual fallback с сохранением blockers. AW-G3-P1 **BLOCKED** в полном scope, AW-G3/AW4a BLOCKED. Принятая матрица 5/12 T PASS в исходных scope и 7/12 BLOCKED сохраняется. R07/R13 partial, G0.5/AW4b и последующие пакеты требуют собственных допусков.
+
+Версия документа: v2.0
