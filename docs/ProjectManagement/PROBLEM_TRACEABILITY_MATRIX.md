@@ -1,6 +1,6 @@
 # Матрица трассировки проблем и технического долга
 
-Сверка от 2026-12-30 по [реестру v2.40 (на согласование)](../PROJECT_PROBLEMS.md), main `bd970eb` после PR #221/#222. Все прежние 57 ID сохранены, добавлена T-17. Актуальная очередь следует принятому плану снятия блокеров AW-G3, прежние редакции сохранены в истории Git. Статусы берутся из реестра.
+Сверка от 2026-12-30 по [реестру v2.42 (на согласование)](../PROJECT_PROBLEMS.md), main `8f64068` после PR #224/#226. Все 58 ID принятой редакции v2.40 (57 прежних ID и T-17) сохранены. Актуальная очередь следует принятому плану снятия блокеров AW-G3 и ограниченному результату P1. Прежние редакции сохранены в истории Git. Статусы берутся из реестра.
 
 ## Правила использования
 
@@ -33,7 +33,7 @@
 | O-03 | CR3D-081 | AGT-003, AGT-012, AGT-013 | M0.5 (формально M5) | Прямая | Устранена: [PR #155](https://github.com/Kufaga/Crusader3D/pull/155), 90/90 потоков, 90/90 ролей, 63/63 связей; [отчёт O-03](O-03_ACCEPTANCE_REPORT.md) принят |
 | O-04 | CR3D-082, CR3D-083, CR3D-084 | AGT-003–AGT-016, AGT-020–AGT-030 | M0.5 (формально M5); AW4b–AW5/M1 | Прямая; часть AGT вспомогательная | Устранена в исходном объёме: 082, 083 и [084](CR3D-084_ACCEPTANCE_REPORT.md) приняты; практические R/HYB в AW3/AW4a |
 | O-05 | CR3D-080 | AGT-002, AGT-012, AGT-014 | M0.5 (формально M5) | Прямая | Принято 2026-12-24 по [отчёту](CR3D-080_CONTROL_REPORT.md); статус в реестре проблем |
-| O-06 | CR3D-085 | AGT-029, AGT-030 | M5 (после G4); AW5 только AgentWork | Прямая; gates AgentWork отдельно | [Аудит AW-G3](../AgentWork/AW3_EXIT_READINESS_REPORT.md) принят BLOCKED. [План](../AgentWork/AW3_BLOCKER_REMEDIATION_PLAN.md) принят PR #219/#220; контракт пакета 1 принят PR #221/#222. Пакеты 1–5, повторный аудит 6, отдельные AW4a/HYB/G0.5. Общие gates — CR3D-085 по Roadmap |
+| O-06 | CR3D-085 | AGT-029, AGT-030 | M5 (после G4); AW5 только AgentWork | Прямая; gates AgentWork отдельно | [Аудит AW-G3](../AgentWork/AW3_EXIT_READINESS_REPORT.md) принят BLOCKED. [План](../AgentWork/AW3_BLOCKER_REMEDIATION_PLAN.md) принят PR #219/#220; контракт пакета 1 принят PR #221/#222, ограниченный P1 результат PR #224/#226. [Task Contract AW-G3-P2](../AgentWork/AW3_SCOPE_ISOLATION_TASK_CONTRACT.md) на согласование. Пакеты 1–5, повторный аудит 6, отдельные AW4a/HYB/G0.5. Общие gates — CR3D-085 по Roadmap |
 | O-07 | CR3D-036, CR3D-087, CR3D-065, CR3D-066 | — | M5/M8→M9/M10 | Прямая | Утвердить каталог собственных миссий, объём, критерии, карточки |
 | O-08 | CR3D-005, CR3D-088, CR3D-025, CR3D-026, CR3D-089 | AGT-004, AGT-020 | M0/M0.5/M3/M4/M11 | Прямая | Устранена в исходном объёме 088: [отчёт](CR3D-088_ACCEPTANCE_REPORT.md), PR #167 принят. Последующие проверки прав, CI/LFS/history/artifacts, релиза и HYB сохраняются |
 | U-01 | CR3D-083, CR3D-084 | AGT-005, AGT-011–AGT-015 | Подготовка; M0.5 (M5) | Прямая | Пакет 1 — Cloud discovery и current public T12, пакет 5 — fresh receiver. HYB-02/04/05/07 и private claim/evidence transfer в AW4a |
@@ -60,7 +60,7 @@
 | O-14 | CR3D-080, CR3D-083, CR3D-085 | AGT-013, AGT-029 | M0.5/M5; AW5 | Предлагаемая | Приняты Local/GitHub review и CI XML/hash evidence. Пакеты 1/5: public/current receiver; AW4a: разрешённый evidence transfer, retention |
 | T-14 | CR3D-010, CR3D-017, CR3D-026 | AGT-022, AGT-019 | M0 (метод закрыт); M1/M4 | Прямая; 010 не переоткрывать | CR3D-017/026: заполнить протокол среды, получить воспроизводимые player-замеры и отдельную серию на стабильной Windows |
 | T-15 | CR3D-089 | AGT-017, AGT-018 | AW3 (проверка применимости); M11 | Предлагаемая; follow-up к принятому CR3D-080 | По отдельному согласованию запуск валидатора в применимом CI, позитивный снимок и отрицательный контроль drift, независимое подтверждение CR |
-| T-16 | CR3D-082, CR3D-083, CR3D-084 | AGT-008, AGT-009, AGT-010, AGT-015, AGT-020 | AW3; AW4a/G0.5 | Предлагаемая; закрытые CR3D дают организационные критерии | Частично устранена: Local discovery, roles/Skills, T03, T09, T11 и bounded T04, approval 1 и historical public T12 приняты. [План AW-G3](../AgentWork/AW3_BLOCKER_REMEDIATION_PLAN.md) принят PR #219/#220, контракт пакета 1 принят PR #221/#222. Пакеты 1–3: Cloud current discovery, scope isolation, exact limit/depth. Пакеты 4/5: external permissions и fresh receiver. R07/R09/R12/R13, HYB-01/03/06/08/10 остаются применимы |
+| T-16 | CR3D-082, CR3D-083, CR3D-084 | AGT-008, AGT-009, AGT-010, AGT-015, AGT-020 | AW3; AW4a/G0.5 | Предлагаемая; закрытые CR3D дают организационные критерии | Частично устранена: Local discovery, roles/Skills, T03, T09, T11 и bounded T04, approval 1 и historical public T12 приняты. [План AW-G3](../AgentWork/AW3_BLOCKER_REMEDIATION_PLAN.md) принят PR #219/#220, контракт пакета 1 принят PR #221/#222, результат принят в ограниченном scope PR #224/#226, native T01/T02 BLOCKED. [Task Contract AW-G3-P2](../AgentWork/AW3_SCOPE_ISOLATION_TASK_CONTRACT.md) на согласование для T04/R09. Пакеты 1–3: Cloud current discovery, scope isolation, exact limit/depth. Пакеты 4/5: external permissions и fresh receiver. R07/R09/R12/R13, HYB-01/03/06/08/10 остаются применимы |
 | T-17 | CR3D-089 | AGT-018, AGT-020 | AW-G3 пакет 4; M11 | Предлагаемая; выделена из AGT-018-F01/T-03 | Сверить применимую secret scan coverage на pinned PR/merge range, связать 0 commits scan с проверенным исходным PR/commit/tree; безопасные позитивный/отрицательный контроли по отдельному допуску, изменение scanner/mandatory checks по change control CR3D-089 |
 | O-15 | CR3D-080 | AGT-005, AGT-013 | Документация подготовки; M0.5 (M5) | Предлагаемая | Сверять статусы, версии, pinned SHA и порядок после merge/closure, сохранять исторические снимки |
 | O-16 | CR3D-080, CR3D-083, CR3D-085, CR3D-090 | AGT-002, AGT-013, AGT-029 | Документация подготовки; M0.5/M5/M11 | Предлагаемая; согласование матрицы | 58/58 ID, 90 REQ/VER и 205 связей; согласовать предлагаемые follow-up и практическое Hybrid evidence |
@@ -107,4 +107,4 @@
 
 58 строк / 58 ID реестра, 90 базовых CR3D и 30 AGT подтверждены существующим Backlog и планом AgentWork. Все указанные ссылки на ID проверены на наличие. Подтверждение конкретных предложенных follow-up и критериев остаётся предметом согласования этого PR.
 
-Версия документа: v1.33
+Версия документа: v1.35
