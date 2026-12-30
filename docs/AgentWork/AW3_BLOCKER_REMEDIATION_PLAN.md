@@ -1,6 +1,6 @@
 # План устранения блокеров AW-G3
 
-Дата 2026-12-30. Статус **проект на согласование — AW-G3 BLOCKED, штатный вход AW4a BLOCKED**. Основание: принятый [AW3 Exit Readiness Report](AW3_EXIT_READINESS_REPORT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md), [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), [RACI](../ProjectManagement/TEAM_RACI.md), [координация задач и веток](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [Change Management](../ProjectManagement/CHANGE_MANAGEMENT.md), [реестр проблем](../PROJECT_PROBLEMS.md).
+Дата 2026-12-30. Статус **план принят PR #219/#220; AW-G3 BLOCKED, штатный вход AW4a BLOCKED**. Основание: принятый [AW3 Exit Readiness Report](AW3_EXIT_READINESS_REPORT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md), [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), [RACI](../ProjectManagement/TEAM_RACI.md), [координация задач и веток](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [Change Management](../ProjectManagement/CHANGE_MANAGEMENT.md), [реестр проблем](../PROJECT_PROBLEMS.md).
 
 ## 1. Цель, границы и исходная база
 
@@ -9,7 +9,7 @@
 | Условие | Статус для подготовки |
 | --- | --- |
 | Владелец / Coordinator | Владелец утвердил аудит и поручил план; A01 ведёт план и evidence gate, назначает writer/reviewer по каждому будущему пакету |
-| E3 | PASS: main `8f36f7a4dd1b7f234f1d91c0b13214ab38ff1d10`, develop `52f8568bdabb99f1e0187b08a86bf2bee6b8c29b`, общий tree `53a981436fd455accd6a326b19f3db31fbdc00e8`; local main clean, fetch/ff-only, diff и fsck exit 0. Прежние A/B/W и evidence retained |
+| E3 на момент подготовки плана | PASS: main `8f36f7a4dd1b7f234f1d91c0b13214ab38ff1d10`, develop `52f8568bdabb99f1e0187b08a86bf2bee6b8c29b`, общий tree `53a981436fd455accd6a326b19f3db31fbdc00e8`; local main clean, fetch/ff-only, diff и fsck exit 0. Прежние A/B/W и evidence retained |
 | E1/E2 / gate | G0 и AW-G0–G2 приняты, 6/6 организационных Issues закрыты, AGT-007–011/015/016/018/019/020 приняты в согласованном объёме. AW-G3 BLOCKED — 5 scoped PASS, 7 BLOCKED; штатный AW4a BLOCKED |
 | CI / правила | Принятый AGT-019 T08/R11 CI PASS; fresh exact develop [Unity CI 52726451653](https://github.com/Kufaga/Crusader3D/actions/runs/52726451653) SUCCESS, actual EditMode 6/6 + PlayMode 1/1, runner exit 0 оба. Main/develop Documentation/Guard push SUCCESS. Rulesets active, guard required, count 1, stale dismissal/last-push approval true, bypass 0 |
 | Среда | Saved Crusader3D ready/runnable, ref main, mount Crusader3D, отдельная AGT008-Smoke ready/runnable на историческом pinned ref. Inventory прочитан в текущей задаче; текущий Cloud checkout/discovery не проверялся. Local/CI доступны для прежнего согласованного маршрута, Local Unity license UNKNOWN |
@@ -108,6 +108,6 @@ A01 по [stage-audit](../../.agents/skills/stage-audit/SKILL.md) повторн
 
 Evidence: команды/runtime versions, exit codes, actual test/role/skill/denial counts, hashes, safe logs, CI IDs, data classifications, base/head/tree и pre/post status/index/refs. Не раскрывать секреты, личные данные или запрещённые материалы; private evidence остаётся в разрешённой среде. При stale scope, прав/ресурсов, неизвестном claim, неожиданном изменении или failed control STOP/frozen/BLOCKED, сохранить результат и эскалировать A01/владельцу; не захватывать lock и не обходить rulesets.
 
-**Предлагаемое решение владельца для текущего PR:** согласовать последовательность из шести пакетов и критерии evidence, принять оценку как плановую (утверждение бюджета каждого пакета отдельно). Следующий шаг после merge/sync — подготовить или утвердить конкретный Task Contract пакета 1 (Cloud read-only preflight/discovery/current public canonical SHA), назначить роли и claim, получить отдельное разрешение реализации. Публикация этого плана не активирует claim, не выполняет Cloud refresh/configuration/probes и не даёт разрешения AW4a.
+**Решение владельца:** последовательность из шести пакетов и критерии evidence приняты через [PR #219](https://github.com/Kufaga/Crusader3D/pull/219), sync [PR #220](https://github.com/Kufaga/Crusader3D/pull/220) после независимых A06 PASS. Оценки остаются плановыми до отдельного утверждения бюджета. [Task Contract пакета 1](AW3_CLOUD_DISCOVERY_TASK_CONTRACT.md) подготовлен на согласование. После принятия контракта, merge/sync, подтверждения актуального DoR и отдельного допуска A01 назначает роли и claim. Публикация этого плана не активирует claim, не выполняет Cloud refresh/configuration/probes и не даёт разрешения AW4a.
 
-Версия документа: v1.0
+Версия документа: v1.1
