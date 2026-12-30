@@ -45,7 +45,7 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 
 ## 4. Порядок работы и fallback
 
-[AGT-018](AGT-018_RESULT_CONTRACT.md) после PR #209/#210: Local Git 2.56.0.windows.4, Git LFS 3.8.1, Node 24.14.0; CI Ubuntu / Node 24.24.0, exact push runs обеих веток 90/90 Markdownlint, negative 91/91 MD001, links 90/0, Guard 4/4 forbidden + allowed. В новой изолированной W области positive/negative/restore exit 0/1/0, fixture удалён, main и W original index SHA-256 unchanged, W clean и evidence retained. Gitleaks merge-only push jobs SUCCESS/0 commits, complementary same-tree PR #209 1 commit/no leaks; AGT-018-F01 coverage partial. A05 отдельно проверил actual evidence read-only. Результат представлен; независимо проверить и принять через PR. Точный SHA/среду повторно подтверждать перед следующим заданием.
+[AGT-018](AGT-018_RESULT_CONTRACT.md) после PR #209/#210: Local Git 2.56.0.windows.4, Git LFS 3.8.1, Node 24.14.0; CI Ubuntu / Node 24.24.0, exact push runs обеих веток 90/90 Markdownlint, negative 91/91 MD001, links 90/0, Guard 4/4 forbidden + allowed. В новой изолированной W области positive/negative/restore exit 0/1/0, fixture удалён, main и W original index SHA-256 unchanged, W clean и evidence retained. Gitleaks merge-only push jobs SUCCESS/0 commits, complementary same-tree PR #209 1 commit/no leaks; AGT-018-F01 coverage partial. A05 отдельно проверил actual evidence read-only. AGT-018 принята через PR #211/#212, независимое A06 review и owner acceptance, claim released. Точный SHA/среду повторно подтверждать перед следующим заданием. [Task Contract AGT-019](AGT-019_TASK_CONTRACT.md) подготовлен. CI fallback: [Unity CI 52708141796](https://github.com/Kufaga/Crusader3D/actions/runs/52708141796) exact synchronized develop 2771371, 6000.7.0f1, EditMode 6/6, PlayMode 1/1, artifacts present; актуальный SHA и XML evidence повторно проверяются по AGT-019. Local license UNKNOWN.
 
 | Тип | Допустимый маршрут при подтверждённых возможностях |
 | --- | --- |
@@ -58,4 +58,4 @@ LOCAL-02 — второй ПК не назначен. N/A для текущей 
 
 Cloud-среда Crusader3D опубликована и подтверждена новым сеансом; при каждой задаче оператор выбирает сохранённую конфигурацию, проверяет runtime, repository access, pinned SHA и паспорт. Полный Hybrid требует самостоятельных проверок. CI-runner не заменяет Cloud writer/reviewer. Оператор подтверждает новый Handoff и один writer; независимый review и отдельный owner approval обязательны.
 
-Версия документа: v1.21
+Версия документа: v1.22
