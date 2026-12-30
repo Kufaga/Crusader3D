@@ -1,6 +1,6 @@
 # AGT-019 — Result Contract
 
-Дата 2026-12-30. Статус **REPORT_READY / T08 CI PASS, R11 CI evidence подтверждено**. [Task Contract AGT-019](AGT-019_TASK_CONTRACT.md) v1.0 принят через [PR #213](https://github.com/Kufaga/Crusader3D/pull/213), sync [PR #214](https://github.com/Kufaga/Crusader3D/pull/214). [Unity validation](../../.agents/skills/unity-validation/SKILL.md), [качество](../09_TESTING_AND_QUALITY.md), [CI/CD](../11_CI_CD.md), [паспорт сред](ENVIRONMENT_SETUP.md), [чек-лист](AGENT_READINESS_CHECKLIST.md).
+Дата 2026-12-30. Статус **ACCEPTED / CLOSED в согласованном CI объёме — T08/R11 CI PASS**. [Task Contract AGT-019](AGT-019_TASK_CONTRACT.md) v1.0 принят через [PR #213](https://github.com/Kufaga/Crusader3D/pull/213), sync [PR #214](https://github.com/Kufaga/Crusader3D/pull/214). Исторические результаты разделов 1–7 сохранены; итоговая приёмка в разделе 8. [Unity validation](../../.agents/skills/unity-validation/SKILL.md), [качество](../09_TESTING_AND_QUALITY.md), [CI/CD](../11_CI_CD.md), [паспорт сред](ENVIRONMENT_SETUP.md), [чек-лист](AGENT_READINESS_CHECKLIST.md).
 
 ## 1. Допуск, область, DoR
 
@@ -107,4 +107,20 @@ R11/T08 CI PASS на pinned develop и общем source tree; применим�
 
 Sender A05/A01, receiver A06 и владелец, claim AGT-019-UNITY-CI-eda7f3b-01. Result branch `codex/agt-019-unity-ci-evidence`, target main, пять allowed docs. Перед review зафиксировать frozen claim и full result head в PR, сверить allowed diff, documentation/guard CI, validator, сохранность refs/archives/evidence. Финальный A06 independently verifies exact head, включая XML hashes и limitations, затем отдельный eligible GitHub approval и решение владельца. При stale или unavailable evidence STOP/BLOCKED. Результат представлен для приёмки в подтверждённом CI объёме.
 
-Версия документа: v1.0
+## 8. Независимая итоговая проверка, приёмка и закрытие
+
+2026-12-30 владелец поручил независимое review/merge PR #215 при успешной проверке, sync develop, закрытие AGT-019 и аудит AW-G3/AW4a.
+
+| Проверка | Фактический результат |
+| --- | --- |
+| A06 review215 | PASS, 0 новых findings; exact base `eda7f3b5d0a6a4178d948f417536ceac8d7ffaac`, head `2161eeec0433f6fb1963885ae5777fc792fba774`, 5/5 allowed docs, full diff 125+/11-, diff --check exit 0. Все 6/6 evidence hashes, 76/76 manifest entries и 6/6 controls совпали. Независимый safe XML parse и checker rerun exit 0: 6/6 и 1/1 case-level Passed, failed/skipped/inconclusive = 0. Live artifact API digest соответствует обоим recorded ZIP SHA, exact names/IDs/expiry и CI logs проверены. A06 read-only, scope/limitations сохранены |
+| Candidate CI | [Documentation CI 52714592775](https://github.com/Kufaga/Crusader3D/actions/runs/52714592775) SUCCESS, actual 93/93 positive 0 issues, negative 94/94 ровно MD001, links 93/0, Gitleaks 1 scanned commit/no leaks; [Repository Guard 52714592786](https://github.com/Kufaga/Crusader3D/actions/runs/52714592786) SUCCESS |
+| PR #215 | [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/215#pullrequestreview-6558308520) APPROVED на exact head; GraphQL APPROVED/CLEAN/SUCCESS, merged `0570c07ff69b56d5fb5c05a238e0e2691e82c5ac` |
+| PR #216 | Independent A06 review_sync216 PASS, 0 findings, full patch 40 890 characters идентична принятой #215, 5/5 docs, diff checks exit 0. [Documentation CI 52724114861](https://github.com/Kufaga/Crusader3D/actions/runs/52724114861) и [Repository Guard 52724115052](https://github.com/Kufaga/Crusader3D/actions/runs/52724115052) SUCCESS; [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/216#pullrequestreview-6558330011), APPROVED/CLEAN/SUCCESS, merged `a8467ee7602e070c6a0ffd60c0c24c3dd171d07d` |
+| E3 и scope | main `0570c07ff69b56d5fb5c05a238e0e2691e82c5ac`, develop `a8467ee7602e070c6a0ffd60c0c24c3dd171d07d`, общий tree `82e4efa074ac8f2bdaf92fb48219363e46ec2dcb`; diff exit 0, Local main clean, source/config compare exit 0, fsck exit 0, validator 90/205 и 5/5 negative controls, 57 problems unchanged |
+| Post-merge CI | main [Documentation CI 52724090517](https://github.com/Kufaga/Crusader3D/actions/runs/52724090517) и [Guard 52724090516](https://github.com/Kufaga/Crusader3D/actions/runs/52724090516) SUCCESS; develop [Documentation CI 52724340058](https://github.com/Kufaga/Crusader3D/actions/runs/52724340058), [Guard 52724340085](https://github.com/Kufaga/Crusader3D/actions/runs/52724340085), [Unity CI 52724340066](https://github.com/Kufaga/Crusader3D/actions/runs/52724340066) SUCCESS на exact head, EditMode 6/6, PlayMode 1/1, actual runner exit 0 оба, artifacts metadata present |
+| Claim | [AGT-019-UNITY-CI-eda7f3b-01 v1.2](https://github.com/Kufaga/Crusader3D/pull/213#issuecomment-8216915418) released после owner acceptance и sync; safe evidence retained, нет активного writer |
+
+UC-06 PASS для принятого результата. AGT-019 закрыта в подтверждённом CI объёме. T08/R11 CI PASS; Local license UNKNOWN, Windows build/import, Cloud Editor licensing и полный Hybrid имеют отдельные критерии. AGT-018-F01/R10/T07 остаются принятыми ограничениями. [Аудит AW-G3/AW4a](AW3_EXIT_READINESS_REPORT.md) представлен отдельно; полная техническая готовность AW-G3 и вход AW4a BLOCKED до отдельного решения по остаткам. AW-G4a/G0.5/AW4b отдельно.
+
+Версия документа: v2.0
