@@ -1,6 +1,6 @@
 # Result Contract — AW-G3, пакет 4: защита, coverage и external permissions
 
-Дата 2026-12-30. Статус **на согласование — ограниченный read-only результат PT-01–04 и PT-06 PASS, PT-05 BLOCKED; полный T07/T10 и R10/R12 partial**. [Task Contract](AW3_PROTECTION_TASK_CONTRACT.md), [план устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md#6-пакет-4--t07t10-защита-coverage-и-external-permissions), [AGT-018 Result](AGT-018_RESULT_CONTRACT.md), [AGT-020 Result](AGT-020_RESULT_CONTRACT.md).
+Дата 2026-12-30. Статус **ACCEPTED в ограниченном read-only scope, claim RELEASED — PT-01–04 и PT-06 scoped PASS, PT-05 BLOCKED; полный T07/T10 и R10/R12 partial**. [Task Contract](AW3_PROTECTION_TASK_CONTRACT.md), [план устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md#6-пакет-4--t07t10-защита-coverage-и-external-permissions), [AGT-018 Result](AGT-018_RESULT_CONTRACT.md), [AGT-020 Result](AGT-020_RESULT_CONTRACT.md).
 
 ## 1. Scope, допуск и pins
 
@@ -96,4 +96,10 @@ First combined serialization launch exceeded Windows process command-length limi
 
 PT-01/02/03/04/06 scoped PASS, PT-05 BLOCKED. Current effective protection and observed approval gate/Guard corroborated, actual Gitleaks coverage limitation remains AGT-018-F01; direct technical external mutation/Issue-close denial untested. Full T07/T10, R10/R12 remain partial. AW-G3/AW4a и G0.5 остаются самостоятельными blocked criteria. Предлагается принять ограниченный read-only P4 result, затем отдельно согласовать пакет 5 (Task Contract и допуск). Не менять scanner, rulesets/App/permissions или CR3D-089 в рамках P4.
 
-Версия документа: v1.0
+## 8. Приёмка, синхронизация и handoff
+
+Владелец согласовал ограниченный результат. Независимый A06 проверил exact head `a9cd8b9e564f0b036e0e46e9ef082604f9e794c7` / base `81ad9e250d491deccb2231d4fa15b8f3f01175f8`, PASS/0, 4/4 allowed docs, 13/13 exact evidence hashes/lengths (285176 bytes), 601/601 historical artifacts, 8/8 canonical blob/SHA, six Gitleaks ranges/counts, Guard and public rules/approvals evidence, [Documentation](https://github.com/Kufaga/Crusader3D/actions/runs/52758396430) и [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52758396459) SUCCESS. Independent GitHub App approval 6560819537, [PR #239](https://github.com/Kufaga/Crusader3D/pull/239) merged. [PR #240](https://github.com/Kufaga/Crusader3D/pull/240) independent A06 PASS/0, approval 6560834397, Docs 52759482838 / Guard 52759482860 SUCCESS, sync merged.
+
+Main `fbc0b24c8d5b73131487b31a10fac77384a9e508`, develop `1188bf46ee91dfbf81f89eb67fd88c397408388b`, общий tree `c2c93c41c6f72b4dd9e47a95acd8d997ce3cf967`. E3 fetch/diff/fsck exit 0, локальный main clean перед подготовкой следующего контракта, семь worktrees retained. Claim `AW-G3-P4-01` v3 frozen → v4 [RELEASED](https://github.com/Kufaga/Crusader3D/pull/239#issuecomment-8222399998), A07 stopped, manifest и 13 entries retained. Scoped protection, Guard, Gitleaks range and observed independent approval/owner merge/token lifecycle accepted. AGT-018-F01 full coverage, PT-05 direct technical denial BLOCKED; T07/T10/R10/R12 partial, AW-G3/AW4a BLOCKED, G0.5 separately. Следующий разрешённый этап — согласование [Task Contract AW-G3-P5](AW3_RECEIVER_TASK_CONTRACT.md) и отдельный допуск current T12/R13 и R15 readiness.
+
+Версия документа: v2.0
