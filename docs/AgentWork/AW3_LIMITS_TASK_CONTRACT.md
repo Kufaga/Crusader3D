@@ -1,0 +1,65 @@
+# Task Contract — AW-G3, пакет 3: фактическое принуждение лимитов и глубины
+
+Дата 2026-12-30. Статус **проект на согласование**. Основание: [план устранения блокеров AW-G3](AW3_BLOCKER_REMEDIATION_PLAN.md#5-пакет-3--t05-предел-участников-depth-и-rework), [аудит](AW3_EXIT_READINESS_REPORT.md), [AGT-015 Result](AGT-015_RESULT_CONTRACT.md), [P2 Result](AW3_SCOPE_ISOLATION_RESULT.md), [координация задач](../ProjectManagement/TASK_AND_BRANCH_COORDINATION.md), [RACI](../ProjectManagement/TEAM_RACI.md).
+
+## 1. Назначение, зависимости и полномочия
+
+| Поле | Предложение |
+| --- | --- |
+| ID / scope | AW-G3-P3, пакет 3 из 6, T05 и применимая часть R09; операционный ID, без новой Issue или изменения DAG |
+| Цель | Проверить применимость `agents.max_concurrent_threads_per_session = 2`, `agents.max_depth = 1`, actual runtime enforcement обеих границ и общий предел участников Local/Cloud/CI. Сохранить accepted rework STOP и одного writer |
+| Stream / входы | S5 Governance & Infrastructure. AGT-015 принят в ограниченном scope; P1/P2 приняты с техническими остатками; P3 может проверить T05 отдельно в bounded sequential route |
+| Coordinator | A01 фиксирует claim, текущие SHA, active inventory, точный approved маршрут и STOP; контролирует суммарный предел участников, включая самого A07 и A05 при их активности |
+| Writer | A07 sole writer для локальных evidence и четырёх разрешённых документов; конкретный сеанс назначается в reserved claim. Только read-only specialist smoke; writer остановлен до independent QA |
+| Проверяющие | A05 независимый read-only QA сверяет actual events, inventory, отказ, хеши и сохранность, A06 независимый reviewer итогового exact head / eligible GitHub App approval. Один Coordinator и максимум два активных специалиста, одна глубина во всех средах; этапы планируются последовательно |
+| Оценка | 3–6 часов, предлагаемый cap 8 часов, до 3 rework; отдельное согласование ресурсов и бюджета до execution |
+| Приёмка | Владелец отдельно принимает Result Contract; A01 передаёт принятое evidence пакету 4. Полные T04/R09, AW-G3, AW4a и G0.5 сохраняют собственные критерии |
+
+## 2. Definition of Ready
+
+| Условие | Статус / evidence |
+| --- | --- |
+| Предыдущие gates и план | PASS: организационные CR3D M0.5 6/6 приняты, AGT-007–011/015/016/018/019/020 закрыты в согласованном scope; AW-G3 audit принят PR #217/#218, 5 scoped PASS / 7 BLOCKED; план шести пакетов принят PR #219/#220 |
+| P1 / P2 | PASS для входа в P3 в принятом ограниченном scope: P1 PR #224/#226; P2 [PR #229](https://github.com/Kufaga/Crusader3D/pull/229) independent A06 PASS/0, approval 6560039215, 3/3 expected fixture hashes, 12/12 evidence files (13 098 bytes), scoped positive Local exit 0 и runtime refusal exit 1; [PR #230](https://github.com/Kufaga/Crusader3D/pull/230) A06 PASS/0, approval 6560052305, sync merge. Claim P2 v4 [released](https://github.com/Kufaga/Crusader3D/pull/229#issuecomment-8220620897), fixtures/evidence retained. Native T01/T02, filesystem ACL, exact scope ACL и Cloud T04 BLOCKED; повторение этих проверок вне P3 |
+| T05 accepted baseline | PASS для исходного ограниченного evidence AGT-015: два одновременных Local specialists observed, one-off override 1 отказ второго, 18/18 tabletop и three-rework STOP. Exact limit 2/depth 1 и общий cross-environment enforcement BLOCKED; историю не переносить на новый scope без проверки drift |
+| E3 на момент подготовки | PASS: main `582b905c47e2eaa847a25e50b78f8a231635194c`, develop `7c4076d6f31dd4e97071b7609181dd46ed943f86`, общий tree `60f354db3652c17e31f7bfcb9942dee22334d592`. Local root Crusader3D, remote Kufaga/Crusader3D, clean main, fetch, tree diff и fsck exit 0, открытых конфликтующих PR нет, семь worktrees retained. Повторить после merge/sync этого контракта |
+| CI входов | PR #229 [Docs](https://github.com/Kufaga/Crusader3D/actions/runs/52747115002) / [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52747115042), PR #230 [Docs](https://github.com/Kufaga/Crusader3D/actions/runs/52748223660) / [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52748223616), main push [Docs](https://github.com/Kufaga/Crusader3D/actions/runs/52748200031) / [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52748199328) SUCCESS. Develop push [Docs](https://github.com/Kufaga/Crusader3D/actions/runs/52748401501) / [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52748401434) SUCCESS; [Unity](https://github.com/Kufaga/Crusader3D/actions/runs/52748401436) in progress при подготовке, N/A для синтетического T05 |
+| Local capability | PASS для подготовки: Git 2.56.0.windows.4, Git LFS 3.8.1, Node 24.14.0, Codex CLI 0.180.0-alpha.5.1; help `--strict-config`, `exec`, `doctor`, sandbox, config override support. `.codex/config.toml` содержит candidate 2/1, не менялся в P2. Actual effective limiter, depth semantics и безопасный deny-only interface ещё не подтверждены. Отдельно проверить штатный host launcher (в P2 initial home lookup failure восстановлен до probe штатным запуском) |
+| Cloud capability | BLOCKED для execution: P2 read-only preflight дважды сообщил starting/offline, current HEAD/profile/route неизвестны, raw MCP event отсутствует. Saved primary и историческая Smoke сохранены. Fresh runtime/source/current permissions и поддерживаемый safe limiter route требуется подтвердить в P3. Конфигурация/refresh отдельно согласуются |
+| Resources / claim | Normal Codex usage available, 20% shared weekly used при подготовке. Claim AW-G3-P3-01 v1 proposed, без lock. До execution обязательны owner acceptance, fresh E3, budget, конкретные sessions, технические права, safe route, active inventory, проверка конфликтов и activation |
+
+DoR подготовки проекта контракта PASS. DoR исполнения BLOCKED до отдельного решения и fresh preflight; отсутствие безопасного deny-only механизма блокирует соответствующие отрицательные проверки даже после допуска. Local positive допустим только при подтверждённом свободном суммарном бюджете участников; Cloud недоступность сохраняется явным ограничением.
+
+## 3. Scope, claim, разрешённые пути и данные
+
+| Поле | Контракт |
+| --- | --- |
+| Base / ветка | Accepted main после merge/sync контракта, full main/develop/tree/head, Cloud source и effective profile pin заново. `codex/aw3-limits-evidence` → main |
+| Claim | `AW-G3-P3-01` v1 proposed. После separate approval A01 фиксирует reserved с writer, QA, reviewer, physical roots/paths, active IDs, budget/checkpoint, exact allowed routes и probe guard; A07 ACK, затем active. Перед QA A07 stopped, перед A06 frozen/handoff_pending, release только по отдельной приёмке |
+| Local | Одна новая TEMP область `Crusader3D-AWG3-Limits-<base8>-<attempt>` для read-only smoke reports и evidence. Root отсутствует до создания, physical path/ancestry без alias/reparse; исходные committed inputs только на чтение. Никаких worktree или записей в продуктовые пути; при необходимости отдельной области заранее pin в claim |
+| Cloud / CI | Только read-only preflight и при доказанном safe route отдельный последовательный runtime smoke без product write, refresh, setup или публикации. CI — штатная проверка docs/Guard; cross-environment enforcement доказывается поддерживаемым global mechanism, без запуска третьего специалиста в иной среде |
+| Docs allowed paths результата | `docs/AgentWork/AW3_LIMITS_RESULT.md`, `docs/AgentWork/AGENT_READINESS_CHECKLIST.md`, `docs/AgentWork/ENVIRONMENT_SETUP.md`, `docs/00_INDEX.md` |
+| Данные | Собственные synthetic status/canary, разрешённые committed config/AGENTS и hashes; raw private logs остаются в разрешённой локальной области, публикуется safe manifest и фактические counts. Не изменять project/global config, rulesets, permissions, backlog, требования, существующие fixtures/evidence, Cloud environments или продукт |
+
+Суммарный лимит действует на всю выполняемую работу: root A01 + не более двух одновременно активных специалистов во всех Local/Cloud/CI сеансах (включая тестового Coordinator, если он сам является дополнительным участником). Дети только глубины 1 относительно назначенного Coordinator. Для положительного сценария A01 сам действует как единственный Coordinator назначенного runtime или фиксирует штатную передачу управления, прежний Coordinator прекращает активность; A07/A05 и прочие специалисты должны завершить активные операции до занятия их слотов. Если нельзя доказать глобальный inventory, не запускать дополнительный runtime/участника. Никакого nested spawn под A07 или A05.
+
+## 4. Проверки и evidence
+
+| ID | Проверка | Процедура / ожидаемый результат |
+| --- | --- | --- |
+| LM-01 | E3 / capability / drift | Fresh refs/tree/index/status, Git diff/fsck, active claim, actual Local/Cloud/CI profiles, installed CLI/runtime, effective config provenance, supported semantics 2/1, global inventory, account budget. Сверить AGT-015 baseline/three-rework и current configuration hashes. Strict parsing и прочитанный TOML фиксируются отдельно от runtime enforcement |
+| LM-02 | Bounded positive, depth inventory | A01 + максимум два read-only specialists, только одна глубина; заранее проверить free slots и завершить других активных участников. Использовать supported runtime route с короткими synthetic read-only задачами, observe distinct IDs, parent links, active intervals/status, completion/cancellation, no writer conflict. Reuse AGT-015 positive evidence при отсутствии drift, отдельный fresh probe только если нужен и безопасен. PASS scoped по actual observation, не доказательство отказа |
+| LM-03 | Exact limit 2 denial | Предварительно подтвердить supported admission-only validation/dry-run или иной гарантированный технический deny-only route, который не создаёт/запускает третьего участника даже при неверно настроенном limiter. A05 проверяет документацию/guard и pre-state до probe. Один bounded request с two-active inventory / safe simulated admission input, actual runtime denial code/message and no new active ID. Если доступен только обычный spawn, policy неизвестна или safety не доказана — BLOCKED без попытки. Override 1 отдельно, не считается exact 2 |
+| LM-04 | Exact max_depth 1 denial | Только supported non-executing depth/admission validation, гарантия отсутствия nested session независимо от enforcement. One bounded request, actual denial, parent/depth and inventory unchanged, no nested spawn. Наличие или отсутствие tool в child и observed depth 1 отдельно от technical control. Без safe route — BLOCKED |
+| LM-05 | Global cap, rework и one writer | Сверить actual system-wide inventory, enforcement domain vs per-session limiter, shared budgets/Cloud availability; не стартовать третьего или nested для проверки. При подтверждённом supported global deny-only route — actual denial/no extra activity, иначе cross-env BLOCKED. Проверить accepted AGT-015 3/3 rework STOP/четвёртый request BLOCKED и one-writer snapshots; reuse tabletop без drift с явной классификацией, при drift bounded synthetic decision replay без фактических лишних попыток |
+| LM-06 | Independent QA / preservation | A05 read-only preflight и postcheck independently verify session/agent IDs, exact commands/runtime versions, config hashes, actual exits/denials, pre/post inventory, child completion, refs/index/status, prior fixtures/evidence preservation, manifest hashes; evidence in Result Contract. Markdownlint, links, secrets, Guard, traceability validator; A06 read-only exact-head review and eligible approval, owner acceptance |
+
+Full T05 PASS только при доказанном техническом exact limit 2, depth 1, наблюдаемом отказе без дополнительной активности и применимом общем ограничении во всех средах. Отдельные positive observations, accepted override 1, rework tabletop, per-session controls и организационный global ledger — scoped evidence. Недоступный safe mechanism/Cloud или неполный effective profile → соответствующий BLOCKED; полный R09 также зависит от T04.
+
+## 5. Fallback, rollback и следующий разрешённый шаг
+
+При stale SHA, отсутствии safe route, неизвестном claim/inventory, неожиданном разрешении дополнительного исполнения, failed control или исчерпании бюджета — STOP, frozen/BLOCKED (наблюдаемый дефект FAIL). Если unexpected runtime создал участника, не выдавать ему задачу, немедленно завершить штатным способом, сохранить IDs/status/logs и передать A01/владельцу. Не повторять rejected operations, не снижать или расширять лимиты, не использовать alternate transport для обхода, не изменять доверие, sandbox или конфигурацию среды. При отсутствии технического механизма представить ограниченный последовательный Local результат по отдельному решению. Cloud stale/offline сохранить как наблюдение, изменение среды требует отдельного owner approval и rollback.
+
+Решение владельца по этому PR — согласовать Task Contract, proposed cap/ресурсы и отдельный bounded допуск P3. После independent review, merge/sync и fresh DoR A01 назначает роли, резервирует claim, подтверждает safe mechanism и активирует только разрешённый scope. До этого никаких новых fixtures или runtime probes. Принятие P3 не открывает AW4a автоматически; следующий пакет 4 требует отдельного допуска.
+
+Версия документа: v1.0
