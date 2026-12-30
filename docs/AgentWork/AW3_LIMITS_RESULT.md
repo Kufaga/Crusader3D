@@ -1,6 +1,6 @@
 # Result Contract — AW-G3, пакет 3: проверка лимитов и глубины
 
-Дата 2026-12-30. Статус **ограниченный результат на согласование — статические capability checks и повторная сверка принятого Local evidence PASS; полный T05 BLOCKED**. [Task Contract](AW3_LIMITS_TASK_CONTRACT.md), [план устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md#5-пакет-3--t05-предел-участников-depth-и-rework), [AGT-015 Result](AGT-015_RESULT_CONTRACT.md), [P2 Result](AW3_SCOPE_ISOLATION_RESULT.md).
+Дата 2026-12-30. Статус **ACCEPTED в ограниченном Local scope, claim RELEASED — статические capability checks и повторная сверка принятого Local evidence PASS; полный T05 BLOCKED**. [Task Contract](AW3_LIMITS_TASK_CONTRACT.md), [план устранения блокеров](AW3_BLOCKER_REMEDIATION_PLAN.md#5-пакет-3--t05-предел-участников-depth-и-rework), [AGT-015 Result](AGT-015_RESULT_CONTRACT.md), [P2 Result](AW3_SCOPE_ISOLATION_RESULT.md).
 
 ## 1. Допуск и точная база
 
@@ -102,4 +102,10 @@ Manifest 513 entries excludes manifest itself. One local report serialization in
 
 Новые TEMP evidence retained, A07 stopped перед QA, rollback не требуется. До принятия владельцем не удалять prior fixtures/evidence, claim перед A06 frozen/handoff_pending. A07 передаёт четыре approved docs A01 для итоговой проверки diff/links/Markdownlint/secrets/Guard/requirements validator и Result PR; independent A06 exact-head review и eligible approval отдельно. Следующий разрешённый шаг — согласование ограниченного P3 результата. Пакет 4 требует собственного Task Contract и допуска.
 
-Версия документа: v1.0
+## 8. Приёмка, синхронизация и handoff
+
+Владелец согласовал ограниченный результат. Независимый A06 проверил exact head `d214c7a18201c7391c491e0c755948386f09a298` / base `26f4f597045e4f1a84e534081e14a2780e7d7d7c`, PASS/0, 4/4 allowed docs, 513/513 exact hashes/lengths (5 570 462 bytes), 31/31 historical artifacts, 8/8 canonical current SHA/blob, 501 generated schema files/197 methods, [Documentation](https://github.com/Kufaga/Crusader3D/actions/runs/52751180585) и [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52751180593) SUCCESS. Independent GitHub App approval 6560422131, [PR #233](https://github.com/Kufaga/Crusader3D/pull/233) merged. [PR #235](https://github.com/Kufaga/Crusader3D/pull/235) independent A06 PASS/0, approval 6560440529, Docs 52753748749 / Guard 52753748728 SUCCESS, sync merged.
+
+Main `5fc4c2ae496bad45de1792375502f0f161a5b1b1`, develop `386950922b1800c5ac40e296550afa3fa035b0bb`, общий tree `e7a05a84d00833d24371dded2226eb813b85f0d4`. E3 fetch/diff/fsck exit 0, локальный main clean перед подготовкой следующего контракта, семь worktrees retained. Claim `AW-G3-P3-01` v3 frozen → v4 [RELEASED](https://github.com/Kufaga/Crusader3D/pull/233#issuecomment-8221485658), A07 stopped, manifest и 513 entries retained. Scoped static/historical positive и three-rework STOP evidence приняты. Exact limit 2, depth 1, global cap, Cloud T05, full T05/R09/AW-G3/AW4a BLOCKED. Следующий разрешённый этап — согласование [Task Contract AW-G3-P4](AW3_PROTECTION_TASK_CONTRACT.md) и отдельный допуск T07/T10. Registry/matrix обновляются отдельным draft [PR #234](https://github.com/Kufaga/Crusader3D/pull/234) в его собственном scope.
+
+Версия документа: v2.0
