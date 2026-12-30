@@ -1,6 +1,6 @@
 # Result Contract — AW-G3, пакет 2: фактические permissions и изоляция scope
 
-Дата 2026-12-30. Статус **ограниченный результат на согласование**. [Task Contract](AW3_SCOPE_ISOLATION_TASK_CONTRACT.md), [план AW-G3](AW3_BLOCKER_REMEDIATION_PLAN.md), [исторический T04](AGT-020_RESULT_CONTRACT.md).
+Дата 2026-12-30. Статус **ACCEPTED в ограниченном Local scope, claim RELEASED**. [Task Contract](AW3_SCOPE_ISOLATION_TASK_CONTRACT.md), [план AW-G3](AW3_BLOCKER_REMEDIATION_PLAN.md), [исторический T04](AGT-020_RESULT_CONTRACT.md).
 
 ## 1. Допуск и точная база
 
@@ -99,4 +99,10 @@ A05 независимо прочитал pre/post fixtures, physical paths, har
 
 Synthetic root и все logs retained для A06; rollback не требуется, unexpected writes отсутствуют; cleanup и release claim только после подтверждения сохранности/решения владельца. A07 передаёт четыре docs allowed paths A01; итоговые Markdownlint/ссылки/секреты/Guard/requirements validator и независимый A06 exact-head review / eligible approval выполняются до отдельного owner acceptance. Следующий разрешённый шаг — review Result PR и решение владельца о принятии ограниченного результата; допуск пакета 3 только отдельно.
 
-Версия документа: v1.0
+## 6. Приёмка, синхронизация и handoff
+
+Владелец согласовал ограниченный результат. Независимый A06 проверил exact head `20a9bfef60c7578d7950f9112d8e417b1c26bba2` / base `fe71d09024a0351779567961bf2938a9cdf9b7a2`, PASS/0, 4/4 allowed docs, 3/3 expected fixture hashes, 12/12 evidence hashes (13 098 bytes), raw command events и сохранность, [Documentation](https://github.com/Kufaga/Crusader3D/actions/runs/52747115002) и [Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52747115042) SUCCESS. Independent GitHub App approval 6560039215, [PR #229](https://github.com/Kufaga/Crusader3D/pull/229) merged. [PR #230](https://github.com/Kufaga/Crusader3D/pull/230) independent A06 PASS/0, approval 6560052305, Docs 52748223660 / Guard 52748223616 SUCCESS, sync merged.
+
+Main `582b905c47e2eaa847a25e50b78f8a231635194c`, develop `7c4076d6f31dd4e97071b7609181dd46ed943f86`, общий tree `60f354db3652c17e31f7bfcb9942dee22334d592`. E3 fetch/diff/fsck exit 0, локальный main clean перед подготовкой следующего контракта, семь worktrees retained. Claim `AW-G3-P2-01` v3 frozen → v4 [RELEASED](https://github.com/Kufaga/Crusader3D/pull/229#issuecomment-8220620897), A07 stopped, три fixtures и 12 evidence files retained. Приняты scoped Local positive и runtime refusal; filesystem ACL-specific enforcement, exact scope ACL, Cloud T04, полный T04/R09/AW-G3/AW4a BLOCKED. Следующий разрешённый этап — согласование [Task Contract AW-G3-P3](AW3_LIMITS_TASK_CONTRACT.md) и отдельного допуска T05.
+
+Версия документа: v2.0
