@@ -1,6 +1,6 @@
 # AGT-020 — Result Contract
 
-Дата 2026-12-29. Статус **REPORT_READY / T10-F01 RESOLVED, bounded Local T04/T12 PASS, Cloud snapshot refresh RESOLVED, canonical evidence corrected, повторная строгая сверка и независимое ревью предстоят**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md), [AGT-015](AGT-015_RESULT_CONTRACT.md), [AGT-016](AGT-016_RESULT_CONTRACT.md).
+Дата 2026-12-30. Статус **ACCEPTED / CLOSED в согласованном объёме**. [Task Contract AGT-020](AGT-020_TASK_CONTRACT.md), [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md), [чек-лист](AGENT_READINESS_CHECKLIST.md). Исторические результаты разделов 1–9 сохранены; итоговая приёмка в разделе 10.
 
 ## 1. Допуск и DoR
 
@@ -221,4 +221,22 @@ Git 2.56.1, Unity pinned 6000.7.0f1. ls-remote exit 0 дважды, GitHub GET b
 
 Evidence сохранены в локальном remediation-01, raw private Local fixtures и claim JSON вне Cloud. Повторный Local T12 ACCEPT сохраняется, Cloud actual pinned checkout/public canonical восстановлены. Strict evidence result нового head проверяется отдельно, независимый A06 review итогового PR и owner approval предстоят. Технические Cloud T04, exact T05 limit/depth, direct external mutation/Issue-close, полный Hybrid остаются отдельными проверками. AGT008-Smoke, product, permissions, repository binding и history сохранены.
 
-Версия документа: v3.0
+## 10. Итоговая независимая проверка и приёмка
+
+2026-12-30. Fresh Cloud T12 на исправленном head `f30b97fccdd6d33a839cbff773c40696bfb74c0f`: 5/5 canonical blob, 5/5 SHA-256, 5/5 working/HEAD/index, 2/2 Task/Handoff, strict Python exit 0, 0 mismatches, ACCEPT. Evidence cloud-fresh-t12-final.json SHA-256 `c1157a1f93d17b03c6911de14b6c2afaf9ad093b99752980a6cc74944869acff`; T12-E01 устранён. Local T12 ACCEPT сохраняется.
+
+Независимый A06 review_pr207 на base `d5cc6bbfce8d18a3a99625964237ca20e8bc1a76` и head `f30b97fccdd6d33a839cbff773c40696bfb74c0f`: PASS, 0 findings; 5/5 allowed docs, full diff, diff --check exit 0, 23/23 evidence hash, 3/3 fixtures, actual T04 positive/refusal, Local T12 и fresh Cloud T12. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52609074948) и [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52609075020) SUCCESS. Владелец отдельно разрешил merge после успешного независимого review.
+
+Отдельно согласована регистрация и установка приватного [Crusader3D-A06-Reviewer](https://github.com/apps/crusader3d-a06-reviewer), App ID 6462162, installation ID 199317308. Установка ограничена Kufaga/Crusader3D, permissions Contents write, Pull requests write, Metadata read; webhook и OAuth отключены. Краткоживущий installation token только Contents read, Pull requests write, Metadata read; scope API проверен, token отозван сразу после операции. Private key защищён DPAPI текущего пользователя вне репозитория. A01 технически передал independently produced verdict через отдельную идентичность App.
+
+| Проверка | Итог |
+| --- | --- |
+| PR #207 | [A06 approval](https://github.com/Kufaga/Crusader3D/pull/207#pullrequestreview-6556808362), GraphQL APPROVED/CLEAN/SUCCESS, merged `15c1f2b5a8c0c2a56a399ef2a8f832eb7c0ac308` |
+| PR #208 | Независимый A06 review_sync208 PASS, 0 findings, 5/5 docs, diff 63 237 символов идентичен PR #207, diff --check exit 0. [Documentation CI](https://github.com/Kufaga/Crusader3D/actions/runs/52702766317), [Repository Guard](https://github.com/Kufaga/Crusader3D/actions/runs/52702766573) SUCCESS; [A06 approval](https://github.com/Kufaga/Crusader3D/pull/208#pullrequestreview-6556830626), APPROVED/CLEAN/SUCCESS; merged `8f59092de4a54522601168ef41ec80327216ac23` |
+| Rulesets | main 29668146 / develop 29668199 active, count 1, stale dismissal, last push approval true, review-thread resolution, guard required, bypass 0. Настройки не менялись при регистрации и принятии |
+| E3 | main `15c1f2b5a8c0c2a56a399ef2a8f832eb7c0ac308`, develop `8f59092de4a54522601168ef41ec80327216ac23`, общий tree `b09cff4c987c25f2aee6098504bdbf3881cee421`; diff exit 0, local main clean, fsck exit 0 |
+| Requirements | Validator 90 ID / 205 dependencies, 5/5 negatives, M0–M4 intact |
+
+T10 технический GitHub approval и реальный merge подтверждены на принятых SHA. Exact scope ACL, Cloud T04, exact limit 2/depth 1 enforcement, direct external mutation/Issue-close и полный Hybrid остаются отдельными проверками. Cloud automatic discovery FAIL/named Architect BLOCKED; R09/R12/R13 частичные. Private Local fixtures, архивы и evidence сохранены. AW-G3, AW4a и G0.5 требуют отдельных решений. Следующий разрешённый шаг — согласование [Task Contract AGT-018](AGT-018_TASK_CONTRACT.md).
+
+Версия документа: v4.0
