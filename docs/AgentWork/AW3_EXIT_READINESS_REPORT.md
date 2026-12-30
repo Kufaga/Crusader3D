@@ -1,6 +1,6 @@
 # AW-G3 — аудит технической готовности AW3 и допуска к AW4a
 
-Дата 2026-12-30. Статус **представлен на согласование — AW-G3 BLOCKED, готовность к штатному входу AW4a BLOCKED**. Организационный вход AW3 и отдельные технические пакеты приняты в согласованном объёме. Основание: [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md#4-план-внедрения-и-gates), [чек-лист](AGENT_READINESS_CHECKLIST.md), [отчёт входа AW3](AW3_ENTRY_READINESS_REPORT.md), [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md), [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), [Roadmap](../08_ROADMAP.md), [риски](../13_RISKS_AND_DECISIONS.md), [stage-audit](../../.agents/skills/stage-audit/SKILL.md).
+Дата 2026-12-30. Статус **AUDIT ACCEPTED — AW-G3 BLOCKED, готовность к штатному входу AW4a BLOCKED**. Владелец принял аудит через PR #217/#218; исторические доказательства разделов 1–5 сохранены, актуальность приёмки в разделе 6. Организационный вход AW3 и отдельные технические пакеты приняты в согласованном объёме. Основание: [план AgentWork](AGENTWORK_IMPLEMENTATION_PLAN.md#4-план-внедрения-и-gates), [чек-лист](AGENT_READINESS_CHECKLIST.md), [отчёт входа AW3](AW3_ENTRY_READINESS_REPORT.md), [CR-2026-002](../ProjectManagement/CR-2026-002_M05_AGENTWORK.md), [CR-2026-003](../ProjectManagement/CR-2026-003_HYBRID_AGENTWORK.md), [Roadmap](../08_ROADMAP.md), [риски](../13_RISKS_AND_DECISIONS.md), [stage-audit](../../.agents/skills/stage-audit/SKILL.md).
 
 ## 1. Scope и актуальная база
 
@@ -113,4 +113,18 @@
 
 Handoff владельцу и A01 Coordinator: настоящий отчёт и актуальные refs, принятые Result Contracts, различие между accepted scope и фактическими BLOCKED criteria. Предлагаемое решение для текущего PR — принять статусную актуализацию и перечень остатков, сохранить штатный AW4a BLOCKED до отдельного решения. Ни требования, DAG, Milestones, R/T/HYB criteria, protected refs, permissions, Cloud environment, ни архивы в ходе аудита не изменялись.
 
-Версия документа: v1.0
+## 6. Приёмка аудита и следующий шаг
+
+2026-12-30 владелец согласовал вывод аудита, поручил независимое review/merge PR #217, sync develop, актуализацию документации и подготовку плана устранения блокеров.
+
+| Проверка | Фактический результат |
+| --- | --- |
+| A06 review217 | PASS, 0 новых findings; exact base `0570c07ff69b56d5fb5c05a238e0e2691e82c5ac`, head `149bcec3094ad0579f0edfd3e529fc2c14e4bc57`, 9/9 docs, full diff 176+/40-, validation 90/205 +5/5, 57 problems unchanged, 20 accepted PRs и организационные Issues сверены. T01–T12 individually reconciled, 5 scoped PASS, 7 BLOCKED; критерии gate не изменены |
+| PR #217 | [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/217#pullrequestreview-6558459668) APPROVED на exact head. [Documentation CI 52725512800](https://github.com/Kufaga/Crusader3D/actions/runs/52725512800), [Guard 52725512919](https://github.com/Kufaga/Crusader3D/actions/runs/52725512919) SUCCESS; 94/94 positive, negative 95/95 MD001, links94/0, Gitleaks1/no leaks. GraphQL APPROVED/CLEAN/SUCCESS, merged `8f36f7a4dd1b7f234f1d91c0b13214ab38ff1d10` |
+| PR #218 | Independent A06 review_sync216 для #218 PASS, 0 findings; 9/9 docs, full patch 97 851 characters идентична принятой #217, diff checks exit 0. [Documentation CI 52726165013](https://github.com/Kufaga/Crusader3D/actions/runs/52726165013), [Guard 52726165037](https://github.com/Kufaga/Crusader3D/actions/runs/52726165037) SUCCESS; [GitHub A06 approval](https://github.com/Kufaga/Crusader3D/pull/218#pullrequestreview-6558480314), APPROVED/CLEAN/SUCCESS, merged `52f8568bdabb99f1e0187b08a86bf2bee6b8c29b` |
+| E3 и scope | main `8f36f7a4dd1b7f234f1d91c0b13214ab38ff1d10`, develop `52f8568bdabb99f1e0187b08a86bf2bee6b8c29b`, общий tree `53a981436fd455accd6a326b19f3db31fbdc00e8`; diff exit 0, Local main clean, fsck exit 0, validator 90/205 и 5/5 negative controls, прежние worktrees/refs/evidence retained. Requirements, Roadmap, gate definitions и problem registry statuses сохранены |
+| Post-merge CI | main [Documentation CI 52726142420](https://github.com/Kufaga/Crusader3D/actions/runs/52726142420) и [Guard 52726142341](https://github.com/Kufaga/Crusader3D/actions/runs/52726142341) SUCCESS; develop [Documentation CI 52726451690](https://github.com/Kufaga/Crusader3D/actions/runs/52726451690), [Guard 52726451942](https://github.com/Kufaga/Crusader3D/actions/runs/52726451942), [Unity CI 52726451653](https://github.com/Kufaga/Crusader3D/actions/runs/52726451653) SUCCESS на exact head; actual EditMode 6/6, PlayMode 1/1, runner exit 0 оба |
+
+Аудит принят с выводом **AW-G3 BLOCKED / штатный AW4a BLOCKED**. Все 7 технических остатков сохраняются. [План устранения блокеров AW-G3](AW3_BLOCKER_REMEDIATION_PLAN.md) представлен на согласование: шесть последовательных пакетов и критерии evidence, первая проверка Cloud read-only/current public SHA. План не активирует claim и не разрешает Cloud/config изменения или запуск AW4a. Следующий шаг — отдельное согласование плана и точного Task Contract первого пакета.
+
+Версия документа: v2.0
